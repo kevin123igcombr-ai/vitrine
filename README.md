@@ -1,44 +1,41 @@
 # Vitrine
 
-Marketplace brasileiro em fase de MVP, com identidade premium monocromática (preto, branco e cinza), experiência responsiva e publicação estática no GitHub Pages.
+Marketplace brasileiro em construção, com identidade premium monocromática (preto, branco e cinza).
 
-## Entrega atual — demonstração web
-- Catálogo de produtos ilustrativos com busca por produto, categoria e loja.
-- Filtros por categoria e carrinho local com quantidade e total.
-- Identificação visual de um posicionamento patrocinado de exemplo.
-- Apresentação dos planos Gratuito (R$ 0/mês) e Premium (R$ 49,90/mês).
-- Prévia de formulário de interesse de vendedor (não envia nem armazena dados).
-- Explicação dos formatos de anúncios CPC, CPM e período fixo.
-- Descrição das regras planejadas para moderação, limite de produtos, downgrade, comissão, pagamento e frete.
-- Layout adaptado a desktop e celular.
+## Estado atual
+O endereço público do GitHub Pages continua sendo uma demonstração front-end. O catálogo, busca, filtros e carrinho funcionam localmente no navegador. O formulário de vendedor e o checkout são prévias; não enviam dados nem realizam operações.
 
-## Configurações de produto definidas
-- Brasil; lançamento web/PWA planejado.
-- Vendedores podem solicitar cadastro; produtos passam por aprovação antes da publicação.
-- Gratuito: até 10 produtos ativos, loja própria e painel básico.
-- Premium: R$ 49,90/mês, produtos ilimitados, relatórios avançados e prioridade na busca orgânica.
-- Produtos pendentes não contam no limite. No downgrade, os produtos são preservados e o vendedor escolhe até 10 ativos; os demais ficam pausados.
-- Benefícios Premium permanecem até o fim do período pago após cancelamento; falha de pagamento prevê período de tolerância.
-- Comissão configurável pelo administrador, aplicada por venda concluída conforme regra vigente no momento da venda.
-- Compradores: Pix e cartão; parcelamento planejado de até 12 vezes, sujeito ao provedor e emissor.
-- Frete: opção definida pelo vendedor ou cotação automática.
-- Anúncios: CPC, CPM e período fixo; publicação após verificações e pausa em caso de orçamento esgotado ou sinalização.
-- Posição patrocinada deve ser rotulada como “Patrocinado”, separada da prioridade orgânica Premium.
-- Split automático somente com provedor e contrato que suportem marketplace.
+Foi adicionada ao repositório uma primeira base de backend:
+- `supabase/migrations/001_initial_schema.sql`: tabelas para perfis, lojas, catálogo, planos, assinaturas, carrinho, pedidos, pagamentos, frete, anúncios, moderação e auditoria; RLS inicial.
+- `supabase/migrations/002_server_managed_fields.sql`: proteção de status de loja e criação de lojas pendentes.
+- `docs/architecture.md`: arquitetura, regras de negócio, rotas previstas, segurança e etapas de conexão.
 
-## Limites importantes
-Esta entrega continua sendo apenas uma demonstração front-end. Não há backend, banco de dados, contas, autenticação, painel administrativo, cadastro persistente, pedidos reais, cálculo de frete, pagamentos, cobranças, comissões, repasses ou anúncios efetivamente veiculados. Os produtos são exemplos. O formulário não envia nem salva informações. Não inserir dados bancários ou de cartão.
+**As migrations ainda não foram aplicadas a um projeto Supabase. Não existe banco conectado, API operacional ou processamento financeiro ativo.**
 
-## Próximas etapas técnicas
-1. Backend e banco de dados (usuários, lojas, produtos, moderação, pedidos e auditoria).
-2. Autenticação e permissões para comprador, vendedor, moderador e administrador.
-3. Painel de vendedor, painel administrativo e aprovação de catálogo.
-4. Integração de frete, pagamentos, webhooks, reembolsos, comissão e conciliação.
-5. Assinaturas Premium e central de anúncios com orçamento, medição e controles.
-6. Testes, segurança, privacidade/LGPD e preparação de produção.
+## Regras de produto acordadas
+- Mercado brasileiro; experiência web responsiva e PWA planejada.
+- Cadastro de vendedores sujeito à análise; produtos aprovados antes de publicação.
+- Gratuito: R$ 0/mês, até 10 produtos ativos, loja própria e painel básico.
+- Premium: R$ 49,90/mês, produtos ilimitados, relatórios avançados e prioridade orgânica.
+- Produtos pendentes não contam no limite. No downgrade, preservar produtos e permitir escolha de até 10 ativos; excedentes pausados.
+- Benefícios Premium até o fim do período pago após cancelamento; tolerância para falha de cobrança.
+- Comissão configurável pelo administrador, com taxa registrada no item da venda.
+- Compradores: Pix e cartão; parcelamento de até 12 vezes sujeito a provedor/emissor.
+- Frete definido pelo vendedor ou cotação automática.
+- Anúncios CPC, CPM e período fixo; revisão antes de ativar, controle de orçamento e rótulo “Patrocinado”.
+- Split apenas se provedor e contrato oferecerem suporte explícito a marketplace.
 
-Contas de provedores financeiros, contratos, verificações de identidade e autorizações comerciais precisam ser providenciados por um adulto responsável/representante autorizado.
+## Segurança
+Nunca colocar chaves privadas ou service_role no navegador/repositório. Não armazenar número completo de cartão ou CVV. Pagamentos só podem ser confirmados por webhook autenticado e idempotente. A habilitação de contas financeiras, contratos, KYC e repasses deve ser feita por adulto responsável/representante autorizado.
 
-## Publicação
-GitHub Pages usa o workflow em `.github/workflows/pages.yml`. Em **Settings → Pages**, a origem deve ser **GitHub Actions**. Endereço esperado:
+## Próximas etapas
+1. Criar o projeto Supabase e aplicar migrations em ordem.
+2. Implementar funções de servidor e testar RLS.
+3. Escolher e contratar provedor de pagamento e frete compatíveis com marketplace.
+4. Hospedar o front-end em ambiente com backend/API.
+5. Implementar dashboards, moderação, pedidos, assinaturas, anúncios, conciliação e reembolsos.
+6. Homologar segurança, LGPD, termos e operação antes do lançamento.
+
+## Publicação da demonstração
+GitHub Pages: **Settings → Pages → GitHub Actions**.
 https://kevin123igcombr-ai.github.io/vitrine/
