@@ -1,28 +1,54 @@
-# Vitrine
+# Vitrine — site e operação de tráfego pago
 
-Vitrine é uma vitrine digital brasileira, com identidade premium monocromática (preto, branco e cinza).
+A Vitrine está sendo estruturada como uma agência/plataforma de planejamento, análise e gestão de tráfego pago para empresas de diferentes portes.
 
-## Modelo de funcionamento definido
-- O site apresenta produtos, categorias e lojas.
-- O cliente pesquisa e escolhe um produto.
-- Ao clicar em **Comprar pelo contato**, será encaminhado para um link profissional externo.
-- A negociação, confirmação de disponibilidade, pagamento e entrega acontecem diretamente entre comprador e vendedor, fora da Vitrine.
-- A Vitrine não terá checkout, processamento de pagamento ou cobrança interna nesta etapa.
-- Não conectar banco de dados nesta etapa. O catálogo atual é demonstrativo e fica definido no próprio front-end.
+## Endereços
+- Site institucional: https://kevin123igcombr-ai.github.io/vitrine/
+- Painel demonstrativo: https://kevin123igcombr-ai.github.io/vitrine/admin.html
 
-## Configurar o link profissional
-No arquivo `index.html`, localize a constante `CONTACT_URL` e insira o link profissional oficial quando ele estiver disponível. Para WhatsApp, use o formato `https://wa.me/55DDDNUMERO` com número profissional completo, incluindo código do país e DDD. Não use número sem autorização.
+## Estado real do projeto
+- O site institucional é uma página estática publicada no GitHub Pages.
+- `admin.html` é um protótipo visual. Os cadastros ficam apenas no armazenamento local do navegador e são dados de demonstração.
+- O banco de dados Supabase ainda não foi provisionado nem conectado.
+- A migração inicial de banco e as instruções de arquitetura estão em `supabase/migrations/`.
+- Meta Ads, Google Ads e Google Analytics ainda não estão conectados.
+- Não há campanhas reais, dados de desempenho reais ou execução de anúncios pelo painel.
 
-Enquanto o link não for configurado, o botão informa que o contato ainda será habilitado.
+## Arquitetura prevista
+1. **Frontend:** site institucional e painel.
+2. **Autenticação:** Supabase Auth, com usuários individuais.
+3. **Banco:** PostgreSQL/Supabase com isolamento por organização e políticas RLS.
+4. **API segura:** Supabase Edge Functions para validação de permissões e integrações no servidor.
+5. **Plataformas de mídia:** Meta Ads e Google Ads, começando por leitura de dados com permissões mínimas.
+6. **Aprovação:** cada ação de impacto financeiro precisa de autorização explícita e registro.
+7. **Auditoria:** histórico de decisões e alterações.
 
-## Estado atual
-O site publicado no GitHub Pages é uma demonstração front-end. Busca e filtros funcionam no navegador. Os produtos são exemplos ilustrativos; o formulário de interesse de vendedores é apenas uma prévia e não envia nem salva dados.
+## Regras de operação
+- A automação limitada pode analisar dados e preparar recomendações.
+- Nenhuma campanha pode ser publicada, pausada ou alterada sem aprovação prévia explícita.
+- Nenhum orçamento pode ser aumentado automaticamente.
+- A aprovação interna de uma proposta não executa a campanha.
+- Limites por cliente e período devem ser configurados antes de qualquer futura execução.
+- Se os dados forem insuficientes, o sistema deve sinalizar isso em vez de inventar resultados.
 
-## Recursos planejados
-- Catálogo com busca e filtros.
-- Páginas de produtos e lojas.
-- Encaminhamento para contato profissional externo.
-- Área administrativa para atualizar produtos e links, em uma etapa futura.
+## Segurança e privacidade
+- Nunca adicionar senhas, tokens OAuth, chaves privadas ou chaves service-role ao HTML, JavaScript público, repositório ou navegador.
+- Segredos ficam apenas em ambiente de servidor protegido.
+- A service-role key ignora RLS e nunca deve ser usada no frontend.
+- Aplicar o princípio do menor privilégio e testar o isolamento entre organizações.
+- Coletar somente dados necessários e obter as autorizações apropriadas.
+- Dados reais de clientes só devem ser cadastrados depois de autenticação, RLS, backups e controles de acesso serem testados.
 
-## Publicação
-https://kevin123igcombr-ai.github.io/vitrine/
+## Preparação do backend
+A configuração de infraestrutura precisa ser feita em uma conta Supabase administrada pelo responsável autorizado pela operação:
+1. Criar um projeto de teste no Supabase.
+2. Aplicar `supabase/migrations/0001_vitrine_ads_core.sql`.
+3. Configurar autenticação, URLs permitidas e usuários.
+4. Validar o acesso de owner, manager, analyst e viewer.
+5. Configurar secrets exclusivamente no ambiente de servidor.
+6. Só então iniciar a conexão do painel com a API.
+
+O arquivo `.env.example` contém apenas nomes de variáveis; não coloque valores reais nele.
+
+## Limites desta entrega
+Esta alteração prepara o modelo de dados e a documentação, mas não cria uma conta Supabase, não implanta um backend, não configura OAuth e não conecta contas de anúncios. Essas etapas exigem acesso autorizado às contas externas e validação por um adulto responsável pela operação.
