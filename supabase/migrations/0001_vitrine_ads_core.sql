@@ -234,5 +234,34 @@ $$;
 revoke all on function public.decide_campaign_proposal(uuid,text,text) from public;
 grant execute on function public.decide_campaign_proposal(uuid,text,text) to authenticated;
 
+
+-- Automatically make the creator the first organization owner.
+create or replace function public.add_organization_creator_as_owner()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  insert into public.organization_members(organization_id,user_id,role)
+  values (new.id,new.created_by,'owner')
+  on conflict (organization_id,user_id) do nothing;
+  return new;
+end;
+$;
+
+drop trigger if exists on_organization_created_add_owner on public.organizations;
+create trigger on_organization_created_add_owner
+after insert on public.organizations
+for each row execute function public.add_organization_creator_as_owner();
+
+-- Explicit least-privilege grants for authenticated application users.
+grant select, insert on public.organizations to authenticated;
+grant select, insert, update, delete on public.organization_members to authenticated;
+grant select, insert, update, delete on public.clients to authenticated;
+grant select, insert, update on public.campaign_proposals to authenticated;
+grant select on public.approval_events to authenticated;
+grant select on public.audit_events to authenticated;
+
 -- Do not create public policies for audit_events or approval_events.
 -- Do not store Meta/Google OAuth tokens in browser storage or public tables.
