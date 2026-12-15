@@ -129,6 +129,14 @@ def main():
     if failures:
         print("\n".join(failures))
         raise SystemExit(1)
+    guard_path = ROOT / "access-guard.js"
+    if not guard_path.is_file():
+        failures.append("access-guard.js: arquivo ausente")
+    else:
+        result = subprocess.run(["node", "--check", str(guard_path)], text=True, capture_output=True)
+        if result.returncode:
+            failures.append(f"access-guard.js:\n{result.stderr.strip()}")
+
     for filename, parser in parsed.items():
         print(f"Verificado: {filename} ({len(parser.scripts)} scripts inline, {len(parser.ids)} IDs)")
     print("Todos os testes estáticos de HTML, JavaScript, links e verificações básicas de segurança passaram.")
