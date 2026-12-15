@@ -92,6 +92,8 @@ const initialCampaigns=[{id:1,name:"Reconhecimento local",company:"Ateliê Auror
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
 let companies=readStore("vt_companies_demo",initialCompanies);
 let campaigns=readStore("vt_campaigns_demo",initialCampaigns);
+const vitrineTestCampaign={id:"vitrine-meta-test-20261215",name:"Vitrine — Campanha Teste",company:"Vitrine (teste interno)",channel:"Meta Ads",goal:"Reconhecimento",status:"Simulação · não publicada",budget:0,testOnly:true};
+if(!campaigns.some(c=>c.id===vitrineTestCampaign.id)){campaigns.unshift(vitrineTestCampaign);save();}
 let approvals=readStore("vt_approvals_demo",[{id:1,title:"Campanha de captação de contatos",company:"Norte Café",detail:"Proposta ilustrativa · Google Ads · limite mensal sugerido R$ 800",status:"Pendente"},{id:2,title:"Revisão de orçamento mensal",company:"Horizonte Tech",detail:"Proposta ilustrativa · revisar limite de R$ 1.200",status:"Pendente"}]);
 const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 function save(){localStorage.setItem("vt_companies_demo",JSON.stringify(companies));localStorage.setItem("vt_campaigns_demo",JSON.stringify(campaigns))}
@@ -201,7 +203,7 @@ function runAutomation(){
  const checks=[
   {task:"Solicitações",result:fresh?fresh+" solicitação(ões) nova(s) aguardando atendimento.":"Nenhuma solicitação nova encontrada."},
   {task:"Campanhas",result:campaigns.length+" proposta(s) verificadas; nenhuma campanha real foi alterada."},
-  {task:"Orçamentos",result:campaigns.some(c=>!Number.isFinite(Number(c.budget))||Number(c.budget)<=0)?"Há proposta(s) com limite inválido; revisar cadastro.":"Limites propostos válidos nos registros locais."},
+  {task:"Orçamentos",result:campaigns.some(c=>!c.testOnly&&(!Number.isFinite(Number(c.budget))||Number(c.budget)<=0))?"Há proposta(s) com limite inválido; revisar cadastro.":"Limites propostos válidos nos registros locais."},
   {task:"Relatórios",result:"Métricas reais indisponíveis enquanto as integrações estiverem desconectadas."}
  ];
  let log=JSON.parse(localStorage.getItem("vt_automation_log")||"[]");
