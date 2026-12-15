@@ -5,6 +5,7 @@ A Vitrine está sendo estruturada como uma plataforma de planejamento, análise 
 ## Endereços
 - Site institucional: https://kevin123igcombr-ai.github.io/vitrine/
 - Painel administrativo demonstrativo: https://kevin123igcombr-ai.github.io/vitrine/admin.html
+- Central de gestão de projetos: https://kevin123igcombr-ai.github.io/vitrine/projects.html
 - Área do cliente: https://kevin123igcombr-ai.github.io/vitrine/client.html
 - Repositório: https://github.com/kevin123igcombr-ai/vitrine
 
@@ -73,3 +74,7 @@ As melhorias no painel demonstrativo não transformam automaticamente a aplicaç
 - Não há contas de autenticação, empresas, clientes, propostas, associações do portal ou buckets de armazenamento no Supabase na última consulta.
 - Não há conexão autenticada com Meta Ads, Google Ads ou GA4.
 - A execução de campanhas, alterações de orçamento e outras ações financeiras continuam fora do escopo do ambiente demonstrativo.
+
+
+## Central de gestão de projetos
+A página `projects.html` oferece um workspace demonstrativo com portfólio de projetos, cadastro e edição de escopo, cliente, categoria, responsável, datas e status; tarefas vinculadas, prioridades, observações, quadro Kanban, calendário de entregas, registro de decisões, indicadores operacionais, exportação CSV e backup/restauração JSON. Os registros usam chaves próprias no `localStorage` do navegador e não são sincronizados com o painel de tarefas antigo, outros dispositivos ou membros da equipe. A central não possui autenticação própria e não deve receber dados reais, pessoais, financeiros ou confidenciais. O progresso é calculado pelas tarefas vinculadas; não é uma previsão de prazo ou resultado.
