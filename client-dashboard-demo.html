@@ -434,7 +434,30 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
  if(length==="detalhado"&&topic!=="geral") answer+="\n\nSe sua dúvida for sobre uma situação específica, descreva o contexto sem compartilhar senhas, documentos ou dados financeiros. Assim posso direcionar melhor a orientação.";
  return answer;
  }
- function aiSend(raw){const value=raw.trim();if(!value)return;aiAdd(value,"Você");const field=document.getElementById("aiInput");field.value="";document.getElementById("aiStatus").textContent="Preparando uma resposta demonstrativa…";const typing=document.createElement("div");typing.className="ai-typing";typing.setAttribute("aria-label","Assistente preparando resposta");for(let i=0;i<3;i++){const dot=document.createElement("i");typing.append(dot);}aiMessages.append(typing);aiMessages.scrollTop=aiMessages.scrollHeight;window.setTimeout(()=>{typing.remove();aiAdd(aiReply(value),aiName.value.trim()||"Assistente Vitrine");document.getElementById("aiStatus").textContent="Resposta demonstrativa baseada na central de informações local. Ainda não é uma IA conectada; nada foi enviado ou salvo.";},550);}
+ async function aiSend(raw){
+  const value=raw.trim();if(!value)return;
+  aiAdd(value,"Você");
+  const field=document.getElementById("aiInput");field.value="";
+  const sendButton=aiForm.querySelector('button[type="submit"]');
+  if(sendButton)sendButton.disabled=true;
+  document.getElementById("aiStatus").textContent="A IA está preparando uma resposta…";
+  const typing=document.createElement("div");typing.className="ai-typing";
+  typing.setAttribute("aria-label","Assistente preparando resposta");
+  for(let i=0;i<3;i++){const dot=document.createElement("i");typing.append(dot);}
+  aiMessages.append(typing);aiMessages.scrollTop=aiMessages.scrollHeight;
+  try{
+   const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value})});
+   const data=await response.json().catch(()=>({}));
+   typing.remove();
+   if(!response.ok)throw new Error(data.error||"Não foi possível obter uma resposta.");
+   aiAdd(data.answer,aiName.value.trim()||"Assistente Vitrine");
+   document.getElementById("aiStatus").textContent="Resposta gerada pelo atendimento inteligente da Vitrine.";
+  }catch(error){
+   typing.remove();
+   aiAdd(error.message||"O atendimento inteligente está temporariamente indisponível. Tente novamente mais tarde.",aiName.value.trim()||"Assistente Vitrine");
+   document.getElementById("aiStatus").textContent="A IA ainda pode estar em configuração. Nenhuma mensagem foi salva nesta demonstração.";
+  }finally{if(sendButton)sendButton.disabled=false;field.focus();}
+ }
  document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>aiSend(button.dataset.aiPrompt)));
 
  aiForm.addEventListener("submit",e=>{e.preventDefault();aiSend(document.getElementById("aiInput").value);});
