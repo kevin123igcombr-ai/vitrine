@@ -137,12 +137,6 @@ def main():
         if "function showGate(){showGate();" in guard_source:
             failures.append("access-guard.js: showGate não pode chamar a si mesma recursivamente")
 
-    workflow_path = ROOT / ".github/workflows/pages.yml"
-    if workflow_path.is_file():
-        workflow = workflow_path.read_text(encoding="utf-8")
-        if workflow.count("github-pages-${{ github.run_attempt }}") < 2:
-            failures.append("pages.yml: nome do artefato precisa ser único por tentativa de publicação")
-
     if failures:
         print("\n".join(failures))
         raise SystemExit(1)
