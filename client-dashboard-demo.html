@@ -12,6 +12,9 @@
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr);gap:14px}}
 @media(max-width:650px){.top{padding:0 15px;height:60px}.layout{display:block;margin:18px auto;padding:0 14px}.side{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px;margin-bottom:15px}.side small{display:none}.side a{white-space:nowrap;padding:10px;font-size:11px}.side .demo-link{margin:0}.welcome{padding:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.table-wrap{overflow-x:auto}.table{min-width:520px}.card{padding:14px}.metric{font-size:23px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
+
+.ticket-choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;cursor:pointer;color:var(--ink);display:grid;gap:4px;font:inherit;min-height:68px}.ticket-choice[aria-pressed="true"]{border-color:#a9c66a;background:#f5f8ed}.ticket-choice strong{font-size:11px}.ticket-choice span,.ticket-choice small{font-size:10px;color:var(--muted)}.chat-bubble{max-width:88%;padding:10px 12px;border-radius:12px;background:#f1f3eb;font-size:11px;justify-self:start;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.client{background:#eaf1fb;justify-self:end}.chat-bubble b{display:block;font-size:10px;margin-bottom:4px}.chat-bubble time{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+@media(max-width:650px){.support-layout{grid-template-columns:1fr!important}.ticket-choice{min-height:60px}}
 </style>
 </head>
 <body>
@@ -19,7 +22,7 @@
 <div class="layout">
 <nav class="side" aria-label="Navegação do portal">
 <small>Portal da empresa</small>
-<a href="#visao">◫ Visão geral</a><a href="#identidade">✦ Identidade</a><a href="#campanhas">▤ Campanhas</a><a href="#tarefas">☑ Tarefas</a><a href="#linha-tempo">◷ Linha do tempo</a><a href="#resultados">↗ Resultados</a><a href="#aprovacoes">✓ Aprovações</a><a href="#relatorios">▧ Relatórios</a><a href="#comunicacao">◎ Comunicação</a>
+<a href="#visao">◫ Visão geral</a><a href="#identidade">✦ Identidade</a><a href="#campanhas">▤ Campanhas</a><a href="#tarefas">☑ Tarefas</a><a href="#linha-tempo">◷ Linha do tempo</a><a href="#resultados">↗ Resultados</a><a href="#aprovacoes">✓ Aprovações</a><a href="#relatorios">▧ Relatórios</a><a href="#atendimento">◎ Atendimento</a><a href="#comunicacao">◎ Comunicação</a>
 <a class="demo-link" href="./client-demo.html">← Pré-contratação</a>
 </nav>
 <main class="main">
@@ -46,7 +49,20 @@
 <section class="section" id="aprovacoes"><div class="section-head"><div><h2>Aprovações e decisões</h2><p class="section-desc">Área para revisar materiais e propostas quando o fluxo real estiver habilitado.</p></div></div>
 <article class="card"><div class="approval"><div><span class="status blue">Exemplo · aguardando revisão</span><strong style="margin-top:8px">Plano de campanha — reconhecimento</strong><p>Resumo estratégico e canais sugeridos para avaliação.</p></div><span class="fake-button light" aria-label="Ação ilustrativa indisponível">Somente visualização</span></div><div class="notice" style="margin-top:14px">Nenhuma aprovação será registrada nesta demonstração. No portal real, decisões deverão ser autenticadas, autorizadas e registradas no histórico.</div></article></section>
 <section class="section" id="relatorios"><div class="section-head"><div><h2>Relatórios e documentos</h2><p class="section-desc">Organização de entregas e análises da equipe.</p></div></div><article class="card"><div class="report-row"><div><strong>Relatório de desempenho</strong><span>Exemplo de estrutura · ainda não disponível</span></div><span class="status gray">Não publicado</span></div><div class="report-row"><div><strong>Planejamento estratégico</strong><span>Exemplo de documento · ainda não disponível</span></div><span class="status gray">Não publicado</span></div><div class="report-row"><div><strong>Resumo mensal</strong><span>Exemplo de acompanhamento · ainda não disponível</span></div><span class="status gray">Não publicado</span></div></article></section>
-<section class="section" id="comunicacao"><div class="section-head"><div><h2>Comunicação com a Vitrine</h2><p class="section-desc">Exemplo de mural para atualizações e próximos passos.</p></div></div><article class="card"><div class="message-row"><span class="message-dot"></span><div style="flex:1"><strong>Boas-vindas à Vitrine</strong><span>Mensagem demonstrativa · alinhamento inicial e apresentação da equipe.</span></div><span class="status gray">Exemplo</span></div><div class="message-row"><span class="message-dot"></span><div style="flex:1"><strong>Próxima reunião de planejamento</strong><span>Espaço para registrar data, pauta e responsáveis quando o calendário estiver integrado.</span></div><span class="status gray">Exemplo</span></div><div class="notice" style="margin-top:13px">Mensagens e contatos reais ainda não estão conectados neste ambiente.</div></article></section>
+<section class="section" id="atendimento"><div class="section-head"><div><h2>Central de atendimento</h2><p class="section-desc">Acompanhe conversas, dúvidas e solicitações em um só lugar.</p></div><span class="status gray">Ambiente demonstrativo</span></div>
+<div class="banner"><strong>Atendimento fictício</strong>As conversas abaixo são exemplos. Você pode navegar, abrir solicitações e responder para testar a experiência, mas nada será enviado à equipe ou salvo após sair/atualizar a página.</div>
+<div class="support-layout" style="display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.5fr);gap:13px">
+<article class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font:700 14px Manrope">Suas conversas</strong><span class="status blue" id="ticketCount">3 solicitações</span></div>
+<div id="ticketList" style="display:grid;gap:8px;margin-top:13px">
+<button type="button" class="ticket-choice" data-ticket="0" aria-pressed="true"><strong>Planejamento da campanha</strong><span>Equipe Vitrine · Respondida</span><small>Vamos revisar os objetivos...</small></button>
+<button type="button" class="ticket-choice" data-ticket="1" aria-pressed="false"><strong>Dúvida sobre os relatórios</strong><span>Equipe Vitrine · Em andamento</span><small>Os indicadores serão exibidos...</small></button>
+<button type="button" class="ticket-choice" data-ticket="2" aria-pressed="false"><strong>Atualização de cadastro</strong><span>Equipe Vitrine · Concluída</span><small>Os dados de demonstração...</small></button>
+</div><button type="button" class="fake-button" id="newTicket" style="width:100%;margin-top:13px">＋ Nova solicitação</button></article>
+<article class="card" style="min-width:0"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px"><div><div class="eyebrow">Conversa selecionada</div><strong id="ticketTitle" style="display:block;font:700 16px Manrope;margin-top:4px">Planejamento da campanha</strong><span id="ticketMeta" class="metric-note">Protocolo DEMO-001 · Equipe Vitrine</span></div><span class="status" id="ticketStatus">Respondida</span></div>
+<div id="chatMessages" aria-live="polite" style="display:grid;gap:10px;padding:15px 0;min-height:180px;max-height:330px;overflow:auto"></div>
+<form id="supportForm" style="border-top:1px solid var(--line);padding-top:13px;display:grid;gap:9px"><label for="supportReply" style="font-size:11px;font-weight:700">Sua mensagem de teste</label><textarea id="supportReply" rows="3" maxlength="500" placeholder="Escreva uma resposta para testar a central..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit"></textarea><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span id="supportFeedback" class="metric-note" aria-live="polite">Mensagem ficará somente nesta visualização.</span><button class="fake-button" type="submit">Enviar resposta de teste</button></div></form></article></div>
+<div class="notice" style="margin-top:13px">Em uma versão real, a central precisará de autenticação, permissões por cliente, banco de dados, histórico auditável e notificações. Esses serviços ainda não estão conectados.</div></section>
+<section class="section" id="comunicacao"><div class="section-head"><div><h2>Mural de atualizações</h2><p class="section-desc">Avisos gerais e próximos passos da equipe.</p></div></div><article class="card"><div class="message-row"><span class="message-dot"></span><div style="flex:1"><strong>Boas-vindas à Vitrine</strong><span>Mensagem demonstrativa · alinhamento inicial e apresentação da equipe.</span></div><span class="status gray">Exemplo</span></div><div class="message-row"><span class="message-dot"></span><div style="flex:1"><strong>Próxima reunião de planejamento</strong><span>Espaço para registrar data, pauta e responsáveis quando o calendário estiver integrado.</span></div><span class="status gray">Exemplo</span></div></article></section>
 <footer class="foot">Vitrine · Portal demonstrativo · Dados fictícios · Sem autenticação, integrações ou transmissão de dados</footer>
 <script>
 (function(){
@@ -64,6 +80,29 @@
   document.documentElement.style.setProperty("--lime",tone.bg);
   document.getElementById("brandFeedback").textContent="Personalização aplicada somente nesta visualização.";
  });
+
+ const demoTickets=[
+  {title:"Planejamento da campanha",status:"Respondida",code:"DEMO-001",messages:[["Equipe Vitrine","Olá! Vamos revisar os objetivos do negócio e organizar as próximas etapas do planejamento."],["Você","Perfeito. Quero entender quais canais fazem mais sentido para a empresa."],["Equipe Vitrine","Ótimo ponto. Vamos comparar os canais com base no público, na oferta e nas metas definidas."]]},
+  {title:"Dúvida sobre os relatórios",status:"Em andamento",code:"DEMO-002",messages:[["Você","Quando vou conseguir acompanhar os resultados?"],["Equipe Vitrine","Os relatórios serão disponibilizados depois da configuração da mensuração e da validação dos dados."]]},
+  {title:"Atualização de cadastro",status:"Concluída",code:"DEMO-003",messages:[["Você","Preciso atualizar as informações da empresa."],["Equipe Vitrine","Solicitação recebida no exemplo. Em um portal real, a equipe confirmaria a atualização por aqui."]]}
+ ];
+ let activeTicket=0;
+ const list=document.getElementById("ticketList"),chat=document.getElementById("chatMessages");
+ function renderTicket(){
+  const t=demoTickets[activeTicket];document.getElementById("ticketTitle").textContent=t.title;document.getElementById("ticketMeta").textContent="Protocolo "+t.code+" · Equipe Vitrine";document.getElementById("ticketStatus").textContent=t.status;
+  chat.replaceChildren();
+  t.messages.forEach(([who,msg])=>{const bubble=document.createElement("div");bubble.className="chat-bubble"+(who==="Você"?" client":"");const author=document.createElement("b");author.textContent=who;const body=document.createElement("span");body.textContent=msg;const stamp=document.createElement("time");stamp.textContent="Mensagem demonstrativa";bubble.append(author,body,stamp);chat.append(bubble);});
+  [...list.querySelectorAll("button[data-ticket]")].forEach((b)=>b.setAttribute("aria-pressed",String(Number(b.dataset.ticket)===activeTicket)));
+  chat.scrollTop=chat.scrollHeight;
+ }
+ function renderList(){
+  list.replaceChildren();demoTickets.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className="ticket-choice";b.dataset.ticket=String(i);b.setAttribute("aria-pressed",String(i===activeTicket));const title=document.createElement("strong");title.textContent=t.title;const meta=document.createElement("span");meta.textContent="Equipe Vitrine · "+t.status;const last=document.createElement("small");last.textContent=t.messages[t.messages.length-1][1];b.append(title,meta,last);b.addEventListener("click",()=>{activeTicket=i;renderList();renderTicket();});list.append(b);});document.getElementById("ticketCount").textContent=demoTickets.length+" solicitações";
+ }
+ list.querySelectorAll("button[data-ticket]").forEach(b=>b.addEventListener("click",()=>{activeTicket=Number(b.dataset.ticket);renderList();renderTicket();}));
+ document.getElementById("newTicket").addEventListener("click",()=>{const t={title:"Nova solicitação de teste",status:"Aberta (local)",code:"DEMO-"+String(demoTickets.length+1).padStart(3,"0"),messages:[["Equipe Vitrine","Esta é uma nova conversa de demonstração. Conte abaixo qual seria sua solicitação."]]};demoTickets.push(t);activeTicket=demoTickets.length-1;renderList();renderTicket();document.getElementById("supportReply").focus();document.getElementById("supportFeedback").textContent="Solicitação criada somente nesta página.";});
+ document.getElementById("supportForm").addEventListener("submit",e=>{e.preventDefault();const field=document.getElementById("supportReply"),message=field.value.trim();if(!message)return;demoTickets[activeTicket].messages.push(["Você",message]);demoTickets[activeTicket].status="Resposta local";field.value="";renderList();renderTicket();document.getElementById("supportFeedback").textContent="Resposta adicionada apenas à simulação; nada foi enviado ou salvo.";});
+ renderList();renderTicket();
+
  const tasks=[...document.querySelectorAll(".demo-task")];
  function updateTasks(){const done=tasks.filter(x=>x.checked).length;document.getElementById("taskCounter").textContent=done+" de "+tasks.length+" concluídas";document.getElementById("taskProgress").style.width=(done/tasks.length*100)+"%";}
  tasks.forEach(x=>x.addEventListener("change",updateTasks));updateTasks();
