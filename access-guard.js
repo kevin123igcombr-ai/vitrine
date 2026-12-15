@@ -10,7 +10,7 @@ const gate=document.createElement("section");gate.id="vtAccessGate";gate.innerHT
 document.body.appendChild(gate);
 const logoutButton=document.createElement("button");logoutButton.id="vtStaffLogout";logoutButton.className="hidden";logoutButton.type="button";logoutButton.textContent="Sair do painel";document.body.appendChild(logoutButton);
 const $=id=>document.getElementById(id);
-let sb=null,authVersion=0;
+let sb=null,authVersion=0,loginInProgress=false;
 function withTimeout(promise,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" demorou mais de 15 segundos.")),15000))])}
 function status(msg,error=false){$("vtAccessStatus").textContent=msg;$("vtAccessStatus").classList.toggle("error",error)}
 async function authorize(session){
@@ -32,13 +32,13 @@ async function authorize(session){
 async function start(){
  if(!window.supabase){status("O serviço de autenticação não carregou. Atualize a página.",true);$("vtAccessSubmit").disabled=true;return}
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- $("vtAccessForm").addEventListener("submit",async e=>{e.preventDefault();$("vtAccessSubmit").disabled=true;status("Validando conta e permissões…");try{const {error}=await withTimeout(sb.auth.signInWithPassword({email:$("vtAccessEmail").value.trim(),password:$("vtAccessPassword").value}),"O login");if(error){status("Não foi possível entrar. Confira as credenciais e tente novamente.",true);return}const {data,error:sessionError}=await withTimeout(sb.auth.getSession(),"A leitura da sessão");if(sessionError)throw sessionError;await authorize(data.session)}catch(err){status(err&&err.message?err.message:"Falha inesperada no login. Tente novamente.",true)}finally{$("vtAccessSubmit").disabled=false}});
+ $("vtAccessForm").addEventListener("submit",async e=>{e.preventDefault();if(loginInProgress)return;loginInProgress=true;$("vtAccessSubmit").disabled=true;status("Validando conta e permissões…");try{const {error}=await withTimeout(sb.auth.signInWithPassword({email:$("vtAccessEmail").value.trim(),password:$("vtAccessPassword").value}),"O login");if(error){status("Não foi possível entrar. Confira as credenciais e tente novamente.",true);return}const {data,error:sessionError}=await withTimeout(sb.auth.getSession(),"A leitura da sessão");if(sessionError)throw sessionError;await authorize(data.session)}catch(err){status(err&&err.message?err.message:"Falha inesperada no login. Tente novamente.",true)}finally{loginInProgress=false;$("vtAccessSubmit").disabled=false}});
  logoutButton.addEventListener("click",()=>sb.auth.signOut());
  sb.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT"){authVersion++;gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão encerrada. Entre com sua conta de equipe.");}
  });
  const {data:{session},error}=await sb.auth.getSession();
- if(error)status("Não foi possível verificar a sessão. Entre novamente.",true);else await authorize(session);
+ if(error){if(!loginInProgress)status("Não foi possível verificar a sessão. Entre novamente.",true)}else if(session){if(!loginInProgress)await authorize(session)}else if(!loginInProgress){status("Entre com sua conta de equipe.")}
 }
 start();
 })();
