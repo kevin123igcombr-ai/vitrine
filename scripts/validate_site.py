@@ -96,7 +96,7 @@ def main():
             for marker in ('id="atendimento"', 'id="ticketList"', 'id="newTicket"', 'id="supportForm"', 'id="chatMessages"'):
                 if marker not in source:
                     failures.append(f"{filename}: central de atendimento sem {marker}")
-            if re.search(r"\\bfetch\\s*\\(|\\bXMLHttpRequest\\b|localStorage\\.|sessionStorage\\.", source):
+            if re.search(r"\bfetch\s*\(|\bXMLHttpRequest\b|localStorage\.|sessionStorage\.", source):
                 failures.append(f"{filename}: a demonstração de atendimento não pode transmitir ou persistir dados")
             if "nada será enviado" not in source and "nada foi enviado" not in source:
                 failures.append(f"{filename}: aviso de atendimento local ausente")
