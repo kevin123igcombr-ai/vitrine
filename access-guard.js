@@ -22,8 +22,9 @@ async function authorize(session){
   if(userError||!user){gate.classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão inválida. Entre novamente.",true);return false}
   const {data:members,error}=await withTimeout(sb.from("organization_members").select("organization_id,role").eq("user_id",user.id),"A consulta das permissões");
   if(version!==authVersion)return false;
-  const permitted=!error&&(members||[]).some(m=>allowedRoles.includes(m.role));
-  if(!permitted){await sb.auth.signOut();gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Esta conta não possui perfil de equipe autorizado. Solicite ao responsável da organização que configure seu acesso.",true);return false}
+  if(error){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("A sessão foi iniciada, mas o Supabase não permitiu consultar as permissões: "+(error.message||"erro de consulta"),true);return false}
+  const permitted=(members||[]).some(m=>allowedRoles.includes(m.role));
+  if(!permitted){await sb.auth.signOut();gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Login realizado, mas esta conta não possui perfil de equipe autorizado na organização.",true);return false}
   gate.classList.add("hidden");$("vtStaffLogout").classList.remove("hidden");document.body.style.overflow="";return true;
  }catch(e){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status(e&&e.message?e.message:"Não foi possível confirmar as permissões. Tente novamente mais tarde.",true);return false}
  finally{}
@@ -33,7 +34,10 @@ async function start(){
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  $("vtAccessForm").addEventListener("submit",async e=>{e.preventDefault();$("vtAccessSubmit").disabled=true;status("Validando conta e permissões…");try{const {error}=await withTimeout(sb.auth.signInWithPassword({email:$("vtAccessEmail").value.trim(),password:$("vtAccessPassword").value}),"O login");if(error){status("Não foi possível entrar. Confira as credenciais e tente novamente.",true);return}const {data,error:sessionError}=await withTimeout(sb.auth.getSession(),"A leitura da sessão");if(sessionError)throw sessionError;await authorize(data.session)}catch(err){status(err&&err.message?err.message:"Falha inesperada no login. Tente novamente.",true)}finally{$("vtAccessSubmit").disabled=false}});
  logoutButton.addEventListener("click",()=>sb.auth.signOut());
- sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>authorize(session),0)});
+ sb.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){authVersion++;gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão encerrada. Entre com sua conta de equipe.");}
+  if(event==="TOKEN_REFRESHED" && session){setTimeout(()=>authorize(session),0);}
+ });
  const {data:{session},error}=await sb.auth.getSession();
  if(error)status("Não foi possível verificar a sessão. Entre novamente.",true);else await authorize(session);
 }
