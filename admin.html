@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="Painel administrativo demonstrativo da Vitrine. Não insira dados reais."><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Painel administrativo da Vitrine com área de demonstração e gestão conectada."><meta name="robots" content="noindex,nofollow">
 <title>Painel Vitrine | Operação de tráfego</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +67,7 @@
 <button data-page="approvals"><span class="ico">✓</span>Aprovações<span class="navcount" id="approvalNavCount" hidden>0</span></button>
 <button data-page="reports"><span class="ico">▤</span>Relatórios</button><div class="navgroup">SISTEMA</div>
 <button data-page="integrations"><span class="ico">⌘</span>Integrações</button><button data-page="database"><span class="ico">▣</span>Banco de dados</button><button data-page="data"><span class="ico">⇧</span>Dados & backup</button>
-</nav><div class="sidebottom"><b>Modo demonstração</b><br>Dados ilustrativos neste navegador. Não insira dados pessoais, financeiros ou de clientes reais: o painel ainda não possui autenticação administrativa. Nenhuma conta de anúncios está conectada e nenhuma ação financeira é executada.<br><a href="./" style="display:inline-block;color:#fff;margin-top:12px;text-decoration:underline">← Voltar ao site Vitrine</a></div></aside>
+</nav><div class="sidebottom"><b>Ambiente misto</b><br>A seção Operação conectada utiliza dados reais do Supabase. As demais áreas identificadas como demonstração ainda usam dados locais. Nenhuma conta de anúncios está conectada e nenhuma ação financeira é executada.<br><a href="./" style="display:inline-block;color:#fff;margin-top:12px;text-decoration:underline">← Voltar ao site Vitrine</a></div></aside>
 <main class="main"><header class="top"><div class="topleft"><button class="mobilemenu" id="mobilemenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="side">☰</button><div class="crumb">Vitrine / <b id="crumb">Visão geral</b></div></div><div class="topright"><label class="admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="Ir para uma seção..." aria-label="Buscar seção no painel"><kbd>Ctrl K</kbd></label><a href="./client.html" class="btn light top-client" style="text-decoration:none">Área do cliente ↗</a><a href="./" class="btn light top-public" style="text-decoration:none">Ver site ↗</a><span class="demo">● AMBIENTE DE TESTE</span><div class="avatar" title="Vitrine">VT</div></div></header><div class="content" id="content"></div></main>
 </div>
 <div class="modalback" id="modalback"><section class="modal"><div class="modalhead"><h2 id="modaltitle">Adicionar empresa</h2><button class="close" id="closemodal">×</button></div><form id="modalform"></form></section></div><div class="toast" id="toast" role="status"></div>
@@ -240,7 +240,7 @@ adminSearch.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();adminSearch.focus()}if(e.key==="Escape"){document.getElementById("side").classList.remove("open");mobileMenu.setAttribute("aria-expanded","false");mobileMenu.setAttribute("aria-label","Abrir menu")}});
 document.getElementById("closemodal").onclick=closeModal;document.getElementById("modalback").addEventListener("click",e=>{if(e.target.id==="modalback")closeModal()});
 updateNavCounts();render();
-</script><button class="vt-assist-launch" id="vtAssistLaunch" type="button" aria-expanded="false" aria-controls="vtAssistPanel"><span class="vt-dot"></span> Falar com a Vitrine</button>
+</script><script src="./admin-live.js?v=20261215-1"></script><button class="vt-assist-launch" id="vtAssistLaunch" type="button" aria-expanded="false" aria-controls="vtAssistPanel"><span class="vt-dot"></span> Falar com a Vitrine</button>
 <section class="vt-assist" id="vtAssistPanel" role="dialog" aria-label="Assistente virtual da Vitrine" aria-modal="false">
 <header class="vt-assist-head"><div class="vt-assist-brand">VITRINE. <small>Assistente virtual · demonstração</small></div><button class="vt-assist-close" id="vtAssistClose" type="button" aria-label="Fechar assistente">×</button></header>
 <div class="vt-assist-messages" id="vtAssistMessages" aria-live="polite"><div class="vt-assist-msg bot">Olá! Sou o assistente virtual da Vitrine. Posso explicar nossos serviços, como funciona o tráfego pago e como solicitar um diagnóstico. Como posso ajudar?</div></div>
