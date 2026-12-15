@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151612">
+<title>Área do Cliente | Vitrine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#191a17;--muted:#77796f;--line:#e7e9df;--lime:#d9fa72;--dark:#151612;--green:#426b27;--red:#9d4037}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "DM Sans",sans-serif}.top{height:70px;background:var(--dark);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2))}.brand{font:800 21px Manrope;letter-spacing:.14em}.brand span{color:var(--lime)}.top a{color:#e8e9e1;text-decoration:none;font-size:12px}.wrap{max-width:1120px;margin:48px auto;padding:0 22px}.eyebrow{text-transform:uppercase;letter-spacing:.17em;color:var(--muted);font-size:10px;font-weight:700}h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0}h2{font-size:18px;margin:0}.sub{color:var(--muted);max-width:620px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 12px 35px #17181508}.login{max-width:470px;margin:55px auto}.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:12px;font-weight:700}.field input{height:45px;border:1px solid #dfe1d8;border-radius:9px;padding:0 12px;background:white}.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:700;background:var(--dark);color:white}.btn.primary{background:var(--lime);color:var(--dark)}.btn:disabled{opacity:.55;cursor:wait}.hint,.status{font-size:12px;color:var(--muted)}.notice{padding:12px 14px;border-radius:10px;background:#f3f6e9;color:#47572d;font-size:12px;margin-top:15px}.error{background:#fff0ee;color:var(--red)}[hidden]{display:none!important}.headrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:25px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}.metric{font-size:25px;font-weight:800;font-family:Manrope;margin-top:8px}.pill{display:inline-block;background:#edf4dd;color:#496327;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700}.proposal{display:grid;gap:10px}.proposal p{margin:0;color:var(--muted);font-size:12px}.money{font:700 21px Manrope}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d8dbd0;border-radius:12px}.foot{margin:40px 0 20px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:600px){.wrap{margin:30px auto}.card{padding:19px}.top{padding:0 18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">VITRINE<span>.</span></div><a href="./">Voltar ao site</a></header>
+<main class="wrap">
+<section id="login" class="card login">
+<div class="eyebrow">Acesso seguro</div><h1>Área do Cliente</h1>
+<p class="sub">Consulte as informações e propostas aprovadas da sua empresa em um espaço privado.</p>
+<form id="loginForm">
+<div class="field"><label for="email">E-mail cadastrado</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button class="btn primary" id="loginBtn" type="submit">Entrar na minha área</button>
+</form>
+<div id="loginMessage" class="notice">O acesso é criado individualmente pelo administrador da Vitrine. Não existe cadastro público nesta etapa. Nunca envie sua senha por mensagens.</div>
+</section>
+<section id="portal" hidden>
+<div class="eyebrow">Espaço privado da empresa</div><h1 id="welcome">Bem-vindo(a)</h1><p class="sub">Aqui aparecem somente os registros associados ao seu usuário e liberados para consulta.</p>
+<div class="headrow"><div><h2 id="companyName">Sua empresa</h2><div class="status" id="companyMeta"></div></div><button class="btn" id="logoutBtn" type="button">Sair da conta</button></div>
+<div class="grid">
+<article class="card"><div class="eyebrow">Propostas liberadas</div><div class="metric" id="proposalCount">—</div><p class="status">Propostas com status aprovado</p></article>
+<article class="card"><div class="eyebrow">Acesso</div><div class="metric" style="font-size:19px">Protegido</div><p class="status">Dados filtrados pelas permissões do banco</p></article>
+</div>
+<div class="headrow"><h2>Propostas aprovadas</h2></div>
+<div id="proposals" class="grid"><div class="empty">Carregando informações...</div></div>
+<div class="headrow"><h2>Relatórios e documentos</h2></div>
+<div class="card"><p class="sub">Esta seção será habilitada quando a Vitrine configurar armazenamento privado e relatórios reais. Nenhum arquivo fictício ou métrica estimada é exibido como resultado.</p><span class="pill">Preparação em andamento</span></div>
+<div id="portalMessage" class="notice" hidden></div>
+</section>
+<div class="foot">Vitrine · Área do Cliente · Nunca compartilhe suas credenciais. A Vitrine não garante resultados de campanhas.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://jeqiadabjefnnvckxpjp.supabase.co";
+const SUPABASE_KEY="sb_publishable_gGXsGMMAQ5Vltu2Jkm0kSA_mW4fxlew";
+const $=id=>document.getElementById(id);
+let client=null;
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function message(text,error=false){$("loginMessage").textContent=text;$("loginMessage").classList.toggle("error",error)}
+function portalMessage(text){$("portalMessage").textContent=text;$("portalMessage").hidden=!text}
+function init(){
+ if(!window.supabase){message("Não foi possível carregar o sistema de autenticação. Atualize a página.",true);$("loginBtn").disabled=true;return}
+ client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ $("loginForm").addEventListener("submit",login);
+ $("logoutBtn").addEventListener("click",logout);
+ client.auth.getSession().then(({data})=>renderSession(data.session)).catch(()=>message("Não foi possível verificar a sessão.",true));
+ client.auth.onAuthStateChange((_event,session)=>renderSession(session));
+}
+async function login(event){
+ event.preventDefault();const btn=$("loginBtn");btn.disabled=true;message("Verificando acesso...");
+ try{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error}
+ catch(error){message("Não foi possível entrar. Confira os dados ou peça ao administrador para verificar se sua conta e o vínculo da empresa foram configurados.",true)}
+ finally{btn.disabled=false}
+}
+async function logout(){await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;message("Você saiu da sua conta.")}
+async function renderSession(session){
+ $("login").hidden=!!session;$("portal").hidden=!session;
+ if(!session)return;
+ $("welcome").textContent="Bem-vindo(a)";
+ $("proposals").innerHTML='<div class="empty">Carregando...</div>';
+ const {data:links,error}=await client.from("client_portal_memberships").select("organization_id,client_id,clients(company_name,industry,stage)").eq("user_id",session.user.id);
+ if(error){portalMessage("Não foi possível carregar o vínculo da empresa. O administrador deve revisar a configuração de acesso.");$("proposals").innerHTML="";return}
+ if(!links||!links.length){$("companyName").textContent="Empresa ainda não vinculada";$("companyMeta").textContent="Solicite ao administrador da Vitrine a associação do seu usuário à empresa correta.";$("proposalCount").textContent="0";$("proposals").innerHTML='<div class="empty">Nenhuma empresa foi associada a esta conta.</div>';return}
+ if(links.length>1){$("companyName").textContent="Empresas vinculadas";$("companyMeta").textContent=links.length+" empresas";}else{
+  const company=links[0].clients||{};$("companyName").textContent=company.company_name||"Sua empresa";$("companyMeta").textContent=[company.industry,company.stage].filter(Boolean).join(" · ");
+ }
+ const cards=[];
+ for(const link of links){
+  const {data:rows,error:proposalError}=await client.from("campaign_proposals").select("id,title,platform,objective,proposed_monthly_budget,status,created_at").eq("organization_id",link.organization_id).eq("client_id",link.client_id).eq("status","approved").order("created_at",{ascending:false});
+  if(proposalError){portalMessage("Algumas propostas não puderam ser carregadas. Entre em contato com a equipe.");continue}
+  for(const p of rows||[])cards.push(p);
+ }
+ $("proposalCount").textContent=String(cards.length);
+ $("proposals").innerHTML=cards.length?cards.map(p=>'<article class="card proposal"><span class="pill">Aprovada</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.platform.replaceAll("_"," "))+' · '+esc(p.objective)+'</p><div class="money">'+Number(p.proposed_monthly_budget).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+' <span class="status">/ mês proposto</span></div><p>Proposta aprovada. O valor é um limite proposto, não confirmação de gasto.</p></article>').join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
+}
+init();
+</script>
+</body></html>
