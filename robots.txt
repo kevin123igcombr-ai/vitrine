@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kevin123igcombr-ai.github.io/vitrine/sitemap.xml
