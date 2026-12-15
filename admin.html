@@ -166,7 +166,7 @@ function initVitrineDatabase(){
  vtSupabase.auth.onAuthStateChange((_event,session)=>{if(vtDbEl("vtDbLogin"))vtDbShowSession(session)});
 }
 async function vtDbRefreshSession(){const {data}=await vtSupabase.auth.getSession();await vtDbShowSession(data.session)}
-async async function vtDbShowSession(session){
+async function vtDbShowSession(session){
  const auth=vtDbEl("vtDbAuth"),work=vtDbEl("vtDbWorkspace");if(!auth||!work)return;
  auth.hidden=!!session;work.hidden=!session;
  if(!session){vtDbStatus("Não conectado");return}
