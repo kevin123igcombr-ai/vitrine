@@ -394,49 +394,14 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
  // Assistente Vitrine: protótipo local com respostas orientativas pré-definidas.
  const aiMessages=document.getElementById("aiMessages"),aiForm=document.getElementById("aiForm");
  const aiName=document.getElementById("aiName"),aiClient=document.getElementById("aiClientName"),aiTone=document.getElementById("aiTone"),aiLength=document.getElementById("aiLength");
- let aiFirst=true;
+ let aiConversation=[];
  function aiAdd(text,who){const node=document.createElement("div");node.className="ai-msg"+(who==="Você"?" user":"");node.textContent=text;aiMessages.append(node);aiMessages.scrollTop=aiMessages.scrollHeight;}
  function aiRefresh(){const n=aiName.value.trim()||"Assistente Vitrine";document.getElementById("aiDisplayName").textContent=n;document.getElementById("aiAvatar").textContent=(n[0]||"V").toUpperCase();const client=aiClient.value.trim();document.getElementById("aiWelcome").textContent=client?"Olá, "+client+"! Você pode conversar no seu ritmo.":"Pode conversar no seu ritmo. Estou aqui para ajudar.";}
  [aiName,aiClient,aiTone,aiLength].forEach(el=>el.addEventListener("change",aiRefresh));aiName.addEventListener("input",aiRefresh);aiClient.addEventListener("input",aiRefresh);
- function aiReply(raw){
- const q=raw.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[!?.,;:()]/g," ").replace(/\\s+/g," ").trim();
- const has=(...words)=>words.some(w=>q.includes(w));
- const exact=(...words)=>words.some(w=>q===w);
- let topic="geral",answer="";
- const responses=[
-  {id:"greeting",keys:["oi","ola","bom dia","boa tarde","boa noite","tudo bem","e ai"],run:()=>["saudacao","Olá! Sou a assistente virtual da Vitrine. Posso explicar nossos serviços, planejamento de campanhas, anúncios, relatórios, propostas e o funcionamento do portal. O que você gostaria de entender?"]},
-  {id:"service",keys:["como funciona","o que voces fazem","o que a vitrine faz","servicos","servico","gestao de trafego","trafego pago","agencia"],run:()=>["servicos","A Vitrine atua com planejamento e gestão de tráfego pago. Em geral, o trabalho envolve:\n1. Entender o negócio, o público e os objetivos.\n2. Planejar canais, campanhas, orçamento e mensagens.\n3. Preparar e revisar anúncios e páginas.\n4. Acompanhar indicadores e propor melhorias.\nO escopo, os prazos e os valores precisam ser definidos em uma proposta antes de qualquer contratação."]},
-  {id:"start",keys:["comecar","comeco","primeiro passo","quero contratar","contratar","iniciar","comecar a trabalhar"],run:()=>["inicio","O primeiro passo é entender sua empresa e o que você deseja alcançar. Depois, a equipe avalia o cenário, identifica possibilidades e prepara uma proposta com escopo, canais, entregas, prazos e valores. Esta demonstração não registra uma contratação."]},
-  {id:"campaign",keys:["campanha","anuncio","anuncios","meta ads","facebook ads","instagram ads","google ads","tiktok ads","publico","segmentacao","criativo","criativos"],run:()=>["campanhas","Uma campanha é planejada a partir de cinco pontos principais:\n• Objetivo: o resultado que se pretende buscar.\n• Público: quem a empresa deseja alcançar.\n• Canal: onde os anúncios serão exibidos.\n• Criativos: imagens, vídeos e textos dos anúncios.\n• Mensuração: indicadores usados para avaliar o desempenho.\nA campanha só deve ser publicada depois da revisão e autorização necessárias. Nesta página, tudo é demonstrativo; não há anúncios ativos."]},
-  {id:"budget",keys:["orcamento","verba","investimento","quanto custa","preco","precos","valor","valores","custo","gastar","dinheiro"],run:()=>["orcamento","Existem dois valores que precisam ficar claros: a verba destinada à plataforma de anúncios e o valor do serviço de gestão. Eles devem aparecer separadamente na proposta, junto com o período, as entregas e as condições. Não há uma tabela de preços confirmada nesta demonstração, então não vou inventar um valor."]},
-  {id:"platform",keys:["qual plataforma","qual canal","meta","google","instagram","facebook","tiktok","youtube","linkedin"],run:()=>["plataformas","A escolha da plataforma depende do público, da oferta e do objetivo. Meta Ads pode ajudar em estratégias no Instagram e Facebook; Google Ads pode atender buscas e outras posições da rede Google. Outros canais podem fazer sentido conforme o negócio. A recomendação correta exige conhecer a empresa — não existe uma plataforma ideal para todos."]},
-  {id:"results",keys:["resultado","relatorio","relatorios","metricas","desempenho","alcance","impressoes","cliques","conversao","conversoes","roi","roas","cpc","cpm","ctr","lead","leads"],run:()=>["relatorios","Os relatórios devem mostrar o período analisado e explicar os indicadores relevantes. Alguns exemplos:\n• Alcance: pessoas únicas que viram o anúncio.\n• Impressões: quantidade de exibições.\n• Cliques: vezes em que houve clique.\n• CPC: custo médio por clique.\n• Conversões: ações definidas como importantes, como um cadastro ou compra.\n• ROAS: receita atribuída aos anúncios em relação ao investimento em mídia.\nOs números desta demonstração não são dados reais nem resultados garantidos."]},
-  {id:"proposal",keys:["proposta","contrato","aprovacao","aprovar","rejeitar","escopo","entrega","prazo"],run:()=>["propostas","Uma proposta deve deixar claro o objetivo, o escopo do serviço, os canais atendidos, as entregas, os prazos, os valores e as responsabilidades de cada parte. A aprovação de uma proposta não significa, por si só, que uma campanha já esteja ativa. As condições precisam ser confirmadas pela equipe."]},
-  {id:"billing",keys:["nota fiscal","fatura","cobranca","pagamento","pix","boleto","reembolso","financeiro"],run:()=>["financeiro","Questões financeiras precisam ser verificadas com a equipe responsável e com base nos documentos da contratação. Esta demonstração não processa pagamentos, não emite cobranças e não confirma valores, vencimentos ou reembolsos. Não compartilhe dados bancários ou informações de cartão aqui."]},
-  {id:"portal",keys:["portal","login","entrar","acesso","senha","cadastro","conta","nao consigo acessar","esqueci"],run:()=>["acesso","O portal é destinado a acompanhar informações da empresa vinculada à conta autorizada. Se você não consegue entrar, confirme se está usando o endereço e o e-mail corretos e peça à equipe responsável para verificar seu acesso. Nunca envie sua senha ou códigos de autenticação nesta conversa."]},
-  {id:"privacy",keys:["privacidade","dados pessoais","lgpd","seguranca","seguro","meus dados","excluir dados"],run:()=>["privacidade","Informações de clientes devem ser tratadas com acesso restrito e finalidade definida. Esta página é uma demonstração: as mensagens da assistente ficam somente na memória da página e desaparecem ao atualizá-la. Não envie senhas, documentos, dados bancários ou informações confidenciais aqui."]},
-  {id:"human",keys:["atendente","pessoa real","humano","falar com alguem","falar com uma pessoa","equipe","suporte humano"],run:()=>["equipe","Claro. Quando a dúvida exige análise de uma conta, contrato, cobrança ou campanha específica, o correto é falar com a equipe responsável. Nesta demonstração, não consigo encaminhar sua mensagem nem chamar um atendente real."]},
-  {id:"guarantee",keys:["garantia","garantir","garante","vendas garantidas","resultado garantido","quantas vendas"],run:()=>["expectativas","Não é responsável prometer um número específico de vendas, leads ou retorno. Os resultados dependem de fatores como oferta, mercado, página, orçamento, concorrência e execução. O trabalho deve ser acompanhado por indicadores e ajustes, sem garantia de resultado."]},
-  {id:"thanks",keys:["obrigado","obrigada","valeu","agradeco","agradeço"],run:()=>["agradecimento","Por nada! Se quiser, pode mandar outra dúvida. Vou explicar por etapas e sem complicar."]},
-  {id:"goodbye",keys:["tchau","ate mais","até mais","encerrar"],run:()=>["despedida","Até mais! Quando precisar, consulte a equipe da Vitrine pelos canais oficiais."]}
- ];
- const found=responses.find(item=>item.keys.some(key=>q.includes(key)) || item.keys.some(key=>exact(key)));
- if(found){const result=found.run();topic=result[0];answer=result[1];}
- else{
-  topic="geral";
-  answer="Não encontrei uma resposta segura para essa pergunta ainda. Para não inventar informações, preciso entender melhor o contexto.\n\nPosso orientar sobre serviços da Vitrine, início do trabalho, campanhas e anúncios, plataformas, orçamento, relatórios, propostas, pagamentos, acesso ao portal e privacidade.\n\nQual é o assunto ou qual parte você gostaria que eu explicasse?";
- }
- const client=aiClient.value.trim(),tone=aiTone.value,length=aiLength.value;
- if(tone==="acolhedor"&&topic!=="saudacao"&&topic!=="agradecimento"&&topic!=="despedida") answer=(client?"Claro, "+client+"! ":"Claro! ")+answer;
- else if(tone==="descontraido"&&topic!=="saudacao"&&topic!=="agradecimento"&&topic!=="despedida") answer="Vamos por partes! "+answer;
- else if(tone==="profissional") answer="Obrigado pela sua mensagem. "+answer;
- if(length==="curto"&&answer.length>230){const cut=answer.lastIndexOf(". ",225);answer=answer.slice(0,cut>100?cut+1:225)+"…";}
- if(length==="detalhado"&&topic!=="geral") answer+="\n\nSe sua dúvida for sobre uma situação específica, descreva o contexto sem compartilhar senhas, documentos ou dados financeiros. Assim posso direcionar melhor a orientação.";
- return answer;
- }
  async function aiSend(raw){
   const value=raw.trim();if(!value)return;
   aiAdd(value,"Você");
+  aiConversation.push({role:"user",content:value});
   const field=document.getElementById("aiInput");field.value="";
   const sendButton=aiForm.querySelector('button[type="submit"]');
   if(sendButton)sendButton.disabled=true;
@@ -446,13 +411,15 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
   for(let i=0;i<3;i++){const dot=document.createElement("i");typing.append(dot);}
   aiMessages.append(typing);aiMessages.scrollTop=aiMessages.scrollHeight;
   try{
-   const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value})});
+   const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:value,messages:aiConversation.slice(-12),preferences:{tone:aiTone.value,length:aiLength.value,assistantName:aiName.value.trim(),clientName:aiClient.value.trim()}})});
    const data=await response.json().catch(()=>({}));
    typing.remove();
    if(!response.ok)throw new Error(data.error||"Não foi possível obter uma resposta.");
    aiAdd(data.answer,aiName.value.trim()||"Assistente Vitrine");
+   aiConversation.push({role:"assistant",content:data.answer});
    document.getElementById("aiStatus").textContent="Resposta gerada pelo atendimento inteligente da Vitrine.";
   }catch(error){
+   aiConversation.pop();
    typing.remove();
    aiAdd(error.message||"O atendimento inteligente está temporariamente indisponível. Tente novamente mais tarde.",aiName.value.trim()||"Assistente Vitrine");
    document.getElementById("aiStatus").textContent="A IA ainda pode estar em configuração. Nenhuma mensagem foi salva nesta demonstração.";
@@ -461,7 +428,7 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
  document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>aiSend(button.dataset.aiPrompt)));
 
  aiForm.addEventListener("submit",e=>{e.preventDefault();aiSend(document.getElementById("aiInput").value);});
- document.getElementById("aiReset").addEventListener("click",()=>{aiMessages.replaceChildren();aiAdd("Olá! Sou "+(aiName.value.trim()||"Assistente Vitrine")+". Como posso ajudar?","Assistente");document.getElementById("aiStatus").textContent="Conversa reiniciada nesta página."});aiRefresh();
+ document.getElementById("aiReset").addEventListener("click",()=>{aiConversation=[];aiMessages.replaceChildren();aiAdd("Olá! Sou "+(aiName.value.trim()||"Assistente Vitrine")+". Como posso ajudar?","Assistente");document.getElementById("aiStatus").textContent="Conversa reiniciada nesta página."});aiRefresh();
 
  const tasks=[...document.querySelectorAll(".demo-task")];
  function updateTasks(){const done=tasks.filter(x=>x.checked).length;document.getElementById("taskCounter").textContent=done+" de "+tasks.length+" concluídas";document.getElementById("taskProgress").style.width=(done/tasks.length*100)+"%";}
