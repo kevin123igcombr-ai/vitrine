@@ -1,54 +1,59 @@
 # Vitrine — site e operação de tráfego pago
 
-A Vitrine está sendo estruturada como uma agência/plataforma de planejamento, análise e gestão de tráfego pago para empresas de diferentes portes.
+A Vitrine está sendo estruturada como uma plataforma de planejamento, análise e gestão de tráfego pago para empresas de diferentes portes.
 
 ## Endereços
 - Site institucional: https://kevin123igcombr-ai.github.io/vitrine/
-- Painel demonstrativo: https://kevin123igcombr-ai.github.io/vitrine/admin.html
+- Painel administrativo demonstrativo: https://kevin123igcombr-ai.github.io/vitrine/admin.html
+- Área do cliente: https://kevin123igcombr-ai.github.io/vitrine/client.html
+- Repositório: https://github.com/kevin123igcombr-ai/vitrine
 
-## Estado real do projeto
-- O site institucional é uma página estática publicada no GitHub Pages.
-- `admin.html` é um protótipo visual. Os cadastros ficam apenas no armazenamento local do navegador e são dados de demonstração.
-- O banco de dados Supabase ainda não foi provisionado nem conectado.
-- A migração inicial de banco e as instruções de arquitetura estão em `supabase/migrations/`.
-- Meta Ads, Google Ads e Google Analytics ainda não estão conectados.
-- Não há campanhas reais, dados de desempenho reais ou execução de anúncios pelo painel.
+## Estado verificado do projeto
+- O site institucional, o painel administrativo e a área do cliente são páginas estáticas publicadas no GitHub Pages.
+- O painel administrativo ainda mantém empresas, campanhas, tarefas, solicitações e automações demonstrativas no armazenamento local do navegador. Esses dados não são compartilhados entre dispositivos ou usuários.
+- O formulário público também não envia solicitações a um servidor; os registros de demonstração ficam no navegador.
+- A área do cliente possui estrutura de autenticação Supabase, mas não deve ser considerada pronta para clientes reais até concluir os testes de autenticação, associação de membros e políticas de acesso.
+- O projeto Supabase `vitrine` está ativo na região `us-east-1`.
+- Foram verificadas sete tabelas públicas: `organizations`, `organization_members`, `clients`, `campaign_proposals`, `approval_events`, `audit_events` e `client_portal_memberships`. Todas estão com RLS habilitado.
+- As tabelas consultadas estavam sem registros no momento da verificação. Não foram encontrados usuários de operação ou clientes cadastrados nesta verificação.
+- A verificação de segurança do Supabase não retornou alertas. A verificação de desempenho apontou três índices ausentes ligados às chaves estrangeiras de `client_portal_memberships` e duas políticas permissivas de leitura em tabelas com acesso interno e acesso do portal. Esses pontos devem ser revisados e testados antes do uso com dados reais.
+- Meta Ads, Google Ads e Google Analytics ainda não estão conectados a fontes de dados autorizadas. Não há métricas reais de campanha exibidas no painel.
 
-## Arquitetura prevista
-1. **Frontend:** site institucional e painel.
-2. **Autenticação:** Supabase Auth, com usuários individuais.
+## Arquitetura
+1. **Frontend:** site institucional, painel administrativo e área do cliente.
+2. **Autenticação:** Supabase Auth, com contas individuais e sem cadastro público aberto.
 3. **Banco:** PostgreSQL/Supabase com isolamento por organização e políticas RLS.
-4. **API segura:** Supabase Edge Functions para validação de permissões e integrações no servidor.
-5. **Plataformas de mídia:** Meta Ads e Google Ads, começando por leitura de dados com permissões mínimas.
-6. **Aprovação:** cada ação de impacto financeiro precisa de autorização explícita e registro.
-7. **Auditoria:** histórico de decisões e alterações.
+4. **API segura:** funções de servidor para validar permissões e integrar plataformas; não colocar segredos no frontend.
+5. **Plataformas de mídia:** começar com leitura de dados autorizada de Meta Ads, Google Ads e Analytics.
+6. **Aprovação:** cada ação com impacto financeiro precisa de autorização explícita e registro.
+7. **Auditoria:** histórico de decisões e alterações relevantes.
 
 ## Regras de operação
-- A automação limitada pode analisar dados e preparar recomendações.
-- Nenhuma campanha pode ser publicada, pausada ou alterada sem aprovação prévia explícita.
+- A automação pode organizar informações, analisar dados disponíveis e preparar recomendações.
+- Nenhuma campanha pode ser publicada, pausada ou alterada sem aprovação prévia explícita do responsável pela conta.
 - Nenhum orçamento pode ser aumentado automaticamente.
-- A aprovação interna de uma proposta não executa a campanha.
-- Limites por cliente e período devem ser configurados antes de qualquer futura execução.
-- Se os dados forem insuficientes, o sistema deve sinalizar isso em vez de inventar resultados.
+- Aprovar uma proposta no painel demonstrativo altera apenas o status visual; não executa campanhas.
+- Limites por cliente e período devem ser definidos antes de qualquer futura execução.
+- Se os dados forem insuficientes, o sistema deve indicar a ausência de dados em vez de inventar resultados.
 
 ## Segurança e privacidade
 - Nunca adicionar senhas, tokens OAuth, chaves privadas ou chaves service-role ao HTML, JavaScript público, repositório ou navegador.
-- Segredos ficam apenas em ambiente de servidor protegido.
+- Segredos ficam somente em ambiente de servidor protegido.
 - A service-role key ignora RLS e nunca deve ser usada no frontend.
-- Aplicar o princípio do menor privilégio e testar o isolamento entre organizações.
-- Coletar somente dados necessários e obter as autorizações apropriadas.
-- Dados reais de clientes só devem ser cadastrados depois de autenticação, RLS, backups e controles de acesso serem testados.
+- Aplicar o princípio do menor privilégio e testar o isolamento entre organizações e entre clientes do portal.
+- Coletar somente os dados necessários e obter as autorizações apropriadas.
+- Não usar o painel demonstrativo para armazenar dados reais ou sensíveis de clientes.
+- Backups locais são arquivos JSON; devem ser guardados em local privado e não substituem backups gerenciados do banco.
 
-## Preparação do backend
-A configuração de infraestrutura precisa ser feita em uma conta Supabase administrada pelo responsável autorizado pela operação:
-1. Criar um projeto de teste no Supabase.
-2. Aplicar `supabase/migrations/0001_vitrine_ads_core.sql`.
-3. Configurar autenticação, URLs permitidas e usuários.
-4. Validar o acesso de owner, manager, analyst e viewer.
-5. Configurar secrets exclusivamente no ambiente de servidor.
-6. Só então iniciar a conexão do painel com a API.
-
-O arquivo `.env.example` contém apenas nomes de variáveis; não coloque valores reais nele.
+## Próximas etapas antes de produção
+1. Testar as políticas RLS com contas de owner, manager, analyst, viewer e cliente do portal.
+2. Revisar os índices ausentes e as políticas permissivas de leitura apontadas pelo advisor de desempenho.
+3. Criar e testar usuários autorizados, sem habilitar cadastro público irrestrito.
+4. Concluir a associação de usuários do portal aos registros de clientes.
+5. Implementar API/Edge Functions para operações que exigem segredos.
+6. Conectar fontes de anúncios com permissões mínimas, começando por leitura.
+7. Testar backups, restauração e recuperação de falhas.
+8. Fazer testes de ponta a ponta em ambiente de staging antes de inserir dados reais.
 
 ## Limites desta entrega
-Esta alteração prepara o modelo de dados e a documentação, mas não cria uma conta Supabase, não implanta um backend, não configura OAuth e não conecta contas de anúncios. Essas etapas exigem acesso autorizado às contas externas e validação por um adulto responsável pela operação.
+As melhorias no painel demonstrativo não transformam automaticamente a aplicação estática em um sistema multiusuário. A publicação de páginas no GitHub Pages não implanta uma API de servidor, não conecta contas de anúncios e não autoriza movimentações financeiras.
