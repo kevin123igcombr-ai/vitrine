@@ -4,17 +4,18 @@ const assert = require("node:assert/strict");
 const handler = require("../api/assistant.js");
 
 function makeRequest(overrides = {}) {
+  const { headers = {}, body = {}, ...rest } = overrides;
   return {
     method: "POST",
+    ...rest,
     headers: {
       host: "vitrine.vercel.app",
       origin: "https://vitrine.vercel.app",
       "content-type": "application/json",
       "x-real-ip": "198.51.100.10",
-      ...overrides.headers
+      ...headers
     },
-    body: { message: "Olá, Vitrine." , ...overrides.body },
-    ...overrides
+    body: { message: "Olá, Vitrine.", ...body }
   };
 }
 
