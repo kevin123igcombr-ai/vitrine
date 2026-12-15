@@ -27,6 +27,22 @@
 @media(min-width:900px){.wrap{margin-top:58px}.login{margin-top:70px}}
 @media(max-width:600px){.wrap{padding:0 16px;margin:25px auto}.card{padding:18px}.headrow{align-items:flex-start}.grid{grid-template-columns:1fr}.top{padding:0 16px}.top a{font-size:11px}}
 
+
+/* Client experience refresh */
+.portal-intro{padding:25px 28px;border-radius:20px;background:linear-gradient(120deg,#151612,#30372a);color:#fff;margin:20px 0 28px;position:relative;overflow:hidden}
+.portal-intro:after{content:"V";position:absolute;right:22px;top:-45px;font:800 180px Manrope;color:#d9fa72;opacity:.1}
+.portal-intro p{color:#d0d4c6;max-width:650px;margin:7px 0 0}
+.portal-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#d9fa72;font-weight:700}
+.proposal{position:relative;overflow:hidden}
+.proposal:before{content:"";height:4px;position:absolute;top:0;left:0;right:0;background:#d9fa72}
+.proposal-track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0 2px}
+.proposal-step{font-size:10px;color:#777;display:flex;align-items:center;gap:6px}
+.proposal-step:before{content:"";width:8px;height:8px;border-radius:50%;background:#d9fa72;box-shadow:0 0 0 3px #d9fa7230;flex:none}
+.proposal-step.current{font-weight:800;color:#405c26}
+.portal-section-title{display:flex;align-items:center;gap:10px}
+.portal-section-title:before{content:"";width:4px;height:22px;background:#d9fa72;border-radius:5px}
+@media(max-width:600px){.portal-intro{padding:22px}.proposal-track{grid-template-columns:1fr;gap:7px}}
+
 </style>
 </head>
 <body>
@@ -43,13 +59,13 @@
 <div id="loginMessage" class="notice">O acesso é criado individualmente pelo administrador da Vitrine. Não existe cadastro público nesta etapa. Nunca envie sua senha por mensagens.</div>
 </section>
 <section id="portal" hidden>
-<div class="eyebrow">Espaço privado da empresa</div><h1 id="welcome">Bem-vindo(a)</h1><p class="sub">Aqui aparecem somente os registros associados ao seu usuário e liberados para consulta.</p>
+<section class="portal-intro"><div class="portal-kicker">Espaço privado da empresa</div><h1 id="welcome">Bem-vindo(a)</h1><p>Acompanhe as propostas aprovadas e consulte as informações disponibilizadas pela equipe Vitrine.</p></section>
 <div class="headrow"><div><h2 id="companyName">Sua empresa</h2><div class="status" id="companyMeta"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="refreshBtn" type="button">Atualizar informações</button><button class="btn" id="logoutBtn" type="button">Sair da conta</button></div></div>
 <div class="grid">
 <article class="card"><div class="eyebrow">Propostas liberadas</div><div class="metric" id="proposalCount">—</div><p class="status">Propostas com status aprovado</p></article>
 <article class="card"><div class="eyebrow">Acesso</div><div class="metric" style="font-size:19px">Protegido</div><p class="status">Dados filtrados pelas permissões do banco</p></article>
 </div>
-<div class="headrow"><h2>Propostas aprovadas</h2></div>
+<div class="headrow"><h2 class="portal-section-title">Propostas aprovadas</h2></div>
 <div id="proposals" class="grid"><div class="empty">Carregando informações...</div></div>
 <div class="headrow"><h2>Relatórios e documentos</h2></div>
 <div class="card"><p class="sub">Esta seção será habilitada quando a Vitrine configurar armazenamento privado e relatórios reais. Nenhum arquivo fictício ou métrica estimada é exibido como resultado.</p><span class="pill">Preparação em andamento</span></div>
@@ -111,7 +127,7 @@ async function renderSession(session){
   for(const p of rows||[])cards.push(p);
  }
  $("proposalCount").textContent=String(cards.length);
- $("proposals").innerHTML=cards.length?cards.map(p=>'<article class="card proposal"><span class="pill">Aprovada</span><h3>'+esc(p.title)+'</h3><p>'+esc(String(p.platform||"Canal não informado").replaceAll("_"," "))+' · '+esc(p.objective)+'</p><div class="money">'+(Number.isFinite(Number(p.proposed_monthly_budget))?Number(p.proposed_monthly_budget):0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+' <span class="status">/ mês proposto</span></div><p>Proposta aprovada. O valor é um limite proposto, não confirmação de gasto.</p></article>').join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
+ $("proposals").innerHTML=cards.length?cards.map(p=>'<article class="card proposal"><span class="pill">Proposta aprovada</span><h3>'+esc(p.title)+'</h3><p>'+esc(String(p.platform||"Canal não informado").replaceAll("_"," "))+' · '+esc(p.objective)+'</p><div class="proposal-track" aria-label="Etapas da proposta"><span class="proposal-step">Recebida</span><span class="proposal-step">Analisada</span><span class="proposal-step current">Aprovada</span></div><div class="money">'+(Number.isFinite(Number(p.proposed_monthly_budget))?Number(p.proposed_monthly_budget):0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+' <span class="status">/ mês proposto</span></div><p>Etapa da proposta: aprovada. Este acompanhamento não representa execução ou entrega de campanha.</p></article>').join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
  portalMessage("");
 }
 init();
