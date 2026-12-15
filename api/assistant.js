@@ -56,7 +56,7 @@ function cleanHistory(input, fallbackMessage) {
   if (!Array.isArray(input)) return [{ role: "user", content: fallbackMessage }];
   const cleaned = input.slice(-12).flatMap((item) => {
     if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string") return [];
-    const content = item.content.replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, "").trim().slice(0, 1600);
+    const content = item.content.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, 1600);
     return content ? [{ role: item.role, content }] : [];
   });
   // The explicit current message is authoritative; discard a mismatched final user turn.
@@ -81,7 +81,7 @@ module.exports = async function handler(req, res) {
   }
   if (!allowedOrigin(req)) return reply(res, 403, { error: "Origem não autorizada." });
   const contentType = req.headers["content-type"] || "";
-  if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
     return reply(res, 415, { error: "Envie a mensagem em formato JSON." });
   }
   if (!withinRateLimit(req)) {
