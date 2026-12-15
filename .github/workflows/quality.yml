@@ -35,3 +35,5 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+      - name: Test assistant API safety without external calls
+        run: node scripts/test_assistant_api.js
