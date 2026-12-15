@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "admin.html", "client.html", "intelligence.html")
+PAGES = ("index.html", "admin.html", "client.html", "intelligence.html", "privacy.html", "terms.html", "404.html")
 
 class PageParser(HTMLParser):
     def __init__(self):
