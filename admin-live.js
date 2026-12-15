@@ -10,8 +10,7 @@ function note(msg,error=false){const el=$("liveNotice");if(!el)return;el.textCon
 function pageShell(){
  const nav=$("nav"),content=$("content");
  if(!nav||!content||!window.supabase)return;
- if(!window.pages)window.pages={};
- window.pages.live="Operação conectada";
+ pages.live="Operação conectada";
  if(!nav.querySelector('[data-page="live"]')){
   const b=document.createElement("button");b.type="button";b.dataset.page="live";b.innerHTML='<span class="ico">◈</span>Operação conectada';nav.appendChild(b);
  }
