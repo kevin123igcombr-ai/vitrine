@@ -1,0 +1,21 @@
+/* VITRINE — design tokens compartilhados entre o site e os portais */
+:root{
+  --vitrine-paper:#f5f4f0;
+  --vitrine-white:#fff;
+  --vitrine-ink:#171715;
+  --vitrine-muted:#77766f;
+  --vitrine-line:#e4e2db;
+  --vitrine-acid:#d7fb68;
+  --vitrine-black:#090909;
+  --vitrine-font-body:"DM Sans",sans-serif;
+  --vitrine-font-display:"Manrope",sans-serif;
+  --vitrine-content-width:1200px;
+  --vitrine-focus:#829b42;
+  --vitrine-focus-ring:0 0 0 3px rgba(215,251,104,.55);
+}
+::selection{background:var(--vitrine-acid);color:var(--vitrine-ink)}
+:focus-visible{outline:3px solid var(--vitrine-focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
