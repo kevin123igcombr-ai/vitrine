@@ -47,6 +47,18 @@
 .skip-link:focus{transform:translateY(0)}
 :focus-visible{outline:3px solid #77952f;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Vitrine visual polish — layout, hierarchy and responsive comfort */
+:root{--radius-card:16px}
+::selection{background:var(--acid);color:var(--ink)}
+.btn,.service,.audience,.plan,.transparency-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.service:hover,.audience:hover,.plan:hover,.transparency-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px #17171512}
+.btn:focus-visible,.navlinks a:focus-visible,.faq-list summary:focus-visible{outline:3px solid #8da94a;outline-offset:4px}
+img{max-width:100%;height:auto}
+@media(min-width:1200px){.section{padding-top:104px;padding-bottom:104px}.hero-content{max-width:var(--max)}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,560px)}.section{padding:62px 0}.hero{min-height:560px}.hero-content{padding:72px 0}.hero h1{letter-spacing:-.055em;line-height:.98}.leadform{border-radius:14px}.plan{min-height:0}.footer{padding-top:38px}.vt-assist-launch{min-height:48px}}
+@media(hover:none){.service:hover,.audience:hover,.plan:hover,.transparency-card:hover{transform:none;box-shadow:none}}
+
 </style>
 <style>
 
