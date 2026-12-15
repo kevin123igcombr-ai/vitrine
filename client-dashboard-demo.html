@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151612"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f4f0"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Portal demonstrativo de acompanhamento de campanhas, planejamento, resultados e atendimento da Vitrine.">
 <title>Portal do Cliente | Vitrine — Demonstração</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -185,19 +185,121 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Sistema de interface profissional Vitrine — revisão integral */
+:root{--bg:#f5f4f0;--paper:#fff;--ink:#171715;--muted:#77766f;--line:#e4e2db;--lime:#d7fb68;--dark:#090909;--green:#657b2b;--shadow:0 12px 34px rgba(23,23,21,.055);--content:1200px}
+html{scroll-padding-top:100px}
+body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
+.skip-link{position:fixed;top:12px;left:12px;z-index:1000;padding:12px 16px;background:var(--lime);color:var(--ink);font-weight:800;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+.top{height:78px;padding:0 max(22px,calc((100% - var(--content))/2));display:flex;align-items:center;justify-content:space-between;gap:18px;background:rgba(245,244,240,.94);border-bottom:1px solid var(--line);box-shadow:0 4px 20px #17171508}
+.brand{text-decoration:none;font:800 25px Manrope,sans-serif;letter-spacing:.16em;color:var(--ink)}
+.brand span,.foot strong span{color:#8a8a80}
+.top-actions{display:flex;align-items:center;gap:22px}
+.portal-label{display:flex;align-items:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:.14em;color:#77766f}
+.portal-label i{width:5px;height:5px;border-radius:50%;background:#9ab54f;display:inline-block}
+.top a:not(.brand){text-decoration:none;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #aaa99f;padding:8px 0}
+.top a:not(.brand):hover{border-color:var(--ink)}
+.layout{max-width:var(--content);grid-template-columns:224px minmax(0,1fr);gap:26px;margin:32px auto;padding:0 22px}
+.side{top:100px;border-radius:3px;border-color:var(--line);padding:16px;box-shadow:var(--shadow)}
+.side small{padding:8px 10px 12px;font-size:9px;letter-spacing:.18em}
+.side a{min-height:43px;padding:10px 12px;border-radius:2px;font-size:11px;letter-spacing:.015em}
+.side a[aria-current="location"]{background:var(--lime);color:var(--ink);font-weight:800}
+.side a[aria-current="location"]:hover{background:var(--lime)}
+.main{min-width:0}
+.banner{border-radius:2px;border:1px solid #dce4c6;border-left:4px solid #9db64d;background:#f1f5e6;color:#465132;padding:14px 17px;font-size:11px;line-height:1.65}
+.banner strong{font:800 11px Manrope;letter-spacing:.08em;text-transform:uppercase}
+.welcome{border-radius:2px;padding:clamp(30px,4.5vw,50px);background:linear-gradient(110deg,#10110e 0%,#20231a 72%,#292d20 100%);box-shadow:none}
+.welcome:after{width:390px;height:390px;right:-140px;bottom:-260px}
+.welcome h1{font-size:clamp(36px,5vw,58px);line-height:1.02;letter-spacing:-.075em;max-width:760px}
+.welcome p{max-width:590px;font-size:13px;color:#c8c8bf;line-height:1.85}
+.welcome-foot{gap:8px;margin-top:22px}
+.tag{font-size:9px;letter-spacing:.1em;border:1px solid #ffffff22}
+.tag.lime{border-color:var(--lime)}
+.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.welcome-cta{display:inline-flex;align-items:center;gap:24px;min-height:44px;padding:0 15px;border:1px solid #ffffff60;color:#fff;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.welcome-cta.primary{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.welcome-cta:hover{transform:translateY(-2px);border-color:var(--lime)}
+.section{margin:36px 0 42px;scroll-margin-top:105px}
+.section-head{margin-bottom:17px;align-items:center}
+.section h2{font-size:clamp(22px,2.7vw,29px);line-height:1.12;letter-spacing:-.065em}
+.section-desc{font-size:12px;line-height:1.7;max-width:670px}
+.eyebrow{font-size:9px;letter-spacing:.17em}
+.card{border-radius:2px;border-color:var(--line);padding:21px;box-shadow:none}
+.card:hover{transform:translateY(-2px);border-color:#c9cfbb;box-shadow:0 12px 26px #1717150a}
+.grid{gap:13px}
+.metric{font-size:31px;letter-spacing:-.07em;line-height:1.2;margin:8px 0 4px}
+.metric-label{font-size:10px;line-height:1.5;letter-spacing:.025em}
+.metric-note{font-size:10px;line-height:1.6}
+.status{font-size:9px;letter-spacing:.08em;padding:5px 9px}
+.campaign{min-height:205px;align-content:start}
+.campaign .notice{margin-top:auto}
+.notice{font-size:11px;line-height:1.7;padding:13px 14px}
+.table{font-size:11px}
+.table th{font-size:9px;letter-spacing:.12em}
+.table td,.table th{padding:13px 10px}
+.task-progress-track{height:7px;background:#eeede7;overflow:hidden}
+.task-progress-track>div{transition:width .25s ease}
+.demo-task{width:18px!important;height:18px!important;flex:none;margin:1px 0 0;accent-color:#78983c}
+.demo-task:checked+span strong{text-decoration:line-through;text-decoration-color:#a0b46e;color:#77766f}
+.chart-empty{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:19px;background:linear-gradient(135deg,#fafaf7,#f2f2ec);border:1px dashed #d8d8ce}
+.chart-empty-icon{width:36px;height:36px;display:grid;place-items:center;background:var(--lime);font-size:20px}
+.chart-empty strong{font:700 14px Manrope}
+.chart-empty p{max-width:330px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.fake-button{border-radius:0;min-height:44px;padding:11px 17px;font-size:9px;letter-spacing:.11em}
+.ai-panel{border-radius:2px;padding:22px;background:#fff}
+.ai-head{padding-bottom:16px}
+.ai-avatar{border-radius:2px}
+.ai-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ai-controls label{font-size:10px;letter-spacing:.025em}
+.ai-controls input,.ai-controls select{border-radius:0;min-height:44px;padding:10px 12px}
+.ai-chat{border-radius:0;min-height:220px}
+.ai-msg{border-radius:0;font-size:12px;line-height:1.7}
+.ai-quick button{border-radius:0;min-height:38px}
+.ticket-choice{border-radius:0;min-height:72px;padding:13px}
+.ticket-choice[aria-pressed="true"]{background:#f2f6e7;box-shadow:inset 3px 0 #a3bf56}
+.chat-bubble{border-radius:0;font-size:12px;line-height:1.7}
+#supportReply{border-radius:0!important;min-height:92px;line-height:1.6}
+.report-row,.message-row{padding:16px 0}
+.back-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;background:var(--lime);color:var(--ink);font-size:20px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;z-index:35}
+.back-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 0 28px;font-size:9px;letter-spacing:.04em}
+.foot strong{font:800 16px Manrope;letter-spacing:.14em;color:var(--ink)}
+.foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid #aaa;padding-bottom:3px}
+:focus-visible{outline:3px solid #a4c64f;outline-offset:3px}
+@media(max-width:900px){.layout{grid-template-columns:195px minmax(0,1fr);gap:17px}.grid{gap:10px}.card{padding:16px}}
+@media(max-width:650px){
+ .top{height:66px;padding:0 15px}.brand{font-size:21px}.top-actions{gap:10px}.portal-label{font-size:7px;gap:5px}.top a:not(.brand){font-size:8px;letter-spacing:.04em}
+ .layout{display:block;margin:16px auto;padding:0 14px}
+ .side{position:sticky;top:66px;z-index:30;display:flex;overflow-x:auto;gap:4px;padding:8px;margin:0 -14px 15px;border-radius:0;border-left:0;border-right:0;border-top:0;box-shadow:0 5px 15px #1717150b;scrollbar-width:thin}
+ .side small{display:none}.side a{white-space:nowrap;flex:none;min-height:40px;padding:9px 11px}.side .demo-link{margin:0}
+ .banner{padding:12px 13px}.welcome{padding:27px 20px}.welcome h1{font-size:clamp(35px,10vw,48px)}.welcome:after{width:200px;height:200px;right:-90px;bottom:-140px}
+ .welcome-actions{gap:8px}.welcome-cta{flex:1;justify-content:space-between;gap:10px;padding:0 11px;font-size:8px}
+ .section{margin:27px 0 32px;scroll-margin-top:122px}.section h2{font-size:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:14px}.metric{font-size:25px}.two{grid-template-columns:1fr}
+ .ai-panel{padding:15px}.ai-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ai-chat{min-height:190px;max-height:45vh}.ai-quick button{flex:1 1 44%;font-size:10px}
+ .ai-compose{flex-direction:row}.ai-compose input{min-width:0}.ai-compose .fake-button{width:auto}
+ .support-layout{grid-template-columns:1fr!important;gap:10px!important}
+ .foot{align-items:flex-start;flex-direction:column}.back-top{right:13px;bottom:13px}
+}
+@media(max-width:390px){.portal-label{display:none}.grid{grid-template-columns:1fr}.ai-controls{grid-template-columns:1fr}.ai-compose{flex-direction:column}.ai-compose .fake-button{width:100%}.welcome-cta{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">VITRINE<span>.</span></div><a href="./client-demo.html">Voltar à prévia de contratação</a></header>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="brand" href="#visao" aria-label="Vitrine, início do portal">VITRINE<span>.</span></a><div class="top-actions"><span class="portal-label">PORTAL DO CLIENTE <i></i> DEMONSTRAÇÃO</span><a href="./client-demo.html">Voltar à prévia</a></div></header>
 <div class="layout">
 <nav class="side" aria-label="Navegação do portal">
 <small>Portal da empresa</small>
 <a href="#visao">◫ Visão geral</a><a href="#identidade">✦ Identidade</a><a href="#campanhas">▤ Campanhas</a><a href="#tarefas">☑ Tarefas</a><a href="#linha-tempo">◷ Linha do tempo</a><a href="#resultados">↗ Resultados</a><a href="#aprovacoes">✓ Aprovações</a><a href="#relatorios">▧ Relatórios</a><a href="#atendimento">◎ Atendimento</a><a href="#comunicacao">◎ Comunicação</a>
 <a class="demo-link" href="./client-demo.html">← Pré-contratação</a>
 </nav>
-<main class="main">
+<main class="main" id="conteudo">
 <div class="banner"><strong>Modo demonstração — ambiente fictício</strong>Empresa, campanhas, valores, indicadores, aprovações e mensagens são exemplos ilustrativos. Não representam uma conta real, não vêm de plataformas de anúncios e não geram gastos. Nenhuma ação será enviada ou gravada.</div>
-<section class="welcome" id="visao"><div class="eyebrow">Área do cliente · Visão pós-contratação</div><h1>Olá, <span id="companyTitle">Empresa Exemplo</span>!</h1><p>Acompanhe o planejamento, a operação e os próximos passos da sua estratégia digital em um só lugar.</p><div class="welcome-foot"><span class="tag lime">Plano demonstrativo</span><span class="tag">Ciclo ilustrativo · Dezembro 2026</span><span class="tag">Atendimento: exemplo</span></div></section>
+<section class="welcome" id="visao"><div class="eyebrow">Área do cliente · Visão pós-contratação</div><h1>Olá, <span id="companyTitle">Empresa Exemplo</span>!</h1><p>Acompanhe o planejamento, a operação e os próximos passos da sua estratégia digital em um só lugar.</p><div class="welcome-foot"><span class="tag lime">Plano demonstrativo</span><span class="tag">Ciclo ilustrativo · Dezembro 2026</span><span class="tag">Atendimento: exemplo</span></div><div class="welcome-actions"><a class="welcome-cta primary" href="#campanhas">Explorar planejamento <span>↗</span></a><a class="welcome-cta" href="#atendimento">Falar com atendimento <span>→</span></a></div></section>
 <section class="section" id="identidade"><div class="section-head"><div><h2>Identidade da empresa</h2><p class="section-desc">Personalize a aparência desta prévia como se o portal fosse da sua empresa.</p></div><span class="status gray">Configuração local</span></div><div class="two"><article class="card"><div class="eyebrow">Personalizar portal</div><div style="display:grid;gap:11px;margin-top:12px"><label style="display:grid;gap:5px;font-size:11px;font-weight:700" for="brandName">Nome da empresa<input id="brandName" maxlength="50" value="Empresa Exemplo" style="min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit"></label><label style="display:grid;gap:5px;font-size:11px;font-weight:700" for="brandSegment">Segmento<input id="brandSegment" maxlength="50" value="Serviços" style="min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit"></label><label style="display:grid;gap:5px;font-size:11px;font-weight:700" for="brandAccent">Cor de destaque<select id="brandAccent" style="min-height:42px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;background:#fff"><option value="lime">Verde-limão Vitrine</option><option value="blue">Azul</option><option value="violet">Violeta</option></select></label><button type="button" class="fake-button" id="applyBrand">Aplicar personalização</button><span id="brandFeedback" aria-live="polite" class="metric-note">A prévia não salva nem envia as alterações.</span></div></article><article class="card" style="display:flex;align-items:center;gap:15px"><div id="brandMonogram" style="width:58px;height:58px;border-radius:16px;background:var(--lime);color:#28331c;display:grid;place-items:center;font:800 20px Manrope;flex:none">EE</div><div><div class="eyebrow">Prévia da identidade</div><strong id="brandPreviewName" style="display:block;font:800 18px Manrope;margin-top:4px">Empresa Exemplo</strong><span id="brandPreviewSegment" class="metric-label">Serviços</span><div class="metric-note">A cor selecionada também destaca elementos do painel.</div></div></article></div></section>
 <section class="section"><div class="section-head"><div><h2>Resumo da operação</h2><p class="section-desc">Indicadores de exemplo para demonstrar como o painel poderá apresentar a situação da conta.</p></div><span class="status gray">Dados fictícios</span></div>
 <div class="grid">
@@ -211,11 +313,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <article class="card campaign"><div class="campaign-top"><h3>Reconhecimento da marca</h3><span class="status blue">Planejamento</span></div><p>Canal ilustrativo: Meta Ads</p><p>Objetivo: ampliar conhecimento da marca.</p><div class="notice">Próximo passo: validar público, mensagem e plano com o responsável.</div></article>
 <article class="card campaign"><div class="campaign-top"><h3>Captação de contatos</h3><span class="status gray">Em preparação</span></div><p>Canal ilustrativo: Google Ads</p><p>Objetivo: estruturar uma jornada de geração de contatos.</p><div class="notice">Próximo passo: revisar oferta, página de destino e mensuração.</div></article>
 </div></section>
-<section class="section" id="tarefas"><div class="section-head"><div><h2>Tarefas e próximos passos</h2><p class="section-desc">Marque os itens de exemplo para acompanhar o progresso visual desta demonstração.</p></div><span class="status blue" id="taskCounter">0 de 4 concluídas</span></div><article class="card"><div style="height:8px;border-radius:20px;background:#eef0e8;overflow:hidden"><div id="taskProgress" style="height:100%;width:0;background:var(--lime);transition:width .2s"></div></div><div style="display:grid;gap:13px;margin-top:17px"><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Alinhar objetivos do negócio</strong><span class="metric-note" style="display:block">Confirmar prioridades e metas com a equipe.</span></span></label><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Revisar público e canais</strong><span class="metric-note" style="display:block">Validar o perfil de público e os canais de aquisição.</span></span></label><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Aprovar planejamento</strong><span class="metric-note" style="display:block">Revisar a estratégia antes de qualquer ativação.</span></span></label><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Validar mensuração</strong><span class="metric-note" style="display:block">Conferir eventos e indicadores que serão acompanhados.</span></span></label></div><div class="notice" style="margin-top:15px">Checklist fictício para demonstrar a experiência. Marcar tarefas não comunica a equipe nem altera um projeto real.</div></article></section>
+<section class="section" id="tarefas"><div class="section-head"><div><h2>Tarefas e próximos passos</h2><p class="section-desc">Marque os itens de exemplo para acompanhar o progresso visual desta demonstração.</p></div><span class="status blue" id="taskCounter">0 de 4 concluídas</span></div><article class="card"><div class="task-progress-track" role="progressbar" aria-label="Progresso das tarefas demonstrativas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="taskProgress" style="height:100%;width:0;background:var(--lime);transition:width .2s"></div></div><div style="display:grid;gap:13px;margin-top:17px"><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Alinhar objetivos do negócio</strong><span class="metric-note" style="display:block">Confirmar prioridades e metas com a equipe.</span></span></label><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Revisar público e canais</strong><span class="metric-note" style="display:block">Validar o perfil de público e os canais de aquisição.</span></span></label><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Aprovar planejamento</strong><span class="metric-note" style="display:block">Revisar a estratégia antes de qualquer ativação.</span></span></label><label style="display:flex;gap:11px;align-items:flex-start;font-size:12px"><input class="demo-task" type="checkbox" style="width:17px;height:17px;accent-color:#71983b"><span><strong>Validar mensuração</strong><span class="metric-note" style="display:block">Conferir eventos e indicadores que serão acompanhados.</span></span></label></div><div class="notice" style="margin-top:15px">Checklist fictício para demonstrar a experiência. Marcar tarefas não comunica a equipe nem altera um projeto real.</div></article></section>
 <section class="section" id="linha-tempo"><div class="section-head"><div><h2>Linha do tempo</h2><p class="section-desc">Exemplo de histórico para o cliente entender o que aconteceu e o que vem a seguir.</p></div><span class="status gray">Histórico ilustrativo</span></div><article class="card"><div class="report-row"><div><strong>Cadastro e boas-vindas</strong><span>Etapa inicial · apresentação da Vitrine</span></div><span class="status">Concluída (exemplo)</span></div><div class="report-row"><div><strong>Levantamento de objetivos</strong><span>Entendimento do negócio e das prioridades</span></div><span class="status">Concluída (exemplo)</span></div><div class="report-row"><div><strong>Planejamento estratégico</strong><span>Definição de canais, público e indicadores</span></div><span class="status blue">Em andamento (exemplo)</span></div><div class="report-row"><div><strong>Validação com o cliente</strong><span>Revisão e aprovação antes de qualquer ativação</span></div><span class="status gray">Próxima etapa</span></div><div class="notice" style="margin-top:13px">Este histórico é cenográfico. Um portal real deverá registrar eventos com data, responsável e origem verificáveis.</div></article></section>
 <section class="section" id="resultados"><div class="section-head"><div><h2>Resultados e desempenho</h2><p class="section-desc">Amostra visual de indicadores. Os números não são dados de campanhas nem previsões.</p></div><span class="status gray">Simulação visual</span></div>
 <div class="two"><article class="card"><div class="eyebrow">Indicadores ilustrativos</div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px"><div><div class="metric">—</div><div class="metric-label">Alcance real</div></div><div><div class="metric">—</div><div class="metric-label">Impressões reais</div></div><div><div class="metric">—</div><div class="metric-label">Cliques reais</div></div><div><div class="metric">—</div><div class="metric-label">Leads reais</div></div></div><p class="metric-note">Os indicadores permanecem sem valores até haver integração e dados verificáveis.</p></article>
-<article class="card"><div class="eyebrow">Como os resultados serão lidos</div><div class="progress-list"><div class="progress-row"><span>Alcance</span><div class="bar"><i style="width:65%"></i></div><b>—</b></div><div class="progress-row"><span>Engajamento</span><div class="bar"><i style="width:42%"></i></div><b>—</b></div><div class="progress-row"><span>Conversões</span><div class="bar"><i style="width:24%"></i></div><b>—</b></div></div><p class="metric-note">Barras apenas decorativas, sem escala ou desempenho associado.</p></article></div></section>
+<article class="card"><div class="eyebrow">Como os resultados serão lidos</div><div class="chart-empty" role="status"><div class="chart-empty-icon">↗</div><strong>Os dados aparecerão aqui</strong><p>Conecte uma fonte de anúncios e valide a mensuração para visualizar alcance, engajamento e conversões.</p><span class="status gray">Aguardando integração</span></div></article></div></section>
 <section class="section" id="aprovacoes"><div class="section-head"><div><h2>Aprovações e decisões</h2><p class="section-desc">Área para revisar materiais e propostas quando o fluxo real estiver habilitado.</p></div></div>
 <article class="card"><div class="approval"><div><span class="status blue">Exemplo · aguardando revisão</span><strong style="margin-top:8px">Plano de campanha — reconhecimento</strong><p>Resumo estratégico e canais sugeridos para avaliação.</p></div><span class="fake-button light" aria-label="Ação ilustrativa indisponível">Somente visualização</span></div><div class="notice" style="margin-top:14px">Nenhuma aprovação será registrada nesta demonstração. No portal real, decisões deverão ser autenticadas, autorizadas e registradas no histórico.</div></article></section>
 <section class="section" id="relatorios"><div class="section-head"><div><h2>Relatórios e documentos</h2><p class="section-desc">Organização de entregas e análises da equipe.</p></div></div><article class="card"><div class="report-row"><div><strong>Relatório de desempenho</strong><span>Exemplo de estrutura · ainda não disponível</span></div><span class="status gray">Não publicado</span></div><div class="report-row"><div><strong>Planejamento estratégico</strong><span>Exemplo de documento · ainda não disponível</span></div><span class="status gray">Não publicado</span></div><div class="report-row"><div><strong>Resumo mensal</strong><span>Exemplo de acompanhamento · ainda não disponível</span></div><span class="status gray">Não publicado</span></div></article></section>
@@ -247,7 +349,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <form id="supportForm" style="border-top:1px solid var(--line);padding-top:13px;display:grid;gap:9px"><label for="supportReply" style="font-size:11px;font-weight:700">Sua mensagem de teste</label><textarea id="supportReply" rows="3" maxlength="500" placeholder="Escreva uma resposta para testar a central..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit"></textarea><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span id="supportFeedback" class="metric-note" aria-live="polite">Mensagem ficará somente nesta visualização.</span><button class="fake-button" type="submit">Enviar resposta de teste</button></div></form></article></div>
 <div class="notice" style="margin-top:13px">Em uma versão real, a central precisará de autenticação, permissões por cliente, banco de dados, histórico auditável e notificações. Esses serviços ainda não estão conectados.</div></section>
 <section class="section" id="comunicacao"><div class="section-head"><div><h2>Mural de atualizações</h2><p class="section-desc">Avisos gerais e próximos passos da equipe.</p></div></div><article class="card"><div class="message-row"><span class="message-dot"></span><div style="flex:1"><strong>Boas-vindas à Vitrine</strong><span>Mensagem demonstrativa · alinhamento inicial e apresentação da equipe.</span></div><span class="status gray">Exemplo</span></div><div class="message-row"><span class="message-dot"></span><div style="flex:1"><strong>Próxima reunião de planejamento</strong><span>Espaço para registrar data, pauta e responsáveis quando o calendário estiver integrado.</span></div><span class="status gray">Exemplo</span></div></article></section>
-<footer class="foot">Vitrine · Portal demonstrativo · Dados fictícios · Sem autenticação, integrações ou transmissão de dados</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Voltar ao início">↑</button><footer class="foot"><strong>VITRINE<span>.</span></strong><span>Portal demonstrativo · Dados fictícios · Sem autenticação, integrações ou transmissão de dados</span><a href="#visao">Voltar ao início ↑</a></footer>
 <script>
 (function(){
  const name=document.getElementById("brandName"),segment=document.getElementById("brandSegment"),accent=document.getElementById("brandAccent");
@@ -323,6 +425,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  const tasks=[...document.querySelectorAll(".demo-task")];
  function updateTasks(){const done=tasks.filter(x=>x.checked).length;document.getElementById("taskCounter").textContent=done+" de "+tasks.length+" concluídas";document.getElementById("taskProgress").style.width=(done/tasks.length*100)+"%";}
  tasks.forEach(x=>x.addEventListener("change",updateTasks));updateTasks();
+ const progress=document.querySelector(".task-progress-track");
+ const syncProgress=()=>{if(progress)progress.setAttribute("aria-valuenow",String(tasks.filter(x=>x.checked).length));};
+ tasks.forEach(x=>x.addEventListener("change",syncProgress));syncProgress();
+ const navLinks=[...document.querySelectorAll(".side a[href^=\"#\"]")];
+ const sections=navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+ if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>{const active=link.getAttribute("href")==="#"+entry.target.id;if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});}});},{rootMargin:"-22% 0px -68% 0px",threshold:0});sections.forEach(section=>observer.observe(section));}
+ const backTop=document.getElementById("backTop");if(backTop){backTop.addEventListener("click",()=>document.getElementById("visao").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));const toggleBackTop=()=>backTop.classList.toggle("visible",window.scrollY>500);window.addEventListener("scroll",toggleBackTop,{passive:true});toggleBackTop();}
 })();
 </script>
 </main></div>
