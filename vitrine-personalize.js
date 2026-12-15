@@ -1,0 +1,9 @@
+(()=>{"use strict";
+const KEY="vitrine-theme";
+const root=document.documentElement;
+const get=()=>{try{return localStorage.getItem(KEY)||"dark"}catch{return"dark"}};
+const set=v=>{const mode=v==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):v;root.dataset.vtTheme=mode;try{localStorage.setItem(KEY,v)}catch{};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=mode==="dark"?"#10110f":"#f5f4f0"};
+const init=()=>{set(get());const wrap=document.createElement("div");wrap.id="vt-personalize";wrap.innerHTML='<button id="vt-personalize-toggle" type="button" aria-expanded="false" aria-controls="vt-personalize-panel"><span aria-hidden="true">✳</span> Personalizar</button><section id="vt-personalize-panel" aria-label="Personalização da Vitrine"><h2>Meu Espaço Vitrine</h2><p>Adapte a aparência da plataforma ao seu jeito de trabalhar.</p><label for="vt-theme-select">Aparência</label><select id="vt-theme-select"><option value="dark">Premium escuro</option><option value="light">Claro</option><option value="system">Automático do dispositivo</option></select><div class="vt-hint">Sua preferência fica salva neste navegador.</div></section>';
+document.body.appendChild(wrap);const toggle=wrap.querySelector("#vt-personalize-toggle"),panel=wrap.querySelector("#vt-personalize-panel"),select=wrap.querySelector("#vt-theme-select");select.value=get();toggle.addEventListener("click",()=>{const open=panel.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});select.addEventListener("change",()=>set(select.value));document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.classList.remove("open");toggle.setAttribute("aria-expanded","false")}});};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
