@@ -59,16 +59,17 @@ function cleanHistory(input, fallbackMessage) {
     const content = item.content.replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/g, "").trim().slice(0, 1600);
     return content ? [{ role: item.role, content }] : [];
   });
-  let total = 0;
-  const bounded = [];
+  // The explicit current message is authoritative; discard a mismatched final user turn.
+  if (cleaned.length && cleaned[cleaned.length - 1].role === "user" && cleaned[cleaned.length - 1].content !== fallbackMessage) {
+    cleaned.pop();
+  }
+  let total = fallbackMessage.length;
+  const bounded = [{ role: "user", content: fallbackMessage }];
   for (let i = cleaned.length - 1; i >= 0; i -= 1) {
     const item = cleaned[i];
     if (total + item.content.length > MAX_HISTORY_CHARS) continue;
     bounded.unshift(item);
     total += item.content.length;
-  }
-  if (!bounded.length || bounded[bounded.length - 1].role !== "user" || bounded[bounded.length - 1].content !== fallbackMessage) {
-    bounded.push({ role: "user", content: fallbackMessage });
   }
   return bounded;
 }
@@ -80,7 +81,7 @@ module.exports = async function handler(req, res) {
   }
   if (!allowedOrigin(req)) return reply(res, 403, { error: "Origem não autorizada." });
   const contentType = req.headers["content-type"] || "";
-  if (!contentType.toLowerCase().startsWith("application/json")) {
+  if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
     return reply(res, 415, { error: "Envie a mensagem em formato JSON." });
   }
   if (!withinRateLimit(req)) {
