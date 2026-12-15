@@ -73,6 +73,9 @@ async function renderSession(session){
  const version=++renderVersion;
  $("login").hidden=!!session;$("portal").hidden=!session;
  if(!session){portalMessage("");return;}
+ const {data:{user},error:userError}=await client.auth.getUser();
+ if(version!==renderVersion)return;
+ if(userError||!user||user.id!==session.user.id){await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;message("Sessão inválida. Entre novamente.",true);return;}
  $("welcome").textContent="Bem-vindo(a)";
  $("proposals").innerHTML='<div class="empty">Carregando...</div>';
  const {data:links,error}=await client.from("client_portal_memberships").select("organization_id,client_id,clients(company_name,industry,stage)").eq("user_id",session.user.id);
