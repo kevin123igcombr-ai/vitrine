@@ -36,7 +36,6 @@ async function start(){
  logoutButton.addEventListener("click",()=>sb.auth.signOut());
  sb.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT"){authVersion++;gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão encerrada. Entre com sua conta de equipe.");}
-  if(event==="TOKEN_REFRESHED" && session){setTimeout(()=>authorize(session),0);}
  });
  const {data:{session},error}=await sb.auth.getSession();
  if(error)status("Não foi possível verificar a sessão. Entre novamente.",true);else await authorize(session);
