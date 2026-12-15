@@ -15,6 +15,10 @@
 
 .ticket-choice{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;cursor:pointer;color:var(--ink);display:grid;gap:4px;font:inherit;min-height:68px}.ticket-choice[aria-pressed="true"]{border-color:#a9c66a;background:#f5f8ed}.ticket-choice strong{font-size:11px}.ticket-choice span,.ticket-choice small{font-size:10px;color:var(--muted)}.chat-bubble{max-width:88%;padding:10px 12px;border-radius:12px;background:#f1f3eb;font-size:11px;justify-self:start;white-space:pre-wrap;overflow-wrap:anywhere}.chat-bubble.client{background:#eaf1fb;justify-self:end}.chat-bubble b{display:block;font-size:10px;margin-bottom:4px}.chat-bubble time{display:block;color:var(--muted);font-size:9px;margin-top:5px}
 @media(max-width:650px){.support-layout{grid-template-columns:1fr!important}.ticket-choice{min-height:60px}}
+
+/* Assistente de atendimento personalizável */
+.ai-panel{border:1px solid #e3e8d8;background:linear-gradient(145deg,#fff,#f8faF3);border-radius:16px;padding:16px;margin:0 0 14px}.ai-head{display:flex;align-items:center;gap:11px}.ai-avatar{width:42px;height:42px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font:800 17px Manrope;color:#28331c;flex:none}.ai-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.ai-controls label{display:grid;gap:5px;font-size:10px;font-weight:700;color:#5e6257}.ai-controls input,.ai-controls select{width:100%;min-width:0;min-height:39px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 9px;font:inherit;color:var(--ink)}.ai-chat{display:grid;gap:9px;max-height:260px;overflow:auto;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px}.ai-msg{max-width:88%;padding:10px 12px;border-radius:12px;background:#f0f3e9;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.user{justify-self:end;background:#eaf1fb}.ai-compose{display:flex;gap:8px;margin-top:10px}.ai-compose input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}.ai-compose button{border:0;cursor:pointer}.ai-note{font-size:10px;color:var(--muted);margin-top:9px}
+@media(max-width:650px){.ai-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-compose{flex-direction:column}.ai-compose .fake-button{width:100%}}
 </style>
 </head>
 <body>
@@ -51,6 +55,19 @@
 <section class="section" id="relatorios"><div class="section-head"><div><h2>Relatórios e documentos</h2><p class="section-desc">Organização de entregas e análises da equipe.</p></div></div><article class="card"><div class="report-row"><div><strong>Relatório de desempenho</strong><span>Exemplo de estrutura · ainda não disponível</span></div><span class="status gray">Não publicado</span></div><div class="report-row"><div><strong>Planejamento estratégico</strong><span>Exemplo de documento · ainda não disponível</span></div><span class="status gray">Não publicado</span></div><div class="report-row"><div><strong>Resumo mensal</strong><span>Exemplo de acompanhamento · ainda não disponível</span></div><span class="status gray">Não publicado</span></div></article></section>
 <section class="section" id="atendimento"><div class="section-head"><div><h2>Central de atendimento</h2><p class="section-desc">Acompanhe conversas, dúvidas e solicitações em um só lugar.</p></div><span class="status gray">Ambiente demonstrativo</span></div>
 <div class="banner"><strong>Atendimento fictício</strong>As conversas abaixo são exemplos. Você pode navegar, abrir solicitações e responder para testar a experiência, mas nada será enviado à equipe ou salvo após sair/atualizar a página.</div>
+<article class="ai-panel" aria-label="Assistente Vitrine demonstrativa">
+<div class="ai-head"><div class="ai-avatar" id="aiAvatar">V</div><div style="min-width:0;flex:1"><div class="eyebrow">Assistente virtual · demonstração</div><strong id="aiDisplayName" style="display:block;font:700 15px Manrope">Assistente Vitrine</strong><span id="aiWelcome" class="metric-note">Pode conversar no seu ritmo. Estou aqui para ajudar.</span></div><span class="status blue">Personalizável</span></div>
+<div class="ai-controls">
+<label>Nome da assistente<input id="aiName" maxlength="28" value="Assistente Vitrine"></label>
+<label>Como prefere ser chamado(a)?<input id="aiClientName" maxlength="28" placeholder="Seu nome (opcional)"></label>
+<label>Tom de conversa<select id="aiTone"><option value="acolhedor">Acolhedor</option><option value="descontraido">Descontraído</option><option value="profissional">Profissional</option><option value="objetivo">Direto e objetivo</option></select></label>
+<label>Detalhe das respostas<select id="aiLength"><option value="curto">Curtas</option><option value="equilibrado" selected>Equilibradas</option><option value="detalhado">Mais detalhadas</option></select></label>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><strong style="font:700 12px Manrope">Converse com a assistente</strong><button type="button" class="fake-button light" id="aiReset">Reiniciar conversa</button></div>
+<div class="ai-chat" id="aiMessages" aria-live="polite"><div class="ai-msg">Olá! Sou a Assistente Vitrine. Posso explicar como funciona o atendimento, o planejamento e o portal. Como posso ajudar?</div></div>
+<form class="ai-compose" id="aiForm"><input id="aiInput" maxlength="500" placeholder="Digite sua dúvida..." autocomplete="off" aria-label="Mensagem para a assistente"><button type="submit" class="fake-button">Enviar mensagem</button></form>
+<div class="ai-note" id="aiStatus" aria-live="polite">Esta é uma simulação com respostas pré-definidas, não uma IA conectada. Suas mensagens ficam apenas nesta página e desaparecem ao atualizá-la.</div>
+</article>
 <div class="support-layout" style="display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.5fr);gap:13px">
 <article class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font:700 14px Manrope">Suas conversas</strong><span class="status blue" id="ticketCount">3 solicitações</span></div>
 <div id="ticketList" style="display:grid;gap:8px;margin-top:13px">
@@ -102,6 +119,33 @@
  document.getElementById("newTicket").addEventListener("click",()=>{const t={title:"Nova solicitação de teste",status:"Aberta (local)",code:"DEMO-"+String(demoTickets.length+1).padStart(3,"0"),messages:[["Equipe Vitrine","Esta é uma nova conversa de demonstração. Conte abaixo qual seria sua solicitação."]]};demoTickets.push(t);activeTicket=demoTickets.length-1;renderList();renderTicket();document.getElementById("supportReply").focus();document.getElementById("supportFeedback").textContent="Solicitação criada somente nesta página.";});
  document.getElementById("supportForm").addEventListener("submit",e=>{e.preventDefault();const field=document.getElementById("supportReply"),message=field.value.trim();if(!message)return;demoTickets[activeTicket].messages.push(["Você",message]);demoTickets[activeTicket].status="Resposta local";field.value="";renderList();renderTicket();document.getElementById("supportFeedback").textContent="Resposta adicionada apenas à simulação; nada foi enviado ou salvo.";});
  renderList();renderTicket();
+
+
+ // Assistente Vitrine: protótipo local com respostas orientativas pré-definidas.
+ const aiMessages=document.getElementById("aiMessages"),aiForm=document.getElementById("aiForm");
+ const aiName=document.getElementById("aiName"),aiClient=document.getElementById("aiClientName"),aiTone=document.getElementById("aiTone"),aiLength=document.getElementById("aiLength");
+ let aiFirst=true;
+ function aiAdd(text,who){const node=document.createElement("div");node.className="ai-msg"+(who==="Você"?" user":"");node.textContent=text;aiMessages.append(node);aiMessages.scrollTop=aiMessages.scrollHeight;}
+ function aiRefresh(){const n=aiName.value.trim()||"Assistente Vitrine";document.getElementById("aiDisplayName").textContent=n;document.getElementById("aiAvatar").textContent=(n[0]||"V").toUpperCase();const client=aiClient.value.trim();document.getElementById("aiWelcome").textContent=client?"Olá, "+client+"! Você pode conversar no seu ritmo.":"Pode conversar no seu ritmo. Estou aqui para ajudar.";}
+ [aiName,aiClient,aiTone,aiLength].forEach(el=>el.addEventListener("change",aiRefresh));aiName.addEventListener("input",aiRefresh);aiClient.addEventListener("input",aiRefresh);
+ function aiReply(raw){const q=raw.toLowerCase();let answer;
+ if(/(oi|olá|ola|bom dia|boa tarde|boa noite)/.test(q)) answer="Olá! Que bom ter você por aqui. Pode me contar o que precisa, sem pressa.";
+ else if(/(campanha|anúncio|anuncio|meta ads|google ads)/.test(q)) answer="Posso explicar o fluxo: primeiro entendemos seus objetivos e público, depois estruturamos uma proposta e o planejamento. Nenhuma campanha deve ser ativada sem validação e autorização adequadas.";
+ else if(/(relatório|relatorio|resultado|métrica|metrica|desempenho)/.test(q)) answer="Os relatórios devem apresentar métricas verificadas, período analisado e contexto. Nesta demonstração, não há contas de anúncios conectadas nem resultados reais.";
+ else if(/(proposta|preço|preco|valor|orçamento|orcamento)/.test(q)) answer="A proposta deve deixar claros o escopo do trabalho, os canais, os objetivos, os valores e o que está ou não incluído. A equipe confirma as condições antes de qualquer contratação.";
+ else if(/(atendimento|humano|pessoa|equipe|falar com alguém|falar com alguem)/.test(q)) answer="Se a dúvida exigir análise individual, o caminho correto é encaminhar a solicitação para uma pessoa da equipe. Este protótipo não envia mensagens nem aciona atendentes reais.";
+ else if(/(portal|senha|acesso|login|conta)/.test(q)) answer="O portal real deve usar acesso autenticado e mostrar apenas informações da empresa vinculada. Esta página é uma prévia pública e não deve receber senhas ou dados confidenciais.";
+ else answer="Entendi sua dúvida. Posso ajudar com informações gerais sobre planejamento, campanhas, propostas, relatórios e uso do portal. Se precisar de uma análise específica da sua conta, será necessário atendimento da equipe.";
+ const name=aiName.value.trim()||"Assistente Vitrine",client=aiClient.value.trim(),tone=aiTone.value,length=aiLength.value;
+ if(tone==="acolhedor") answer="Claro"+(client?", "+client:"")+"! "+answer;
+ else if(tone==="descontraido") answer="Vamos lá! "+answer;
+ else if(tone==="profissional") answer="Agradeço pela pergunta. "+answer;
+ if(length==="curto") answer=answer.split(". ").slice(0,2).join(". ");
+ if(length==="detalhado") answer+=" Se quiser, escreva um pouco mais sobre o contexto para eu indicar qual informação geral é mais relevante.";
+ return {name,answer};
+ }
+ aiForm.addEventListener("submit",e=>{e.preventDefault();const field=document.getElementById("aiInput"),value=field.value.trim();if(!value)return;aiAdd(value,"Você");field.value="";const result=aiReply(value);aiAdd(result.answer,result.name);document.getElementById("aiStatus").textContent="Resposta simulada por regras locais. Nenhuma mensagem foi enviada ou armazenada."});
+ document.getElementById("aiReset").addEventListener("click",()=>{aiMessages.replaceChildren();aiAdd("Olá! Sou "+(aiName.value.trim()||"Assistente Vitrine")+". Como posso ajudar?","Assistente");document.getElementById("aiStatus").textContent="Conversa reiniciada nesta página."});aiRefresh();
 
  const tasks=[...document.querySelectorAll(".demo-task")];
  function updateTasks(){const done=tasks.filter(x=>x.checked).length;document.getElementById("taskCounter").textContent=done+" de "+tasks.length+" concluídas";document.getElementById("taskProgress").style.width=(done/tasks.length*100)+"%";}
