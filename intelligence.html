@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151612">
+<title>Central de Inteligência | Vitrine</title>
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#191a17;--muted:#77796f;--line:#e7e9df;--lime:#d9fa72;--dark:#151612;--green:#426b27;--amber:#936719;--red:#9d4037}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Arial,sans-serif}button,input,select{font:inherit}.top{height:68px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1240px)/2));position:sticky;top:0;z-index:4}.brand{font-weight:800;letter-spacing:.15em}.brand span{color:var(--lime)}.top a{color:#e7e9df;text-decoration:none;font-size:12px}.wrap{max-width:1240px;margin:32px auto;padding:0 22px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:7px 0}h2{font-size:17px;margin:0}.sub{color:var(--muted);max-width:760px}.tag{display:inline-flex;border-radius:20px;background:#f0f3e7;padding:5px 9px;font-size:10px;font-weight:700;color:#596b31}.tag.warn{background:#fff3dc;color:var(--amber)}.tag.bad{background:#fff0ee;color:var(--red)}.tag.good{background:#edf5e7;color:var(--green)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}.metric span{font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:26px;letter-spacing:-.04em;margin:7px 0}.metric small{font-size:10px;color:var(--muted)}.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin:13px 0}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:grid;gap:5px}.field label{font-size:10px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;min-width:0}.field input:focus,.field select:focus{outline:2px solid #b8d36d;outline-offset:1px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--dark);background:var(--dark);color:#fff;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer}.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--dark)}.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}.notice{padding:13px;border-radius:9px;background:#f5f7ed;border:1px solid #e4ebd4;color:#596344;font-size:11px;line-height:1.7;margin:12px 0}.notice.warn{background:#fff8e9;border-color:#f1e4c6;color:#806326}.alerts{display:grid;gap:9px}.alert{border:1px solid var(--line);border-left:4px solid #a8b978;border-radius:9px;padding:12px;font-size:11px}.alert.warn{border-left-color:#d6a13b}.alert.bad{border-left-color:#bd6b60}.alert strong{display:block;margin-bottom:4px}.tablewrap{overflow:auto}.table{border-collapse:collapse;width:100%;white-space:nowrap}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:11px}.table th{color:var(--muted);font-size:9px;text-transform:uppercase}.summary{line-height:1.8;font-size:12px}.barline{height:9px;background:#edf0e7;border-radius:20px;overflow:hidden}.barline i{display:block;height:100%;background:#a7c45d;width:0}.foot{color:var(--muted);font-size:10px;margin:20px 0 35px}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}@media(max-width:560px){.wrap{padding:0 14px;margin:24px auto}.grid{gap:8px}.metric strong{font-size:21px}.card{padding:14px}.fields{grid-template-columns:1fr}.top{padding:0 15px}}
+@media print{.top,.actions,.no-print{display:none!important}body{background:white}.wrap{max-width:none;margin:0;padding:0}.card{break-inside:avoid;box-shadow:none}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">VITRINE<span>.</span></div><nav><a href="./admin.html">← Painel administrativo</a>　<a href="./">Site</a></nav></header>
+<main class="wrap">
+<div class="eyebrow">Vitrine · Gestão orientada por dados</div>
+<h1>Central de Inteligência</h1>
+<p class="sub">Analise indicadores, compare canais, identifique pontos de atenção e prepare relatórios executivos. Os cálculos usam apenas os dados informados nesta tela.</p>
+<div class="notice warn"><b>Modo de operação:</b> contas de anúncios ainda não conectadas. Não há coleta automática nem dados reais importados. Preencha os campos com números do período analisado; se usar exemplos, identifique-os como simulação. Esta ferramenta não publica campanhas nem altera orçamentos.</div>
+<section class="grid" aria-label="Indicadores calculados">
+<article class="card metric"><span>ROAS</span><strong id="roas">—</strong><small>Receita atribuída ÷ investimento</small></article>
+<article class="card metric"><span>Custo por conversão</span><strong id="cpa">—</strong><small>Investimento ÷ conversões</small></article>
+<article class="card metric"><span>CTR</span><strong id="ctr">—</strong><small>Cliques ÷ impressões</small></article>
+<article class="card metric"><span>Taxa de conversão</span><strong id="cvr">—</strong><small>Conversões ÷ cliques</small></article>
+</section>
+<div class="cols">
+<section class="card">
+<div class="cardhead"><h2>01 · Dados do período</h2><span class="tag">Entrada manual</span></div>
+<div class="fields">
+<div class="field"><label for="company">Empresa / projeto</label><input id="company" maxlength="100" placeholder="Nome da empresa"></div>
+<div class="field"><label for="period">Período analisado</label><input id="period" maxlength="60" placeholder="Ex.: 01 a 30 de novembro"></div>
+<div class="field"><label for="spend">Investimento em mídia (R$)</label><input id="spend" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="revenue">Receita atribuída (R$)</label><input id="revenue" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="impressions">Impressões</label><input id="impressions" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="clicks">Cliques</label><input id="clicks" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="conversions">Conversões</label><input id="conversions" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="goal">Objetivo principal</label><select id="goal"><option value="leads">Gerar contatos / leads</option><option value="sales">Vendas</option><option value="traffic">Tráfego</option><option value="awareness">Reconhecimento</option></select></div>
+</div>
+<div class="actions"><button class="btn lime" id="analyze">Analisar indicadores</button><button class="btn light" id="save">Salvar neste navegador</button><button class="btn light" id="clear">Limpar campos</button></div>
+</section>
+<section class="card">
+<div class="cardhead"><h2>02 · Alertas e qualidade</h2><span class="tag" id="quality">Aguardando dados</span></div>
+<div id="alerts" class="alerts"><div class="alert">Informe os indicadores e clique em Analisar para receber alertas.</div></div>
+<div class="notice">Os alertas são regras de triagem, não diagnóstico definitivo. Um indicador isolado não prova que uma campanha está boa ou ruim. Considere objetivo, período, margem, qualidade dos leads e atribuição.</div>
+</section>
+</div>
+<div class="cols">
+<section class="card">
+<div class="cardhead"><h2>03 · Comparador de canais</h2><span class="tag">Comparação lado a lado</span></div>
+<div class="tablewrap"><table class="table"><thead><tr><th>Indicador</th><th>Canal A</th><th>Canal B</th></tr></thead><tbody id="comparison"><tr><td colspan="3">Preencha os dados principais e execute a análise.</td></tr></tbody></table></div>
+<div class="notice">Para comparar canais corretamente, use o mesmo período, a mesma regra de atribuição e objetivos equivalentes. Os campos A/B usam o total principal como referência inicial; você pode editar abaixo.</div>
+<div class="fields">
+<div class="field"><label for="aSpend">Canal A · investimento (R$)</label><input id="aSpend" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="aConv">Canal A · conversões</label><input id="aConv" type="number" min="0" value="0"></div>
+<div class="field"><label for="bSpend">Canal B · investimento (R$)</label><input id="bSpend" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="bConv">Canal B · conversões</label><input id="bConv" type="number" min="0" value="0"></div>
+</div>
+<div class="actions"><button class="btn light" id="compare">Comparar canais</button></div>
+</section>
+<section class="card">
+<div class="cardhead"><h2>04 · Simulador de cenário</h2><span class="tag warn">Não é previsão</span></div>
+<div class="field"><label for="scenario">Novo orçamento hipotético (R$)</label><input id="scenario" type="number" min="0" step=".01" value="0"></div>
+<div id="scenarioResult" class="summary" style="margin-top:14px">Informe um orçamento e uma base histórica de custo por conversão para calcular um cenário matemático simples.</div>
+<div class="actions"><button class="btn light" id="simulate">Calcular cenário</button></div>
+<div class="notice warn">A simulação mantém o custo por conversão histórico constante. Na realidade, resultados podem variar com concorrência, público, criativos, sazonalidade e saturação. Não use este número como promessa ou autorização de gasto.</div>
+</section>
+</div>
+<section class="card">
+<div class="cardhead"><h2>05 · Resumo executivo</h2><span class="tag">Gerado a partir dos campos</span></div>
+<div id="executive" class="summary">O resumo aparecerá depois da análise dos indicadores.</div>
+<div class="actions no-print"><button class="btn lime" id="export">Exportar CSV</button><button class="btn light" id="print">Imprimir / salvar PDF</button></div>
+</section>
+<p class="foot">Vitrine · Central de Inteligência · Dados armazenados apenas neste navegador. Não insira dados pessoais, credenciais, informações bancárias ou segredos de clientes. Antes de operar com clientes reais, configure autenticação, permissões e armazenamento privado no servidor.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=["company","period","spend","revenue","impressions","clicks","conversions","goal","aSpend","aConv","bSpend","bConv","scenario"];
+const num=id=>Math.max(0,Number($(id).value)||0);
+const money=n=>Number.isFinite(n)?n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"—";
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString("pt-BR",{maximumFractionDigits:d,minimumFractionDigits:d}):"—";
+let latest=null;
+function metrics(x){return{roas:x.spend>0?x.revenue/x.spend:null,cpa:x.conversions>0?x.spend/x.conversions:null,ctr:x.impressions>0?x.clicks/x.impressions*100:null,cvr:x.clicks>0?x.conversions/x.clicks*100:null,cpc:x.clicks>0?x.spend/x.clicks:null}}
+function current(){return{company:$("company").value.trim(),period:$("period").value.trim(),spend:num("spend"),revenue:num("revenue"),impressions:num("impressions"),clicks:num("clicks"),conversions:num("conversions"),goal:$("goal").value}}
+function renderMetrics(m){$("roas").textContent=m.roas===null?"—":fmt(m.roas)+"x";$("cpa").textContent=m.cpa===null?"—":money(m.cpa);$("ctr").textContent=m.ctr===null?"—":fmt(m.ctr)+"%";$("cvr").textContent=m.cvr===null?"—":fmt(m.cvr)+"%"}
+function analyze(){
+ const x=current(),m=metrics(x);latest={...x,...m,analyzedAt:new Date().toISOString()};
+ renderMetrics(m);
+ const alerts=[];
+ if(x.spend===0)alerts.push(["warn","Investimento zerado ou não informado","Não é possível calcular custos ou retorno sem investimento."]);
+ if(x.impressions===0)alerts.push(["warn","Sem impressões informadas","CTR não pode ser calculada. Confira se o período e a fonte estão corretos."]);
+ if(x.clicks>x.impressions&&x.impressions>0)alerts.push(["bad","Cliques maiores que impressões","Revise a origem dos dados ou a definição das métricas."]);
+ if(x.conversions>x.clicks&&x.clicks>0)alerts.push(["warn","Conversões acima dos cliques","Pode haver diferenças de atribuição ou eventos; valide a configuração."]);
+ if(x.spend>0&&x.conversions===0)alerts.push(["bad","Investimento sem conversões registradas","Verifique rastreamento, página de destino, oferta e período de conversão antes de concluir que não houve resultado."]);
+ if(x.revenue>0&&x.spend===0)alerts.push(["warn","Receita sem investimento informado","Confirme se a receita está atribuída ao canal analisado."]);
+ if(m.ctr!==null&&m.ctr<1)alerts.push(["warn","CTR abaixo de 1%","Sinal para revisar criativo, mensagem, público e posicionamento; não é uma regra universal."]);
+ if(m.cvr!==null&&m.cvr<1)alerts.push(["warn","Taxa de conversão abaixo de 1%","Revise qualidade do tráfego, oferta, experiência e mensuração; compare com a referência do negócio."]);
+ if(!alerts.length)alerts.push(["good","Nenhuma inconsistência básica detectada","Os dados passaram pelas verificações simples. Isso não confirma desempenho ou rentabilidade."]);
+ $("alerts").innerHTML=alerts.map(a=>'<div class="alert '+a[0]+'"><strong>'+a[1]+'</strong>'+a[2]+'</div>').join("");
+ $("quality").textContent=alerts.some(a=>a[0]==="bad")?"Revisar dados":alerts.some(a=>a[0]==="warn")?"Atenção":"Checagem básica";
+ $("quality").className="tag "+(alerts.some(a=>a[0]==="bad")?"bad":alerts.some(a=>a[0]==="warn")?"warn":"good");
+ $("executive").innerHTML='<b>'+(x.company||"Projeto não identificado")+'</b> · '+(x.period||"Período não informado")+'<br>Investimento informado: <b>'+money(x.spend)+'</b>; receita atribuída: <b>'+money(x.revenue)+'</b>; conversões: <b>'+fmt(x.conversions,0)+'</b>.<br>ROAS: <b>'+(m.roas===null?"indisponível":fmt(m.roas)+"x")+'</b>; custo por conversão: <b>'+(m.cpa===null?"indisponível":money(m.cpa))+'</b>; CTR: <b>'+(m.ctr===null?"indisponível":fmt(m.ctr)+"%")+'</b>; taxa de conversão: <b>'+(m.cvr===null?"indisponível":fmt(m.cvr)+"%")+'</b>.<br><br><b>Próximo passo:</b> validar a qualidade das conversões e a atribuição, comparar com a meta do negócio e revisar os alertas acima antes de decidir qualquer mudança.';
+ $("aSpend").value=x.spend;$("aConv").value=x.conversions;
+ compare();
+}
+function compare(){
+ const a=metrics({spend:num("aSpend"),conversions:num("aConv"),clicks:0,impressions:0,revenue:0});
+ const b=metrics({spend:num("bSpend"),conversions:num("bConv"),clicks:0,impressions:0,revenue:0});
+ const rows=[["Investimento",money(num("aSpend")),money(num("bSpend"))],["Conversões",fmt(num("aConv"),0),fmt(num("bConv"),0)],["Custo por conversão",a.cpa===null?"—":money(a.cpa),b.cpa===null?"—":money(b.cpa)]];
+ $("comparison").innerHTML=rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("");
+}
+function simulate(){
+ const budget=num("scenario"),base=metrics(current());
+ if(!budget||base.cpa===null||base.cpa<=0){$("scenarioResult").textContent="Informe um orçamento maior que zero e dados históricos com pelo menos uma conversão e investimento válido.";return}
+ const estimated=budget/base.cpa;
+ $("scenarioResult").innerHTML="Com custo histórico de <b>"+money(base.cpa)+"</b> por conversão, um orçamento hipotético de <b>"+money(budget)+"</b> corresponderia matematicamente a cerca de <b>"+fmt(estimated,1)+" conversões</b>.<br><br>Este cálculo mantém o custo histórico constante e não considera saturação, variação de leilão ou mudanças de qualidade. Não é previsão.";
+}
+function csv(){
+ if(!latest)analyze();
+ const x=latest,rows=[["Indicador","Valor"],["Empresa",x.company],["Período",x.period],["Investimento",x.spend],["Receita atribuída",x.revenue],["Impressões",x.impressions],["Cliques",x.clicks],["Conversões",x.conversions],["ROAS",x.roas??""],["Custo por conversão",x.cpa??""],["CTR (%)",x.ctr??""],["Taxa de conversão (%)",x.cvr??""],["Observação","Dados informados manualmente; não representam integração automática"]];
+ const content="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="vitrine-relatorio-inteligencia.csv";a.click();URL.revokeObjectURL(url);
+}
+$("analyze").addEventListener("click",analyze);$("compare").addEventListener("click",compare);$("simulate").addEventListener("click",simulate);$("export").addEventListener("click",csv);$("print").addEventListener("click",()=>window.print());
+$("save").addEventListener("click",()=>{localStorage.setItem("vt_intelligence_demo",JSON.stringify(Object.fromEntries(ids.map(id=>[id,$(id).value]))));alert("Dados salvos somente neste navegador.");});
+$("clear").addEventListener("click",()=>{if(!confirm("Limpar os campos desta análise?"))return;ids.forEach(id=>$(id).value=id==="goal"?"leads":"0");$("company").value="";$("period").value="";latest=null;renderMetrics({roas:null,cpa:null,ctr:null,cvr:null});$("alerts").textContent="Informe os indicadores e clique em Analisar para receber alertas.";$("executive").textContent="O resumo aparecerá depois da análise dos indicadores.";$("comparison").innerHTML='<tr><td colspan="3">Preencha os dados principais e execute a análise.</td></tr>';});
+try{const saved=JSON.parse(localStorage.getItem("vt_intelligence_demo")||"null");if(saved)ids.forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]})}catch(e){}
+</script>
+</body></html>
