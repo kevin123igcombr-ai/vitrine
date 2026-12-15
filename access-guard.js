@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 let sb=null,authVersion=0,loginInProgress=false;
 function withTimeout(promise,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" demorou mais de 15 segundos.")),15000))])}
 function status(msg,error=false){$("vtAccessStatus").textContent=msg;$("vtAccessStatus").classList.toggle("error",error)}
-function showGate(){showGate();gate.style.removeProperty("display");gate.style.removeProperty("visibility");}
+function showGate(){gate.classList.remove("hidden");gate.style.removeProperty("display");gate.style.removeProperty("visibility");document.body.style.overflow="hidden";}
 function hideGate(){gate.classList.add("hidden");gate.style.setProperty("display","none","important");gate.style.setProperty("visibility","hidden","important");}
 async function authorize(session){
  const version=++authVersion;
