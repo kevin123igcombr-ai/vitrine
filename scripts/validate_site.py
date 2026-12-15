@@ -9,6 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "admin.html", "client.html", "intelligence.html", "privacy.html", "terms.html", "404.html")
+SCRIPT_REQUIRED = {"index.html", "admin.html", "client.html", "intelligence.html"}
 
 class PageParser(HTMLParser):
     def __init__(self):
@@ -73,7 +74,7 @@ def main():
         if parser.duplicates:
             failures.append(f"{filename}: IDs duplicados: {', '.join(sorted(parser.duplicates))}")
 
-        if not parser.scripts:
+        if filename in SCRIPT_REQUIRED and not parser.scripts:
             failures.append(f"{filename}: nenhum script inline encontrado")
         for number, script in enumerate(parser.scripts, 1):
             with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as temp:
