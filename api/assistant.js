@@ -84,15 +84,15 @@ module.exports = async function handler(req, res) {
   if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
     return reply(res, 415, { error: "Envie a mensagem em formato JSON." });
   }
-  if (!withinRateLimit(req)) {
-    return reply(res, 429, { error: "Muitas mensagens em pouco tempo. Aguarde um minuto e tente novamente." });
-  }
-
   const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
   const message = typeof body.message === "string" ? body.message.trim() : "";
   if (!message) return reply(res, 400, { error: "Escreva uma mensagem para continuar." });
   if (message.length > 2000) {
     return reply(res, 413, { error: "A mensagem é muito longa. Use até 2.000 caracteres." });
+  }
+
+  if (!withinRateLimit(req)) {
+    return reply(res, 429, { error: "Muitas mensagens em pouco tempo. Aguarde um minuto e tente novamente." });
   }
 
   // This switch deliberately defaults to off. Enabling model requests can incur usage charges.
