@@ -61,6 +61,48 @@ img{max-width:100%;height:auto}
 @media(max-width:650px){.wrap{width:min(100% - 28px,560px)}.section{padding:62px 0}.hero{min-height:560px}.hero-content{padding:72px 0}.hero h1{letter-spacing:-.055em;line-height:.98}.leadform{border-radius:14px}.plan{min-height:0}.footer{padding-top:38px}.vt-assist-launch{min-height:48px}}
 @media(hover:none){.service:hover,.audience:hover,.plan:hover,.transparency-card:hover{transform:none;box-shadow:none}}
 
+
+/* Vitrine brand experience: theme, campaign banner, loading and micro-interactions */
+:root{--brand-lime:#d9fa72;--brand-dark:#151612}
+.theme-toggle{border:1px solid #bfc0b7;background:transparent;color:var(--ink);border-radius:999px;width:42px;height:42px;display:inline-grid;place-items:center;cursor:pointer;font-size:17px}
+.theme-toggle:hover{background:var(--acid)}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid #ffffff35;border-radius:999px;padding:8px 12px;color:#e9eddf;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:20px}
+.hero-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 5px #d7fb6820}
+.campaign-strip{background:#d9fa72;color:#171815;padding:14px 0}
+.campaign-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.campaign-strip strong{font:700 13px Manrope;letter-spacing:-.02em}
+.campaign-strip span{font-size:11px}
+.campaign-strip a{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #171815;padding-bottom:3px;white-space:nowrap}
+.service,.plan,.transparency-card{border-radius:14px}
+.service .symbol{font-size:26px;color:#7a913e}
+.service:focus-within{outline:2px solid #879e4e;outline-offset:3px}
+.btn:active{transform:translateY(0) scale(.98)}
+.page-loader{position:fixed;inset:0;z-index:2000;background:#151612;display:grid;place-items:center;transition:opacity .35s ease,visibility .35s ease}
+.page-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-mark{font:800 27px Manrope;letter-spacing:.16em;color:#fff}
+.loader-mark span{color:#d9fa72}
+.loader-caption{color:#bfc4b2;font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:12px}
+.loader-line{width:130px;height:3px;background:#ffffff25;margin:18px auto 0;overflow:hidden;border-radius:9px}
+.loader-line:after{content:"";display:block;width:45%;height:100%;background:#d9fa72;animation:loaderMove 1s ease-in-out infinite alternate}
+@keyframes loaderMove{from{transform:translateX(-5%)}to{transform:translateX(125%)}}
+body[data-theme="dark"]{--paper:#171815;--white:#20221d;--ink:#f1f2eb;--muted:#b2b5a8;--line:#383b32;background:#11120f;color:#f1f2eb}
+body[data-theme="dark"] .header{background:rgba(23,24,21,.94);border-color:#34362f}
+body[data-theme="dark"] .navlinks a{color:#d1d3c9}
+body[data-theme="dark"] .proof{background:#20221d;border-color:#383b32}
+body[data-theme="dark"] .proofitem{color:#c8cabe;border-color:#383b32}
+body[data-theme="dark"] .proofitem strong{color:#f1f2eb}
+body[data-theme="dark"] .service,body[data-theme="dark"] .plan:not(.featured),body[data-theme="dark"] .platform,body[data-theme="dark"] .transparency-card{background:#20221d;color:#f1f2eb;border-color:#383b32}
+body[data-theme="dark"] .service p,body[data-theme="dark"] .plan p,body[data-theme="dark"] .transparency-card p{color:#b2b5a8}
+body[data-theme="dark"] .plans{background:#11120f}
+body[data-theme="dark"] .navlinks{background:#171815}
+body[data-theme="dark"] .field input,body[data-theme="dark"] .field select,body[data-theme="dark"] .field textarea{background:#20221d;color:#f1f2eb;border-color:#484b40}
+body[data-theme="dark"] .leadform{background:#20221d;color:#f1f2eb}
+body[data-theme="dark"] .field label{color:#c5c8bb}
+body[data-theme="dark"] .theme-toggle{color:#f1f2eb;border-color:#55594c}
+body[data-theme="dark"] .head p{color:#b2b5a8}
+@media(max-width:650px){.campaign-strip .wrap{align-items:flex-start;flex-direction:column;gap:7px}.theme-toggle{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.loader-line:after{animation:none}}
+
 </style>
 <style>
 
@@ -90,12 +132,13 @@ img{max-width:100%;height:auto}
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#inicio">VITRINE<span>.</span></a>
 <nav class="navlinks" id="navlinks"><a href="#servicos">Serviços</a><a href="#empresas">Para empresas</a><a href="#metodo">Como trabalhamos</a><a href="#planos">Soluções</a><a href="#transparencia">Transparência</a><a href="./admin.html">Painel Vitrine ↗</a><a href="./client.html">Área do Cliente ↗</a></nav>
-<a class="btn dark" href="./admin.html">Administrar site <span>↗</span></a>
+<div class="nav-tools"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" title="Alternar tema">◐</button><a class="btn dark" href="./admin.html">Administrar site <span>↗</span></a></div>
 <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks">☰</button>
 </div></header>
+<div class="page-loader" id="pageLoader" aria-label="Carregando Vitrine"><div><div class="loader-mark">VITRINE<span>.</span></div><div class="loader-caption">Estratégia que movimenta negócios</div><div class="loader-line"></div></div></div>
 <main id="conteudo">
-<section class="hero" id="inicio"><div class="wrap"><div class="hero-content"><div class="eyebrow">Vitrine · Estratégia digital e performance</div><h1>Sua empresa merece ser <em>vista.</em></h1><p>Planejamos e gerenciamos campanhas de tráfego pago para conectar empresas às pessoas certas. Estratégia, criatividade e acompanhamento para negócios de todos os tamanhos.</p><div class="hero-actions"><a class="btn" href="#contato">Solicitar diagnóstico <span>↗</span></a><a class="btn outline" href="#servicos">Conhecer soluções <span>↓</span></a></div></div></div><div class="wrap hero-note"><span>Estratégia antes do clique.</span><span><b>Do pequeno negócio à grande empresa</b></span></div></section>
-<div class="proof"><div class="wrap proofgrid"><div class="proofitem"><strong>01</strong> Estratégia alinhada ao seu negócio</div><div class="proofitem"><strong>02</strong> Campanhas com objetivos claros</div><div class="proofitem"><strong>03</strong> Acompanhamento e otimização</div></div></div>
+<section class="hero" id="inicio"><div class="wrap"><div class="hero-content"><div class="eyebrow">Vitrine · Estratégia digital e performance</div><h1>Sua empresa merece ser <em>vista.</em></h1><p>Planejamos e gerenciamos campanhas de tráfego pago para conectar empresas às pessoas certas. Estratégia, criatividade e acompanhamento para negócios de todos os tamanhos.</p><div class="hero-actions"><a class="btn" href="#contato">Solicitar diagnóstico <span>↗</span></a><a class="btn outline" href="#servicos">Conhecer soluções <span>↓</span></a></div></div></div><div class="wrap hero-note"><span>Estratégia antes do clique.</span><span><b>Do pequeno negócio à grande empresa</b></span></div><div class="hero-badge">Estratégia, criatividade e performance</div></div></div><div class="proof"><div class="wrap proofgrid"><div class="proofitem"><strong>01</strong> Estratégia alinhada ao seu negócio</div><div class="proofitem"><strong>02</strong> Campanhas com objetivos claros</div><div class="proofitem"><strong>03</strong> Acompanhamento e otimização</div></div></div>
+<div class="campaign-strip"><div class="wrap"><div><strong>Seu próximo passo começa com uma boa estratégia.</strong><br><span>Conheça soluções pensadas para o momento do seu negócio.</span></div><a href="#contato">Vamos conversar ↗</a></div></div>
 <section class="section" id="servicos"><div class="wrap"><div class="head"><div><div class="eyebrow">O que fazemos</div><h2>Mais do que anúncios. Estratégia para crescer.</h2></div><p>Construímos campanhas com foco nos objetivos reais da sua empresa: visibilidade, contatos, oportunidades e vendas.</p></div><div class="services">
 <article class="service"><span class="num">01 / MÍDIA PAGA</span><h3>Gestão de tráfego pago</h3><p>Planejamento, criação, acompanhamento e otimização de campanhas para alcançar o público certo.</p><span class="symbol">↗</span></article>
 <article class="service"><span class="num">02 / REDES SOCIAIS</span><h3>Anúncios em redes sociais</h3><p>Campanhas no Instagram e Facebook para apresentar sua marca, produtos e serviços.</p><span class="symbol">◎</span></article>
@@ -160,6 +203,10 @@ const CONTACT_URL = "";
 const params = new URLSearchParams(location.search);
 const attribution = {source:params.get("utm_source")||"",medium:params.get("utm_medium")||"",campaign:params.get("utm_campaign")||"",content:params.get("utm_content")||"",term:params.get("utm_term")||""};
 function notify(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),4000)}
+
+// Preferência visual local: não altera dados da conta nem do cliente.
+(()=>{const key="vitrine-theme",toggle=document.getElementById("themeToggle"),saved=localStorage.getItem(key);function apply(theme){document.body.dataset.theme=theme;toggle.textContent=theme==="dark"?"☀":"◐";toggle.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#11120f":"#101010")}apply(saved==="dark"?"dark":"light");toggle.addEventListener("click",()=>{const next=document.body.dataset.theme==="dark"?"light":"dark";localStorage.setItem(key,next);apply(next)})})();
+(()=>{const loader=document.getElementById("pageLoader");const hide=()=>loader?.classList.add("done");window.addEventListener("load",hide,{once:true});setTimeout(hide,2600)})();
 document.getElementById("menu").addEventListener("click",()=>{const nav=document.getElementById("navlinks"),btn=document.getElementById("menu"),open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Fechar menu":"Abrir menu")});
 document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("navlinks").classList.remove("open");document.getElementById("menu").setAttribute("aria-expanded","false");document.getElementById("menu").setAttribute("aria-label","Abrir menu")}));
 document.getElementById("leadform").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;notify("Demonstração concluída: nenhum dado foi enviado ou armazenado. O formulário será conectado a um canal seguro quando o backend estiver pronto.");e.currentTarget.reset();});
