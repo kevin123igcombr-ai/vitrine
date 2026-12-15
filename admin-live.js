@@ -1,0 +1,97 @@
+(()=>{"use strict";
+const URL="https://jeqiadabjefnnvckxpjp.supabase.co";
+const KEY="sb_publishable_gGXsGMMAQ5Vltu2Jkm0kSA_mW4fxlew";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let db=null,user=null,memberships=[],organizations=[],orgId="",busy=false;
+const roles=["owner","manager","analyst"];
+function note(msg,error=false){const el=$("liveNotice");if(!el)return;el.textContent=msg;el.className="notice"+(error?" warn":"");el.hidden=!msg}
+function pageShell(){
+ const nav=$("nav"),content=$("content");
+ if(!nav||!content||!window.supabase)return;
+ if(!window.pages)window.pages={};
+ window.pages.live="Operação conectada";
+ if(!nav.querySelector('[data-page="live"]')){
+  const b=document.createElement("button");b.type="button";b.dataset.page="live";b.innerHTML='<span class="ico">◈</span>Operação conectada';nav.appendChild(b);
+ }
+ const baseRender=window.render;
+ if(typeof baseRender==="function"){
+  window.render=function(k="overview"){
+   if(k==="live"){document.getElementById("crumb").textContent="Operação conectada";nav.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.page==="live"));renderLive();return}
+   return baseRender(k);
+  };
+ }
+ db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ db.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT"&&$("content")?.dataset.live==="1")renderLive()});
+}
+function renderLive(){
+ const el=$("content");if(!el)return;el.dataset.live="1";
+ el.innerHTML='<div class="pagehead"><div><div class="eyebrow">Vitrine · Dados reais do Supabase</div><h1>Operação conectada</h1><p>Clientes e propostas salvos no banco, protegidos pelas permissões da organização.</p></div><button class="btn light" id="liveRefresh" type="button">Atualizar dados ↻</button></div><div id="liveNotice" class="notice" role="status" aria-live="polite" hidden></div><section class="card panel"><div class="panelhead"><h2>Organização ativa</h2><span id="liveRole">Verificando acesso…</span></div><div class="field"><label for="liveOrg">Espaço de trabalho</label><select id="liveOrg" style="max-width:420px;width:100%"><option>Carregando…</option></select></div></section><div class="stats sectiongap"><article class="card stat"><div class="stathead">Clientes cadastrados</div><strong id="liveClientCount">—</strong><small>Registros persistentes</small></article><article class="card stat"><div class="stathead">Propostas</div><strong id="liveProposalCount">—</strong><small>Rascunhos e aprovações</small></article><article class="card stat"><div class="stathead">Aguardando análise</div><strong id="livePendingCount">—</strong><small>Exigem decisão humana</small></article><article class="card stat"><div class="stathead">Limite mensal proposto</div><strong id="liveBudgetTotal" style="font-size:20px">—</strong><small>Não é gasto realizado</small></article></div><div class="gridmain sectiongap"><section class="card panel"><div class="panelhead"><h2>Clientes</h2><span>Banco de dados</span></div><form id="liveClientForm" class="formgrid"><div class="field full"><label for="liveCompany">Nome da empresa</label><input id="liveCompany" name="company_name" maxlength="160" required placeholder="Nome da empresa"></div><div class="field"><label for="liveIndustry">Segmento</label><input id="liveIndustry" name="industry" maxlength="100" placeholder="Ex.: comércio"></div><div class="field"><label for="liveSize">Porte</label><select id="liveSize" name="company_size"><option value="">Não informado</option><option value="mei">MEI</option><option value="micro">Microempresa</option><option value="small">Pequena</option><option value="medium">Média</option><option value="large">Grande</option></select></div><div class="field full"><button class="btn lime" type="submit">Cadastrar cliente</button></div></form><div id="liveClients" class="sectiongap"><div class="empty">Carregando clientes…</div></div></section><section class="card panel"><div class="panelhead"><h2>Nova proposta</h2><span>Registro interno</span></div><form id="liveProposalForm" class="formgrid"><div class="field full"><label for="liveClientSelect">Cliente</label><select id="liveClientSelect" name="client_id" required><option value="">Cadastre ou carregue um cliente</option></select></div><div class="field full"><label for="liveTitle">Título da proposta</label><input id="liveTitle" name="title" maxlength="180" required placeholder="Ex.: Plano de captação de contatos"></div><div class="field"><label for="livePlatform">Canal</label><select id="livePlatform" name="platform"><option value="meta_ads">Meta Ads</option><option value="google_ads">Google Ads</option><option value="youtube">YouTube</option></select></div><div class="field"><label for="liveObjective">Objetivo</label><select id="liveObjective" name="objective"><option value="leads">Leads</option><option value="sales">Vendas</option><option value="traffic">Tráfego</option><option value="awareness">Reconhecimento</option><option value="engagement">Engajamento</option></select></div><div class="field full"><label for="liveBudget">Limite mensal sugerido (R$)</label><input id="liveBudget" name="proposed_monthly_budget" type="number" min="1" step="0.01" required placeholder="Ex.: 800"></div><div class="field full"><label for="liveRationale">Justificativa (opcional)</label><textarea id="liveRationale" name="rationale" maxlength="2000" placeholder="Contexto e escopo da proposta"></textarea></div><div class="field full"><button class="btn lime" type="submit">Salvar como rascunho</button></div></form><p class="security"><b>Importante:</b> salvar uma proposta não cria anúncios, não conecta contas, não publica campanhas e não realiza pagamentos. Qualquer execução futura exige autorização apropriada e revisão humana.</p></section></div><section class="card panel sectiongap"><div class="panelhead"><h2>Propostas registradas</h2><span>Dados persistentes</span></div><div id="liveProposals"><div class="empty">Carregando propostas…</div></div></section>';
+ $("liveRefresh").addEventListener("click",loadData);
+ $("liveOrg").addEventListener("change",e=>{orgId=e.target.value;loadData()});
+ $("liveClientForm").addEventListener("submit",createClient);
+ $("liveProposalForm").addEventListener("submit",createProposal);
+ loadData();
+}
+async function loadData(){
+ if(busy)return;busy=true;
+ try{
+  note("Verificando sua sessão e as permissões da organização…");
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError||!session){note("Sessão não encontrada. Entre novamente no painel administrativo.",true);return}
+  const {data:authData,error:userError}=await db.auth.getUser();
+  if(userError||!authData.user||authData.user.id!==session.user.id){note("Não foi possível validar a sessão. Entre novamente.",true);return}
+  user=authData.user;
+  const {data:rows,error}=await db.from("organization_members").select("organization_id,role").eq("user_id",user.id);
+  if(error)throw error;
+  memberships=(rows||[]).filter(x=>roles.includes(String(x.role||"").toLowerCase()));
+  if(!memberships.length){note("Sua conta não possui uma função administrativa autorizada nesta organização.",true);return}
+  const ids=[...new Set(memberships.map(x=>x.organization_id))];
+  const {data:orgRows,error:orgError}=await db.from("organizations").select("id,name").in("id",ids);
+  if(orgError)throw orgError;
+  organizations=orgRows||[];
+  if(!orgId||!ids.includes(orgId))orgId=memberships[0].organization_id;
+  const org=$("liveOrg");org.innerHTML=organizations.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.name)+'</option>').join("");
+  org.value=orgId;
+  const role=memberships.find(x=>x.organization_id===orgId)?.role||"equipe";
+  $("liveRole").textContent="Acesso: "+role;
+  const [clientsResult,proposalsResult]=await Promise.all([
+   db.from("clients").select("id,company_name,industry,company_size,stage,created_at").eq("organization_id",orgId).order("created_at",{ascending:false}),
+   db.from("campaign_proposals").select("id,client_id,title,platform,objective,proposed_monthly_budget,status,rationale,created_at").eq("organization_id",orgId).order("created_at",{ascending:false})
+  ]);
+  if(clientsResult.error)throw clientsResult.error;
+  if(proposalsResult.error)throw proposalsResult.error;
+  const clients=clientsResult.data||[],proposals=proposalsResult.data||[];
+  $("liveClientCount").textContent=clients.length;
+  $("liveProposalCount").textContent=proposals.length;
+  $("livePendingCount").textContent=proposals.filter(p=>p.status==="pending_approval").length;
+  $("liveBudgetTotal").textContent=money(proposals.filter(p=>p.status!=="rejected"&&p.status!=="withdrawn").reduce((a,p)=>a+Number(p.proposed_monthly_budget||0),0));
+  $("liveClientSelect").innerHTML='<option value="">Selecione uma empresa</option>'+clients.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.company_name)+'</option>').join("");
+  $("liveClients").innerHTML=clients.length?tableHtml(["Empresa","Segmento","Porte","Etapa"],clients.map(c=>'<tr><td><b>'+esc(c.company_name)+'</b></td><td>'+esc(c.industry||"—")+'</td><td>'+esc(c.company_size||"—")+'</td><td>'+esc(c.stage||"—")+'</td></tr>').join("")):'<div class="empty">Nenhum cliente cadastrado. Use o formulário acima para adicionar o primeiro.</div>';
+  $("liveProposals").innerHTML=proposals.length?tableHtml(["Proposta","Cliente","Canal","Objetivo","Limite proposto","Status"],proposals.map(p=>{const c=clients.find(x=>x.id===p.client_id);return '<tr><td><b>'+esc(p.title)+'</b></td><td>'+esc(c?.company_name||"Cliente")+'</td><td>'+esc(p.platform.replaceAll("_"," "))+'</td><td>'+esc(p.objective)+'</td><td>'+money(p.proposed_monthly_budget)+'</td><td>'+statusTag(p.status)+'</td></tr>'}).join("")):'<div class="empty">Nenhuma proposta registrada nesta organização.</div>';
+  note("Conexão ativa. Os dados exibidos foram carregados do Supabase.");
+ }catch(e){note("Não foi possível carregar os dados: "+(e?.message||"erro inesperado")+". Verifique as permissões e tente atualizar.",true)}
+ finally{busy=false}
+}
+function tableHtml(headers,rows){return '<div class="tablewrap"><table class="table"><thead><tr>'+headers.map(x=>"<th>"+x+"</th>").join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>'}
+function statusTag(s){const labels={draft:"Rascunho",pending_approval:"Aguardando aprovação",approved:"Aprovada",rejected:"Rejeitada",withdrawn:"Retirada"};const cls=s==="approved"?"ok":s==="pending_approval"?"pending":s==="rejected"?"off":"";return '<span class="tag '+cls+'">'+(labels[s]||esc(s))+'</span>'}
+async function createClient(e){
+ e.preventDefault();if(busy)return;const f=e.currentTarget;const data=Object.fromEntries(new FormData(f));
+ if(!data.company_name.trim()){note("Informe o nome da empresa.",true);return}
+ busy=true;const button=f.querySelector('button[type="submit"]');button.disabled=true;
+ try{const {error}=await db.from("clients").insert({organization_id:orgId,company_name:data.company_name.trim(),industry:data.industry.trim()||null,company_size:data.company_size||null,created_by:user.id});if(error)throw error;f.reset();note("Cliente cadastrado no Supabase.");}
+ catch(err){note("Não foi possível cadastrar o cliente: "+(err?.message||"erro inesperado"),true)}
+ finally{busy=false;button.disabled=false;await loadData()}
+}
+async function createProposal(e){
+ e.preventDefault();if(busy)return;const f=e.currentTarget;const d=Object.fromEntries(new FormData(f));
+ const budget=Number(d.proposed_monthly_budget);
+ if(!d.client_id||!d.title.trim()||!Number.isFinite(budget)||budget<=0){note("Preencha cliente, título e um limite mensal válido.",true);return}
+ busy=true;const button=f.querySelector('button[type="submit"]');button.disabled=true;
+ try{const {error}=await db.from("campaign_proposals").insert({organization_id:orgId,client_id:d.client_id,title:d.title.trim(),platform:d.platform,objective:d.objective,proposed_monthly_budget:budget,status:"draft",rationale:d.rationale.trim()||null,created_by:user.id});if(error)throw error;f.reset();note("Proposta salva como rascunho no Supabase. Nenhuma campanha foi publicada.");}
+ catch(err){note("Não foi possível salvar a proposta: "+(err?.message||"erro inesperado"),true)}
+ finally{busy=false;button.disabled=false;await loadData()}
+}
+pageShell();
+})();
