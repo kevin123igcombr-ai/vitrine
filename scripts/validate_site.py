@@ -92,6 +92,15 @@ def main():
         if re.search(r"localStorage\.setItem\s*\([^)]*(?:password|senha)", source, re.I):
             failures.append(f"{filename}: possível armazenamento de senha no navegador")
 
+        if filename == "client-dashboard-demo.html":
+            for marker in ('id="atendimento"', 'id="ticketList"', 'id="newTicket"', 'id="supportForm"', 'id="chatMessages"'):
+                if marker not in source:
+                    failures.append(f"{filename}: central de atendimento sem {marker}")
+            if re.search(r"\\bfetch\\s*\\(|\\bXMLHttpRequest\\b|localStorage\\.|sessionStorage\\.", source):
+                failures.append(f"{filename}: a demonstração de atendimento não pode transmitir ou persistir dados")
+            if "nada será enviado" not in source and "nada foi enviado" not in source:
+                failures.append(f"{filename}: aviso de atendimento local ausente")
+
     for filename, parser in parsed.items():
         for tag, attr, value, attrs in parser.references:
             parts = urlsplit(value.strip())
