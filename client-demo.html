@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151612"><meta name="robots" content="noindex,nofollow">
+<title>Demonstração | Área do Cliente Vitrine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#191a17;--muted:#77796f;--line:#e7e9df;--lime:#d9fa72;--dark:#151612;--green:#426b27}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "DM Sans",sans-serif}
+.top{min-height:68px;background:var(--dark);color:white;display:flex;align-items:center;justify-content:space-between;padding:12px max(18px,calc((100% - 1120px)/2));gap:14px;flex-wrap:wrap}
+.brand{font:800 21px Manrope;letter-spacing:.14em}.brand span{color:var(--lime)}a{color:inherit}.top a{color:#e8e9e1;text-decoration:none;font-size:12px}
+.wrap{max-width:1120px;margin:34px auto;padding:0 20px}.demo-banner{border:1px solid #d9e7b2;background:#f0f6df;color:#405329;padding:14px 17px;border-radius:13px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start}.demo-banner strong{display:block}.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-size:10px;font-weight:700}
+.intro{padding:26px 28px;border-radius:20px;background:linear-gradient(120deg,#151612,#30372a);color:white;margin:20px 0 25px}.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(27px,4vw,39px);line-height:1.15;margin:8px 0}h2{font-size:18px;margin:0}.intro p{color:#d0d4c6;margin:8px 0 0;max-width:650px}
+.headrow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0 14px}.sub,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 14px 38px #17181508;min-width:0}.metric{font:800 26px Manrope;margin-top:7px}.pill{display:inline-block;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:700;background:#edf4dd;color:#496327}.pill.blue{background:#eaf1fb;color:#34577f}.proposal{display:grid;gap:10px;position:relative;overflow:hidden}.proposal:before{content:"";height:4px;position:absolute;left:0;right:0;top:0;background:var(--lime)}.proposal h3{font-size:17px;margin:2px 0}.proposal p{font-size:12px;color:var(--muted);margin:0}.money{font:700 21px Manrope}.track{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.step{font-size:10px;color:#777}.step:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px}.step.current{font-weight:800;color:#405c26}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;padding:11px 16px;background:var(--dark);color:white;text-decoration:none;font-weight:700;font-size:12px;border:0;cursor:pointer}.btn.primary{background:var(--lime);color:var(--dark)}.foot{text-align:center;color:var(--muted);font-size:11px;margin:34px 0 20px}
+@media(max-width:600px){.wrap{margin:22px auto;padding:0 15px}.card{padding:18px}.intro{padding:21px}.track{grid-template-columns:1fr;gap:5px}.top{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">VITRINE<span>.</span></div><a href="./client.html">Voltar ao acesso do cliente</a></header>
+<main class="wrap">
+<div class="demo-banner" role="status"><div aria-hidden="true">ⓘ</div><div><strong>Modo demonstração — dados totalmente fictícios</strong>Esta página não usa login, não consulta nem grava dados no Supabase e não representa resultados reais. Nenhuma campanha está ativa.</div></div>
+<section class="intro"><div class="kicker">Experiência demonstrativa</div><h1>Olá, Cliente de Demonstração</h1><p>Este é um exemplo de como sua empresa poderá acompanhar propostas disponibilizadas pela equipe Vitrine.</p></section>
+<div class="headrow"><div><h2>Empresa Exemplo Ltda.</h2><div class="muted">Comércio varejista · Cadastro fictício</div></div><span class="pill blue">Conta demonstrativa</span></div>
+<div class="grid">
+<article class="card"><div class="eyebrow">Propostas de exemplo</div><div class="metric">2</div><p class="muted">Itens ilustrativos nesta demonstração</p></article>
+<article class="card"><div class="eyebrow">Acesso</div><div class="metric" style="font-size:20px">Demonstração</div><p class="muted">Sem autenticação ou dados pessoais</p></article>
+<article class="card"><div class="eyebrow">Investimento</div><div class="metric" style="font-size:20px">Não contratado</div><p class="muted">Valores abaixo são apenas exemplos</p></article>
+</div>
+<div class="headrow"><h2>Propostas de exemplo</h2><span class="muted">Conteúdo fictício</span></div>
+<div class="grid">
+<article class="card proposal"><span class="pill">Exemplo de proposta aprovada</span><h3>Campanha de reconhecimento local</h3><p><strong>Empresa:</strong> Empresa Exemplo Ltda.</p><p><strong>Canal:</strong> Meta Ads · <strong>Objetivo:</strong> Reconhecimento</p><div class="track" aria-label="Etapas ilustrativas"><span class="step">Recebida</span><span class="step">Analisada</span><span class="step current">Aprovada (exemplo)</span></div><div class="money">R$ 800,00 <span class="muted" style="font:12px 'DM Sans',sans-serif">/ mês ilustrativo</span></div><p>Valor fictício para demonstrar a apresentação de uma proposta. Não representa orçamento contratado nem gasto.</p></article>
+<article class="card proposal"><span class="pill blue">Exemplo de proposta em análise</span><h3>Plano de tráfego para catálogo</h3><p><strong>Empresa:</strong> Empresa Exemplo Ltda.</p><p><strong>Canal:</strong> Google Ads · <strong>Objetivo:</strong> Tráfego</p><div class="track" aria-label="Etapas ilustrativas"><span class="step">Recebida</span><span class="step current">Em análise</span><span class="step">Decisão pendente</span></div><div class="money">R$ 500,00 <span class="muted" style="font:12px 'DM Sans',sans-serif">/ mês ilustrativo</span></div><p>Esta situação é cenográfica. A demonstração não permite aprovar ou rejeitar propostas.</p></article>
+</div>
+<div class="headrow"><h2>Relatórios e documentos</h2></div>
+<section class="card"><p class="sub">Esta área poderá receber relatórios e documentos quando os recursos correspondentes forem configurados. Nenhum arquivo ou indicador fictício é apresentado como dado real.</p><span class="pill blue">Recurso não habilitado nesta demonstração</span></section>
+<div class="headrow"><a class="btn primary" href="./client.html">Ir para acesso real do cliente</a><a href="./" class="muted">Voltar ao site da Vitrine</a></div>
+<footer class="foot">Vitrine · Demonstração sem autenticação · Dados fictícios · Nenhuma campanha publicada</footer>
+</main>
+</body></html>
