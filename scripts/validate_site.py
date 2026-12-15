@@ -126,16 +126,26 @@ def main():
                 if not {"noopener", "noreferrer"}.issubset(rel):
                     failures.append(f"{filename}: link target=_blank sem rel=noopener noreferrer: {value}")
 
-    if failures:
-        print("\n".join(failures))
-        raise SystemExit(1)
     guard_path = ROOT / "access-guard.js"
     if not guard_path.is_file():
         failures.append("access-guard.js: arquivo ausente")
     else:
+        guard_source = guard_path.read_text(encoding="utf-8")
         result = subprocess.run(["node", "--check", str(guard_path)], text=True, capture_output=True)
         if result.returncode:
             failures.append(f"access-guard.js:\n{result.stderr.strip()}")
+        if "function showGate(){showGate();" in guard_source:
+            failures.append("access-guard.js: showGate não pode chamar a si mesma recursivamente")
+
+    workflow_path = ROOT / ".github/workflows/pages.yml"
+    if workflow_path.is_file():
+        workflow = workflow_path.read_text(encoding="utf-8")
+        if workflow.count("github-pages-${{ github.run_attempt }}") < 2:
+            failures.append("pages.yml: nome do artefato precisa ser único por tentativa de publicação")
+
+    if failures:
+        print("\n".join(failures))
+        raise SystemExit(1)
 
     for filename, parser in parsed.items():
         print(f"Verificado: {filename} ({len(parser.scripts)} scripts inline, {len(parser.ids)} IDs)")
