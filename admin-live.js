@@ -94,6 +94,9 @@ function renderProposals(){
  const rows=loadedProposals.filter(p=>{
   const company=loadedClients.find(c=>c.id===p.client_id)?.company_name||"";
   return (status==="all"||p.status===status)&&[p.title,company,p.platform,p.objective,p.status].some(v=>String(v||"").toLocaleLowerCase("pt-BR").includes(q));
+ }).sort((a,b)=>{
+  const priority={pending_approval:0,draft:1,approved:2,rejected:3,withdrawn:4};
+  return (priority[a.status]??5)-(priority[b.status]??5)||new Date(b.created_at||0)-new Date(a.created_at||0);
  });
  $("liveProposals").innerHTML=rows.length?tableHtml(["Proposta","Cliente","Canal","Objetivo","Limite proposto","Status","Ação"],rows.map(p=>{const c=loadedClients.find(x=>x.id===p.client_id);const action='<button type="button" class="btn light" data-view-proposal="'+esc(p.id)+'">Ver detalhes</button> '+(p.status==="draft"?'<button type="button" class="btn light" data-submit-proposal="'+esc(p.id)+'">Enviar para aprovação</button>':(p.status==="pending_approval"?"Aguardando responsável":""));return '<tr><td><b>'+esc(p.title)+'</b></td><td>'+esc(c?.company_name||"Cliente")+'</td><td>'+esc(String(p.platform||"").replaceAll("_"," "))+'</td><td>'+esc(p.objective)+'</td><td>'+money(p.proposed_monthly_budget)+'</td><td>'+statusTag(p.status)+'</td><td>'+action+'</td></tr>'}).join("")):('<div class="empty">'+(loadedProposals.length?"Nenhuma proposta corresponde aos filtros.":"Nenhuma proposta registrada nesta organização.")+'</div>');
 }
