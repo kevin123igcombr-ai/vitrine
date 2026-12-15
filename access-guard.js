@@ -11,26 +11,27 @@ document.body.appendChild(gate);
 const logoutButton=document.createElement("button");logoutButton.id="vtStaffLogout";logoutButton.className="hidden";logoutButton.type="button";logoutButton.textContent="Sair do painel";document.body.appendChild(logoutButton);
 const $=id=>document.getElementById(id);
 let sb=null,authVersion=0;
+function withTimeout(promise,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" demorou mais de 15 segundos.")),15000))])}
 function status(msg,error=false){$("vtAccessStatus").textContent=msg;$("vtAccessStatus").classList.toggle("error",error)}
 async function authorize(session){
  const version=++authVersion;
  try{
   if(!session){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Entre com sua conta de equipe.");return false}
-  const {data:{user},error:userError}=await sb.auth.getUser();
+  const {data:{user},error:userError}=await withTimeout(sb.auth.getUser(),"A verificação da sessão");
   if(version!==authVersion)return false;
   if(userError||!user){gate.classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão inválida. Entre novamente.",true);return false}
-  const {data:members,error}=await sb.from("organization_members").select("organization_id,role").eq("user_id",user.id);
+  const {data:members,error}=await withTimeout(sb.from("organization_members").select("organization_id,role").eq("user_id",user.id),"A consulta das permissões");
   if(version!==authVersion)return false;
   const permitted=!error&&(members||[]).some(m=>allowedRoles.includes(m.role));
   if(!permitted){await sb.auth.signOut();gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Esta conta não possui perfil de equipe autorizado. Solicite ao responsável da organização que configure seu acesso.",true);return false}
   gate.classList.add("hidden");$("vtStaffLogout").classList.remove("hidden");document.body.style.overflow="";return true;
- }catch(e){gate.classList.remove("hidden");status("Não foi possível confirmar as permissões. Tente novamente mais tarde.",true);return false}
+ }catch(e){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status(e&&e.message?e.message:"Não foi possível confirmar as permissões. Tente novamente mais tarde.",true);return false}
  finally{}
 }
 async function start(){
  if(!window.supabase){status("O serviço de autenticação não carregou. Atualize a página.",true);$("vtAccessSubmit").disabled=true;return}
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- $("vtAccessForm").addEventListener("submit",async e=>{e.preventDefault();$("vtAccessSubmit").disabled=true;status("Validando conta e permissões…");const {error}=await sb.auth.signInWithPassword({email:$("vtAccessEmail").value.trim(),password:$("vtAccessPassword").value});if(error)status("Não foi possível entrar. Confira as credenciais ou peça ao administrador para revisar o acesso.",true);else await authorize((await sb.auth.getSession()).data.session);$("vtAccessSubmit").disabled=false});
+ $("vtAccessForm").addEventListener("submit",async e=>{e.preventDefault();$("vtAccessSubmit").disabled=true;status("Validando conta e permissões…");try{const {error}=await withTimeout(sb.auth.signInWithPassword({email:$("vtAccessEmail").value.trim(),password:$("vtAccessPassword").value}),"O login");if(error){status("Não foi possível entrar. Confira as credenciais e tente novamente.",true);return}const {data,error:sessionError}=await withTimeout(sb.auth.getSession(),"A leitura da sessão");if(sessionError)throw sessionError;await authorize(data.session)}catch(err){status(err&&err.message?err.message:"Falha inesperada no login. Tente novamente.",true)}finally{$("vtAccessSubmit").disabled=false}});
  logoutButton.addEventListener("click",()=>sb.auth.signOut());
  sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>authorize(session),0)});
  const {data:{session},error}=await sb.auth.getSession();
