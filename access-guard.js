@@ -13,20 +13,22 @@ const $=id=>document.getElementById(id);
 let sb=null,authVersion=0,loginInProgress=false;
 function withTimeout(promise,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" demorou mais de 15 segundos.")),15000))])}
 function status(msg,error=false){$("vtAccessStatus").textContent=msg;$("vtAccessStatus").classList.toggle("error",error)}
+function showGate(){showGate();gate.style.removeProperty("display");gate.style.removeProperty("visibility");}
+function hideGate(){gate.classList.add("hidden");gate.style.setProperty("display","none","important");gate.style.setProperty("visibility","hidden","important");}
 async function authorize(session){
  const version=++authVersion;
  try{
-  if(!session||!session.user||!session.user.id){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão não encontrada. Entre novamente.",true);return false}
+  if(!session||!session.user||!session.user.id){showGate();$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão não encontrada. Entre novamente.",true);return false}
   status("Conta confirmada. Consultando suas permissões…");
   const {data:members,error}=await withTimeout(sb.from("organization_members").select("organization_id,role").eq("user_id",session.user.id),"A consulta das permissões");
   if(version!==authVersion)return false;
-  if(error){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Erro ao consultar permissões: "+(error.message||"erro de consulta"),true);return false}
+  if(error){showGate();$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Erro ao consultar permissões: "+(error.message||"erro de consulta"),true);return false}
   const permitted=(members||[]).some(m=>allowedRoles.includes(String(m.role||"").trim().toLowerCase()));
-  if(!permitted){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Conta autenticada, mas nenhuma permissão de equipe autorizada foi encontrada. Peça ao responsável para revisar o vínculo da conta.",true);return false}
+  if(!permitted){showGate();$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Conta autenticada, mas nenhuma permissão de equipe autorizada foi encontrada. Peça ao responsável para revisar o vínculo da conta.",true);return false}
   status("Permissão confirmada. Abrindo painel…");
-  gate.classList.add("hidden");$("vtStaffLogout").classList.remove("hidden");document.body.style.overflow="";
+  hideGate();$("vtStaffLogout").classList.remove("hidden");document.body.style.overflow="";
   return true;
- }catch(e){gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status(e&&e.message?e.message:"Falha ao consultar as permissões.",true);return false}
+ }catch(e){showGate();$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status(e&&e.message?e.message:"Falha ao consultar as permissões.",true);return false}
 }
 async function start(){
  if(!window.supabase){status("O serviço de autenticação não carregou. Atualize a página.",true);$("vtAccessSubmit").disabled=true;return}
@@ -34,7 +36,7 @@ async function start(){
  $("vtAccessForm").addEventListener("submit",async e=>{e.preventDefault();if(loginInProgress)return;loginInProgress=true;$("vtAccessSubmit").disabled=true;status("Validando conta e permissões…");try{const {data,error}=await withTimeout(sb.auth.signInWithPassword({email:$("vtAccessEmail").value.trim(),password:$("vtAccessPassword").value}),"O login");if(error){status("Não foi possível entrar. Confira as credenciais e tente novamente.",true);return}await authorize(data.session)}catch(err){status(err&&err.message?err.message:"Falha inesperada no login. Tente novamente.",true)}finally{loginInProgress=false;$("vtAccessSubmit").disabled=false}});
  logoutButton.addEventListener("click",()=>sb.auth.signOut());
  sb.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){authVersion++;gate.classList.remove("hidden");$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão encerrada. Entre com sua conta de equipe.");}
+  if(event==="SIGNED_OUT"){authVersion++;showGate();$("vtAccessForm").classList.remove("hidden");$("vtStaffLogout").classList.add("hidden");status("Sessão encerrada. Entre com sua conta de equipe.");}
  });
  const {data:{session},error}=await sb.auth.getSession();
  if(error){if(!loginInProgress)status("Não foi possível verificar a sessão. Entre novamente.",true)}else if(session){if(!loginInProgress)await authorize(session)}else if(!loginInProgress){status("Entre com sua conta de equipe.")}
