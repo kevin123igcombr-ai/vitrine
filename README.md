@@ -70,11 +70,17 @@ As melhorias no painel demonstrativo não transformam automaticamente a aplicaç
 - As páginas estáticas institucionais, legais e de erro entram na validação automática.
 
 ## Limites que continuam pendentes
-- A autenticação administrativa ainda precisa ser implementada antes de qualquer uso com dados reais.
+- As páginas administrativas e de projetos agora exigem sessão Supabase e vínculo de equipe com papel `owner`, `manager` ou `analyst`. A autorização dos registros no banco continua sendo feita por RLS; a camada visual do GitHub Pages não é, isoladamente, uma barreira de servidor.
 - Não há contas de autenticação, empresas, clientes, propostas, associações do portal ou buckets de armazenamento no Supabase na última consulta.
 - Não há conexão autenticada com Meta Ads, Google Ads ou GA4.
 - A execução de campanhas, alterações de orçamento e outras ações financeiras continuam fora do escopo do ambiente demonstrativo.
 
 
 ## Central de gestão de projetos
-A página `projects.html` oferece um workspace demonstrativo com portfólio de projetos, cadastro e edição de escopo, cliente, categoria, responsável, datas e status; tarefas vinculadas, prioridades, observações, quadro Kanban, calendário de entregas, registro de decisões, indicadores operacionais, exportação CSV e backup/restauração JSON. Os registros usam chaves próprias no `localStorage` do navegador e não são sincronizados com o painel de tarefas antigo, outros dispositivos ou membros da equipe. A central não possui autenticação própria e não deve receber dados reais, pessoais, financeiros ou confidenciais. O progresso é calculado pelas tarefas vinculadas; não é uma previsão de prazo ou resultado.
+A página `projects.html` exige sessão e vínculo de equipe autorizado antes de exibir o workspace demonstrativo com portfólio de projetos, cadastro e edição de escopo, cliente, categoria, responsável, datas e status; tarefas vinculadas, prioridades, observações, quadro Kanban, calendário de entregas, registro de decisões, indicadores operacionais, exportação CSV e backup/restauração JSON. Os registros usam chaves próprias no `localStorage` do navegador e não são sincronizados com o painel de tarefas antigo, outros dispositivos ou membros da equipe. A central não possui autenticação própria e não deve receber dados reais, pessoais, financeiros ou confidenciais. O progresso é calculado pelas tarefas vinculadas; não é uma previsão de prazo ou resultado.
+
+
+## Controle de acesso da equipe (implementação inicial)
+O arquivo `access-guard.js` valida a sessão com `auth.getUser()` e consulta `organization_members` para liberar somente papéis internos `owner`, `manager` e `analyst`. Usuários vinculados apenas ao portal do cliente não recebem acesso à interface administrativa. O login não oferece cadastro público. O Portal do Cliente mantém seu fluxo separado e confirma a identidade da sessão antes de consultar vínculos.
+
+**Limite importante:** GitHub Pages publica HTML/JavaScript estático; o bloqueio visual pode ser contornado por alguém com conhecimento técnico e não protege código ou dados armazenados no navegador. Não inserir dados reais no painel local. Os dados persistentes de backend devem permanecer exclusivamente em tabelas protegidas por RLS, e operações privilegiadas exigem servidor/Edge Functions. A proteção do banco não equivale à autenticação integral do site administrativo.
