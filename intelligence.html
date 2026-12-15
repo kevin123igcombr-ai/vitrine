@@ -71,6 +71,30 @@
 <div id="executive" class="summary">O resumo aparecerá depois da análise dos indicadores.</div>
 <div class="actions no-print"><button class="btn lime" id="export">Exportar CSV</button><button class="btn light" id="print">Imprimir / salvar PDF</button></div>
 </section>
+<div class="cols">
+<section class="card">
+<div class="cardhead"><h2>06 · Mapa competitivo público</h2><span class="tag">Registro manual</span></div>
+<div class="notice">Registre apenas informações comerciais publicamente visíveis, como ofertas, posicionamento e conteúdo publicado. Esta ferramenta não rastreia sites nem acessa áreas privadas.</div>
+<div class="fields">
+<div class="field"><label for="competitorName">Concorrente</label><input id="competitorName" maxlength="100" placeholder="Nome público"></div>
+<div class="field"><label for="competitorUrl">Site público</label><input id="competitorUrl" type="url" maxlength="300" placeholder="https://..."></div>
+<div class="field"><label for="competitorOffer">Oferta / posicionamento observado</label><input id="competitorOffer" maxlength="240" placeholder="Ex.: entrega rápida, orçamento gratuito"></div>
+<div class="field"><label for="competitorStrength">Ponto forte observado</label><input id="competitorStrength" maxlength="240" placeholder="Ex.: conteúdo frequente"></div>
+<div class="field" style="grid-column:1/-1"><label for="competitorGap">Oportunidade para diferenciar a empresa</label><input id="competitorGap" maxlength="240" placeholder="Ex.: explicar melhor o diferencial e a garantia"></div>
+</div>
+<div class="actions"><button class="btn light" id="addCompetitor">Adicionar observação</button></div>
+<div id="competitorList" class="summary" style="margin-top:14px">Nenhuma observação registrada.</div>
+</section>
+<section class="card">
+<div class="cardhead"><h2>07 · Biblioteca de estratégias</h2><span class="tag">Roteiro inicial</span></div>
+<div class="fields">
+<div class="field"><label for="strategyIndustry">Segmento</label><select id="strategyIndustry"><option value="local">Negócio local</option><option value="ecommerce">Loja virtual</option><option value="services">Prestação de serviços</option><option value="b2b">Empresa B2B</option></select></div>
+<div class="field"><label for="strategyGoal">Objetivo</label><select id="strategyGoal"><option value="leads">Gerar contatos</option><option value="sales">Aumentar vendas</option><option value="traffic">Atrair tráfego</option><option value="awareness">Reconhecimento</option></select></div>
+</div>
+<div class="actions"><button class="btn lime" id="buildStrategy">Montar roteiro</button></div>
+<div id="strategyOutput" class="summary" style="margin-top:14px">Escolha um segmento e objetivo para montar um roteiro de planejamento.</div>
+</section>
+</div>
 <p class="foot">Vitrine · Central de Inteligência · Dados armazenados apenas neste navegador. Não insira dados pessoais, credenciais, informações bancárias ou segredos de clientes. Antes de operar com clientes reais, configure autenticação, permissões e armazenamento privado no servidor.</p>
 </main>
 <script>
@@ -125,6 +149,33 @@ function csv(){
 $("analyze").addEventListener("click",analyze);$("compare").addEventListener("click",compare);$("simulate").addEventListener("click",simulate);$("export").addEventListener("click",csv);$("print").addEventListener("click",()=>window.print());
 $("save").addEventListener("click",()=>{localStorage.setItem("vt_intelligence_demo",JSON.stringify(Object.fromEntries(ids.map(id=>[id,$(id).value]))));alert("Dados salvos somente neste navegador.");});
 $("clear").addEventListener("click",()=>{if(!confirm("Limpar os campos desta análise?"))return;ids.forEach(id=>$(id).value=id==="goal"?"leads":"0");$("company").value="";$("period").value="";latest=null;renderMetrics({roas:null,cpa:null,ctr:null,cvr:null});$("alerts").textContent="Informe os indicadores e clique em Analisar para receber alertas.";$("executive").textContent="O resumo aparecerá depois da análise dos indicadores.";$("comparison").innerHTML='<tr><td colspan="3">Preencha os dados principais e execute a análise.</td></tr>';});
+
+const safeText=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let competitors=[];try{competitors=JSON.parse(localStorage.getItem("vt_competitor_notes")||"[]");if(!Array.isArray(competitors))competitors=[]}catch(e){competitors=[]}
+function renderCompetitors(){
+ const el=$("competitorList");
+ if(!competitors.length){el.textContent="Nenhuma observação registrada.";return}
+ el.innerHTML='<div class="tablewrap"><table class="table"><thead><tr><th>Concorrente</th><th>Oferta</th><th>Ponto forte</th><th>Diferenciação</th><th></th></tr></thead><tbody>'+competitors.map((c,i)=>'<tr><td><b>'+safeText(c.name)+'</b>'+(c.url?'<br><span>'+safeText(c.url)+'</span>':"")+'</td><td>'+safeText(c.offer||"—")+'</td><td>'+safeText(c.strength||"—")+'</td><td>'+safeText(c.gap||"—")+'</td><td><button class="btn light" data-remove-competitor="'+i+'">Excluir</button></td></tr>').join("")+'</tbody></table></div>';
+}
+$("addCompetitor").addEventListener("click",()=>{
+ const name=$("competitorName").value.trim();if(!name){alert("Informe o nome do concorrente.");return}
+ const url=$("competitorUrl").value.trim();if(url){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw 0}catch(e){alert("Informe um endereço público válido com http ou https.");return}}
+ competitors.push({name,url,offer:$("competitorOffer").value.trim(),strength:$("competitorStrength").value.trim(),gap:$("competitorGap").value.trim(),savedAt:new Date().toISOString()});
+ localStorage.setItem("vt_competitor_notes",JSON.stringify(competitors));["competitorName","competitorUrl","competitorOffer","competitorStrength","competitorGap"].forEach(id=>$(id).value="");renderCompetitors();
+});
+$("competitorList").addEventListener("click",e=>{const b=e.target.closest("[data-remove-competitor]");if(!b)return;competitors.splice(Number(b.dataset.removeCompetitor),1);localStorage.setItem("vt_competitor_notes",JSON.stringify(competitors));renderCompetitors()});
+renderCompetitors();
+const playbooks={
+ local:{leads:["Definir raio de atendimento e regiões prioritárias.","Construir oferta clara com chamada para contato ou agendamento.","Revisar perfil local, avaliações e consistência das informações.","Separar campanhas por serviço e intenção de busca.","Medir contatos qualificados e taxa de comparecimento."] ,sales:["Conferir catálogo, disponibilidade e condições da oferta.","Criar mensagens específicas para produtos e necessidades locais.","Validar atendimento, retirada ou entrega antes de ampliar divulgação.","Medir vendas confirmadas e margem, não apenas mensagens."]},
+ ecommerce:{leads:["Definir categorias e produtos prioritários.","Validar páginas de produto, frete, prazo e política de troca.","Configurar eventos de visualização, carrinho e compra.","Separar públicos de prospecção e relacionamento, respeitando consentimento.","Avaliar custo por compra e margem por categoria."],sales:["Revisar checkout, meios de pagamento e velocidade da loja.","Validar rastreamento de compra e deduplicação de eventos.","Estruturar criativos por categoria, benefício e prova pública.","Comparar receita atribuída com margem e custos operacionais.","Acompanhar ruptura de estoque e qualidade do pedido."]},
+ services:{leads:["Definir serviço principal e perfil de cliente ideal.","Criar página com escopo, diferenciais e próximos passos.","Facilitar contato e qualificar origem dos leads.","Definir tempo de resposta e rotina de acompanhamento.","Medir leads qualificados, reuniões e propostas enviadas."],sales:["Explicar claramente escopo, processo e condições.","Usar conteúdo educativo para responder dúvidas frequentes.","Padronizar atendimento e acompanhamento de propostas.","Mensurar contratos fechados e valor por cliente.","Revisar capacidade de atendimento antes de escalar."]},
+ b2b:{leads:["Definir ICP, setores e critérios de qualificação.","Construir páginas e materiais para cada problema prioritário.","Separar conversão de formulário de oportunidade aceita pelo comercial.","Conectar origem do lead ao CRM com consentimento.","Medir MQL, SQL, reuniões e pipeline por canal."],sales:["Mapear jornada e ciclo de decisão do comprador.","Criar conteúdo por etapa e função envolvida na compra.","Alinhar critérios de qualificação com a equipe comercial.","Acompanhar pipeline, taxa de avanço e receita atribuída.","Revisar qualidade e velocidade de resposta aos leads."]}}
+};
+$("buildStrategy").addEventListener("click",()=>{
+ const industry=$("strategyIndustry").value,goal=$("strategyGoal").value;
+ const list=(playbooks[industry]||playbooks.local)[goal]||["Definir objetivo e público prioritário.","Validar página de destino e mensuração.","Criar hipótese de campanha e criativos.","Definir orçamento de teste com responsável.","Revisar resultados antes de qualquer escala."];
+ $("strategyOutput").innerHTML="<b>Roteiro recomendado para planejamento</b><ol>"+list.map(x=>"<li>"+safeText(x)+"</li>").join("")+"</ol><small>Roteiro genérico para discussão. Ajuste à realidade, às políticas da plataforma e à capacidade operacional da empresa.</small>";
+});
 try{const saved=JSON.parse(localStorage.getItem("vt_intelligence_demo")||"null");if(saved)ids.forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]})}catch(e){}
 </script>
 </body></html>
