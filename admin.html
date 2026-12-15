@@ -193,7 +193,8 @@ document.getElementById("content").addEventListener("submit",e=>{
 });
 function updateNavCounts(){
  const pending=approvals.filter(a=>a.status==="Pendente").length;
- const pendingTasks=tasks.filter(t=>t.status!=="Concluída").length;\n const taskBadge=document.getElementById("taskNavCount");if(taskBadge){taskBadge.textContent=pendingTasks;taskBadge.hidden=!pendingTasks;}
+ const pendingTasks=tasks.filter(t=>t.status!=="Concluída").length;
+ const taskBadge=document.getElementById("taskNavCount");if(taskBadge){taskBadge.textContent=pendingTasks;taskBadge.hidden=!pendingTasks;}
  const fresh=leads.filter(l=>l.status==="Novo").length;
  const a=document.getElementById("approvalNavCount"),l=document.getElementById("leadNavCount");
  if(a){a.textContent=pending;a.hidden=!pending}
