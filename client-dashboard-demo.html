@@ -83,8 +83,8 @@ input,select,textarea{accent-color:#779c3c}input:focus-visible,select:focus-visi
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
-/* Identidade institucional Vitrine */
-:root{--bg:#f5f4f0;--paper:#fff;--ink:#171715;--muted:#77766f;--line:#e4e2db;--lime:#d7fb68;--dark:#090909}
+/* Identidade institucional Vitrine — valores centralizados no design system */
+:root{--bg:var(--vitrine-paper);--paper:var(--vitrine-white);--ink:var(--vitrine-ink);--muted:var(--vitrine-muted);--line:var(--vitrine-line);--lime:var(--vitrine-acid);--dark:var(--vitrine-black)}
 body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
 .top{height:76px;position:sticky;top:0;background:rgba(245,244,240,.96);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:none;padding-left:max(20px,calc((100% - 1200px)/2));padding-right:max(20px,calc((100% - 1200px)/2))}
 .brand{font:800 25px Manrope,sans-serif;letter-spacing:.16em;color:#171715}.brand span{color:#77766f}
@@ -287,6 +287,7 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 </style>
+<link rel="stylesheet" href="./assets/vitrine-design-tokens.css">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
