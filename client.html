@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#151612">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="Área de acesso demonstrativa para clientes Vitrine.">
+<meta name="description" content="Área segura para clientes da Vitrine consultarem propostas aprovadas.">
 <title>Área do Cliente | Vitrine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 </section>
 <section id="portal" hidden>
 <div class="eyebrow">Espaço privado da empresa</div><h1 id="welcome">Bem-vindo(a)</h1><p class="sub">Aqui aparecem somente os registros associados ao seu usuário e liberados para consulta.</p>
-<div class="headrow"><div><h2 id="companyName">Sua empresa</h2><div class="status" id="companyMeta"></div></div><button class="btn" id="logoutBtn" type="button">Sair da conta</button></div>
+<div class="headrow"><div><h2 id="companyName">Sua empresa</h2><div class="status" id="companyMeta"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="refreshBtn" type="button">Atualizar informações</button><button class="btn" id="logoutBtn" type="button">Sair da conta</button></div></div>
 <div class="grid">
 <article class="card"><div class="eyebrow">Propostas liberadas</div><div class="metric" id="proposalCount">—</div><p class="status">Propostas com status aprovado</p></article>
 <article class="card"><div class="eyebrow">Acesso</div><div class="metric" style="font-size:19px">Protegido</div><p class="status">Dados filtrados pelas permissões do banco</p></article>
@@ -50,6 +50,7 @@ const SUPABASE_URL="https://jeqiadabjefnnvckxpjp.supabase.co";
 const SUPABASE_KEY="sb_publishable_gGXsGMMAQ5Vltu2Jkm0kSA_mW4fxlew";
 const $=id=>document.getElementById(id);
 let client=null;
+let currentSession=null;
 let renderVersion=0;
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function message(text,error=false){$("loginMessage").textContent=text;$("loginMessage").classList.toggle("error",error)}
@@ -59,6 +60,7 @@ function init(){
  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  $("loginForm").addEventListener("submit",login);
  $("logoutBtn").addEventListener("click",logout);
+ $("refreshBtn").addEventListener("click",()=>renderSession(currentSession));
  client.auth.getSession().then(({data})=>renderSession(data.session)).catch(()=>message("Não foi possível verificar a sessão.",true));
  client.auth.onAuthStateChange((_event,session)=>renderSession(session));
 }
@@ -70,9 +72,11 @@ async function login(event){
 }
 async function logout(){await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;message("Você saiu da sua conta.")}
 async function renderSession(session){
+ currentSession=session;
  const version=++renderVersion;
  $("login").hidden=!!session;$("portal").hidden=!session;
  if(!session){portalMessage("");return;}
+ portalMessage("Atualizando as informações da sua empresa…");
  const {data:{user},error:userError}=await client.auth.getUser();
  if(version!==renderVersion)return;
  if(userError||!user||user.id!==session.user.id){await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;message("Sessão inválida. Entre novamente.",true);return;}
@@ -95,6 +99,7 @@ async function renderSession(session){
  }
  $("proposalCount").textContent=String(cards.length);
  $("proposals").innerHTML=cards.length?cards.map(p=>'<article class="card proposal"><span class="pill">Aprovada</span><h3>'+esc(p.title)+'</h3><p>'+esc(String(p.platform||"Canal não informado").replaceAll("_"," "))+' · '+esc(p.objective)+'</p><div class="money">'+(Number.isFinite(Number(p.proposed_monthly_budget))?Number(p.proposed_monthly_budget):0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+' <span class="status">/ mês proposto</span></div><p>Proposta aprovada. O valor é um limite proposto, não confirmação de gasto.</p></article>').join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
+ portalMessage("");
 }
 init();
 </script>
