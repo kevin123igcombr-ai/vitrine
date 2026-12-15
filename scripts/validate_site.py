@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "admin.html", "client.html")
+PAGES = ("index.html", "admin.html", "client.html", "intelligence.html")
 
 class InlineScripts(HTMLParser):
     def __init__(self):
