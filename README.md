@@ -10,9 +10,12 @@ A Vitrine está sendo estruturada como uma plataforma de planejamento, análise 
 
 ## Estado verificado do projeto
 - O site institucional, o painel administrativo e a área do cliente são páginas estáticas publicadas no GitHub Pages.
-- O painel administrativo ainda mantém empresas, campanhas, tarefas, solicitações e automações demonstrativas no armazenamento local do navegador. Esses dados não são compartilhados entre dispositivos ou usuários.
-- O formulário público também não envia solicitações a um servidor; os registros de demonstração ficam no navegador.
-- A área do cliente possui estrutura de autenticação Supabase, mas não deve ser considerada pronta para clientes reais até concluir os testes de autenticação, associação de membros e políticas de acesso.
+- O painel administrativo ainda mantém empresas, campanhas, tarefas e automações demonstrativas no armazenamento local do navegador. Esses dados não são compartilhados entre dispositivos ou usuários.
+- O formulário público é demonstrativo: valida os campos, mas não envia nem armazena os dados digitados.
+- A área do cliente possui estrutura de autenticação Supabase e verificações para evitar renderizações concorrentes, mas não deve ser considerada pronta para clientes reais até concluir os testes de autenticação, associação de membros e políticas de acesso.
+- As páginas `privacy.html` e `terms.html` explicam os limites atuais da demonstração; não substituem revisão jurídica ou documentos definitivos.
+- A página `404.html`, `robots.txt` e `sitemap.xml` foram adicionados para melhorar navegação e descoberta do site.
+- As páginas de administração, portal e inteligência usam `noindex,nofollow`; isso reduz indexação por buscadores, mas não é controle de acesso.
 - O projeto Supabase `vitrine` está ativo na região `us-east-1`.
 - Foram verificadas sete tabelas públicas: `organizations`, `organization_members`, `clients`, `campaign_proposals`, `approval_events`, `audit_events` e `client_portal_memberships`. Todas estão com RLS habilitado.
 - As tabelas consultadas estavam sem registros no momento da verificação. Não foram encontrados usuários de operação ou clientes cadastrados nesta verificação.
@@ -57,3 +60,16 @@ A Vitrine está sendo estruturada como uma plataforma de planejamento, análise 
 
 ## Limites desta entrega
 As melhorias no painel demonstrativo não transformam automaticamente a aplicação estática em um sistema multiusuário. A publicação de páginas no GitHub Pages não implanta uma API de servidor, não conecta contas de anúncios e não autoriza movimentações financeiras.
+
+
+## Melhorias recentes de qualidade
+- O formulário público deixou de persistir dados pessoais no `localStorage`: ele apenas simula o envio e informa que nenhum dado foi transmitido.
+- O portal do cliente ignora respostas assíncronas antigas quando a sessão muda, anuncia mensagens de estado com `aria-live` e trata campos ausentes de propostas sem quebrar a renderização.
+- A validação contínua verifica estrutura básica, scripts inline, IDs duplicados, links e âncoras locais, links `target=_blank` e sinais comuns de segredos no frontend.
+- As páginas estáticas institucionais, legais e de erro entram na validação automática.
+
+## Limites que continuam pendentes
+- A autenticação administrativa ainda precisa ser implementada antes de qualquer uso com dados reais.
+- Não há contas de autenticação, empresas, clientes, propostas, associações do portal ou buckets de armazenamento no Supabase na última consulta.
+- Não há conexão autenticada com Meta Ads, Google Ads ou GA4.
+- A execução de campanhas, alterações de orçamento e outras ações financeiras continuam fora do escopo do ambiente demonstrativo.
