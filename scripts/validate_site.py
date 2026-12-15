@@ -98,10 +98,12 @@ def main():
             for marker in ('id="atendimento"', 'id="ticketList"', 'id="newTicket"', 'id="supportForm"', 'id="chatMessages"'):
                 if marker not in source:
                     failures.append(f"{filename}: central de atendimento sem {marker}")
-            if re.search(r"\bfetch\s*\(|\bXMLHttpRequest\b|localStorage\.|sessionStorage\.", source):
-                failures.append(f"{filename}: a demonstração de atendimento não pode transmitir ou persistir dados")
-            if "nada será enviado" not in source and "nada foi enviado" not in source:
-                failures.append(f"{filename}: aviso de atendimento local ausente")
+            if re.search(r"\bXMLHttpRequest\b|localStorage\.|sessionStorage\.", source):
+                failures.append(f"{filename}: a demonstração não pode persistir conversas no navegador")
+            if 'fetch("/api/assistant"' not in source:
+                failures.append(f"{filename}: chamada ao endpoint próprio do assistente ausente")
+            if "a IA generativa está desligada" not in source:
+                failures.append(f"{filename}: aviso sobre o estado da IA ausente")
 
     for filename, parser in parsed.items():
         for tag, attr, value, attrs in parser.references:
