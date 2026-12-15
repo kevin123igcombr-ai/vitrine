@@ -35,7 +35,9 @@ class PageParser(HTMLParser):
                 self.references.append((tag, attr, value, attrs))
 
         if tag.lower() == "script":
-            self.current_script = [] if "src" not in attrs else None
+            script_type = (attrs.get("type") or "").lower().strip()
+            executable_types = ("", "text/javascript", "application/javascript", "module")
+            self.current_script = [] if "src" not in attrs and script_type in executable_types else None
 
     def handle_data(self, data):
         if self.current_script is not None:
