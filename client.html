@@ -91,8 +91,9 @@ function init(){
  $("loginForm").addEventListener("submit",login);
  $("logoutBtn").addEventListener("click",logout);
  $("refreshBtn").addEventListener("click",()=>renderSession(currentSession));
- client.auth.getSession().then(({data})=>renderSession(data.session)).catch(()=>message("Não foi possível verificar a sessão.",true));
- client.auth.onAuthStateChange((_event,session)=>renderSession(session));
+ client.auth.getSession().then(({data,error})=>{if(error)throw error;return renderSession(data.session)}).catch(()=>message("Não foi possível verificar a sessão. Atualize a página e tente novamente.",true));
+ // Keep Supabase auth callbacks synchronous; run database work after the auth lock is released.
+ client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{renderSession(session).catch(()=>portalMessage("Não foi possível atualizar sua área. Tente novamente."))},0)});
 }
 async function login(event){
  event.preventDefault();const btn=$("loginBtn");btn.disabled=true;message("Verificando acesso...");
