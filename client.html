@@ -37,7 +37,7 @@
 <div id="proposals" class="grid"><div class="empty">Carregando informações...</div></div>
 <div class="headrow"><h2>Relatórios e documentos</h2></div>
 <div class="card"><p class="sub">Esta seção será habilitada quando a Vitrine configurar armazenamento privado e relatórios reais. Nenhum arquivo fictício ou métrica estimada é exibido como resultado.</p><span class="pill">Preparação em andamento</span></div>
-<div id="portalMessage" class="notice" hidden></div>
+<div id="portalMessage" class="notice" role="status" aria-live="polite" hidden></div>
 </section>
 <div class="foot">Vitrine · Área do Cliente · Nunca compartilhe suas credenciais. A Vitrine não garante resultados de campanhas.</div>
 </main>
@@ -47,6 +47,7 @@ const SUPABASE_URL="https://jeqiadabjefnnvckxpjp.supabase.co";
 const SUPABASE_KEY="sb_publishable_gGXsGMMAQ5Vltu2Jkm0kSA_mW4fxlew";
 const $=id=>document.getElementById(id);
 let client=null;
+let renderVersion=0;
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function message(text,error=false){$("loginMessage").textContent=text;$("loginMessage").classList.toggle("error",error)}
 function portalMessage(text){$("portalMessage").textContent=text;$("portalMessage").hidden=!text}
@@ -66,12 +67,15 @@ async function login(event){
 }
 async function logout(){await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;message("Você saiu da sua conta.")}
 async function renderSession(session){
+ const version=++renderVersion;
  $("login").hidden=!!session;$("portal").hidden=!session;
- if(!session)return;
+ if(!session){portalMessage("");return;}
  $("welcome").textContent="Bem-vindo(a)";
  $("proposals").innerHTML='<div class="empty">Carregando...</div>';
  const {data:links,error}=await client.from("client_portal_memberships").select("organization_id,client_id,clients(company_name,industry,stage)").eq("user_id",session.user.id);
+ if(version!==renderVersion)return;
  if(error){portalMessage("Não foi possível carregar o vínculo da empresa. O administrador deve revisar a configuração de acesso.");$("proposals").innerHTML="";return}
+ if(version!==renderVersion)return;
  if(!links||!links.length){$("companyName").textContent="Empresa ainda não vinculada";$("companyMeta").textContent="Solicite ao administrador da Vitrine a associação do seu usuário à empresa correta.";$("proposalCount").textContent="0";$("proposals").innerHTML='<div class="empty">Nenhuma empresa foi associada a esta conta.</div>';return}
  if(links.length>1){$("companyName").textContent="Empresas vinculadas";$("companyMeta").textContent=links.length+" empresas";}else{
   const company=links[0].clients||{};$("companyName").textContent=company.company_name||"Sua empresa";$("companyMeta").textContent=[company.industry,company.stage].filter(Boolean).join(" · ");
@@ -79,11 +83,12 @@ async function renderSession(session){
  const cards=[];
  for(const link of links){
   const {data:rows,error:proposalError}=await client.from("campaign_proposals").select("id,title,platform,objective,proposed_monthly_budget,status,created_at").eq("organization_id",link.organization_id).eq("client_id",link.client_id).eq("status","approved").order("created_at",{ascending:false});
+  if(version!==renderVersion)return;
   if(proposalError){portalMessage("Algumas propostas não puderam ser carregadas. Entre em contato com a equipe.");continue}
   for(const p of rows||[])cards.push(p);
  }
  $("proposalCount").textContent=String(cards.length);
- $("proposals").innerHTML=cards.length?cards.map(p=>'<article class="card proposal"><span class="pill">Aprovada</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.platform.replaceAll("_"," "))+' · '+esc(p.objective)+'</p><div class="money">'+Number(p.proposed_monthly_budget).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+' <span class="status">/ mês proposto</span></div><p>Proposta aprovada. O valor é um limite proposto, não confirmação de gasto.</p></article>').join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
+ $("proposals").innerHTML=cards.length?cards.map(p=>'<article class="card proposal"><span class="pill">Aprovada</span><h3>'+esc(p.title)+'</h3><p>'+esc(String(p.platform||"Canal não informado").replaceAll("_"," "))+' · '+esc(p.objective)+'</p><div class="money">'+(Number.isFinite(Number(p.proposed_monthly_budget))?Number(p.proposed_monthly_budget):0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+' <span class="status">/ mês proposto</span></div><p>Proposta aprovada. O valor é um limite proposto, não confirmação de gasto.</p></article>').join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
 }
 init();
 </script>
