@@ -82,6 +82,34 @@ input,select,textarea{accent-color:#779c3c}input:focus-visible,select:focus-visi
 @media(max-width:380px){.ai-controls{grid-template-columns:1fr}.ai-compose{flex-direction:column}.ai-compose .fake-button{width:100%}.top a{max-width:145px;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Identidade institucional Vitrine */
+:root{--bg:#f5f4f0;--paper:#fff;--ink:#171715;--muted:#77766f;--line:#e4e2db;--lime:#d7fb68;--dark:#090909}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+.top{height:76px;position:sticky;top:0;background:rgba(245,244,240,.96);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:none;padding-left:max(20px,calc((100% - 1200px)/2));padding-right:max(20px,calc((100% - 1200px)/2))}
+.brand{font:800 25px Manrope,sans-serif;letter-spacing:.16em;color:#171715}.brand span{color:#77766f}
+.top a{color:#555;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;border-radius:0;border:0}
+.top a:hover{color:#171715;background:var(--lime)}
+.layout{max-width:1200px;grid-template-columns:220px minmax(0,1fr);gap:22px}
+.side{border-radius:0;border:1px solid var(--line);box-shadow:none;top:94px}
+.side a{border-radius:0;color:#555;font-size:11px}.side a:hover,.side a:focus{background:#eff4df;color:#171715}
+.side a[href="#visao"]{background:var(--lime);color:#171715}
+.banner{border-radius:0;border-color:#d9e2bd;background:#edf3dc;box-shadow:none}
+.welcome{background:#111;border-radius:0;position:relative;overflow:hidden;padding:clamp(30px,4vw,48px);box-shadow:none}
+.welcome:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #d7fb6840;border-radius:50%;right:-125px;bottom:-235px;box-shadow:0 0 0 45px #d7fb680b,0 0 0 90px #d7fb6808;pointer-events:none}
+.welcome .eyebrow{color:var(--lime)}.welcome h1{font:600 clamp(36px,5vw,58px)/1.02 Manrope;letter-spacing:-.07em}.welcome p{color:#c2c2bb;font-size:13px;line-height:1.9}
+.welcome .tag{border-radius:0;letter-spacing:.08em;text-transform:uppercase}.welcome .tag.lime{background:var(--lime);color:#171715}
+.section{scroll-margin-top:96px;margin:32px 0 38px}.section h2{font:600 clamp(23px,3vw,30px)/1.12 Manrope;letter-spacing:-.055em}
+.card{border-radius:0;border:1px solid var(--line);box-shadow:none;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);box-shadow:none;border-color:#b9bdab}
+.metric{font:700 30px Manrope;letter-spacing:-.06em}.status{border-radius:0;letter-spacing:.08em;text-transform:uppercase}
+.fake-button{border-radius:0;letter-spacing:.08em;text-transform:uppercase;font-size:10px}.fake-button:not(.light){background:var(--lime);border-color:var(--lime);color:#171715}
+.fake-button.light{background:transparent;border-color:#aaa;color:#171715}
+.ai-panel{border-radius:0;border:1px solid var(--line);box-shadow:none;background:#fff}.ai-avatar{border-radius:0;background:var(--lime)}
+.ai-chat{border-radius:0;background:#f5f4f0}.ai-msg,.chat-bubble{border-radius:0}
+.ticket-choice{border-radius:0}input,select,textarea{border-radius:0!important;border-color:#d9d7cf!important}
+.notice{border-radius:0}
+@media(max-width:650px){.top{height:66px;padding:0 16px}.brand{font-size:22px}.layout{margin:15px auto;padding:0 16px}.side{top:66px;border-radius:0;margin:0 -16px 15px}.side a{border-radius:0}.welcome{padding:27px 21px}.welcome h1{font-size:clamp(34px,10vw,46px)}.section{scroll-margin-top:120px;margin:26px 0 31px}.card{padding:16px}}
+
 </style>
 </head>
 <body>
