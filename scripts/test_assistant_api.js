@@ -33,6 +33,26 @@ async function invoke(req) {
 }
 
 async function main() {
+  const historyWithCurrentTurn = handler.cleanHistory([
+    { role: "user", content: "Primeira mensagem" },
+    { role: "assistant", content: "Primeira resposta" },
+    { role: "user", content: "Mensagem atual" }
+  ], "Mensagem atual");
+  assert.deepEqual(historyWithCurrentTurn, [
+    { role: "user", content: "Primeira mensagem" },
+    { role: "assistant", content: "Primeira resposta" },
+    { role: "user", content: "Mensagem atual" }
+  ]);
+
+  const historyWithStaleFinalTurn = handler.cleanHistory([
+    { role: "user", content: "Contexto anterior" },
+    { role: "user", content: "Mensagem antiga divergente" }
+  ], "Mensagem atual");
+  assert.deepEqual(historyWithStaleFinalTurn, [
+    { role: "user", content: "Contexto anterior" },
+    { role: "user", content: "Mensagem atual" }
+  ]);
+
   process.env.VITRINE_AI_ENABLED = "false";
   const originalFetch = global.fetch;
   let upstreamCalls = 0;
