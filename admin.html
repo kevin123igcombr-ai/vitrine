@@ -257,7 +257,7 @@ adminSearch.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault(
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();adminSearch.focus()}if(e.key==="Escape"){document.getElementById("side").classList.remove("open");mobileMenu.setAttribute("aria-expanded","false");mobileMenu.setAttribute("aria-label","Abrir menu")}});
 document.getElementById("closemodal").onclick=closeModal;document.getElementById("modalback").addEventListener("click",e=>{if(e.target.id==="modalback")closeModal()});
 updateNavCounts();render();
-</script><script src="./admin-live.js?v=20261215-1"></script><button class="vt-assist-launch" id="vtAssistLaunch" type="button" aria-expanded="false" aria-controls="vtAssistPanel"><span class="vt-dot"></span> Falar com a Vitrine</button>
+</script><script src="./admin-live.js?v=20261215-1"></script><script src="./admin-status.js?v=20261216-1" defer></script><button class="vt-assist-launch" id="vtAssistLaunch" type="button" aria-expanded="false" aria-controls="vtAssistPanel"><span class="vt-dot"></span> Falar com a Vitrine</button>
 <section class="vt-assist" id="vtAssistPanel" role="dialog" aria-label="Assistente virtual da Vitrine" aria-modal="false">
 <header class="vt-assist-head"><div class="vt-assist-brand">VITRINE. <small>Assistente virtual · demonstração</small></div><button class="vt-assist-close" id="vtAssistClose" type="button" aria-label="Fechar assistente">×</button></header>
 <div class="vt-assist-messages" id="vtAssistMessages" aria-live="polite"><div class="vt-assist-msg bot">Olá! Sou o assistente virtual da Vitrine. Posso explicar nossos serviços, como funciona o tráfego pago e como solicitar um diagnóstico. Como posso ajudar?</div></div>
