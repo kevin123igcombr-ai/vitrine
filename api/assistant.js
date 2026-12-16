@@ -59,8 +59,8 @@ function cleanHistory(input, fallbackMessage) {
     const content = item.content.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, 1600);
     return content ? [{ role: item.role, content }] : [];
   });
-  // The explicit current message is authoritative; discard a mismatched final user turn.
-  if (cleaned.length && cleaned[cleaned.length - 1].role === "user" && cleaned[cleaned.length - 1].content !== fallbackMessage) {
+  // The current message is sent separately; never duplicate or replace it with history.
+  if (cleaned.length && cleaned[cleaned.length - 1].role === "user") {
     cleaned.pop();
   }
   let total = fallbackMessage.length;
@@ -173,3 +173,6 @@ module.exports = async function handler(req, res) {
     clearTimeout(timeout);
   }
 };
+
+// Exported for focused unit tests; this does not add a public API route.
+module.exports.cleanHistory = cleanHistory;
