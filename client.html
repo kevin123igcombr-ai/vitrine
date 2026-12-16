@@ -102,7 +102,7 @@ async function login(event){
  catch(error){message("Não foi possível entrar. Confira os dados ou peça ao administrador para verificar se sua conta e o vínculo da empresa foram configurados.",true)}
  finally{btn.disabled=false}
 }
-async function logout(){await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;message("Você saiu da sua conta.")}
+async function logout(){renderVersion++;currentSession=null;const {error}=await client.auth.signOut();$("portal").hidden=true;$("login").hidden=false;$("proposals").innerHTML="";$("proposalCount").textContent="—";if(error){message("Não foi possível encerrar a sessão corretamente. Atualize a página e tente novamente.",true);return}message("Você saiu da sua conta.")}
 async function renderSession(session){
  currentSession=session;
  const version=++renderVersion;
@@ -123,15 +123,16 @@ async function renderSession(session){
   const company=links[0].clients||{};$("companyName").textContent=company.company_name||"Sua empresa";$("companyMeta").textContent=[company.industry,company.stage].filter(Boolean).join(" · ");
  }
  const cards=[];
+ let proposalLoadFailed=false;
  for(const link of links){
   const {data:rows,error:proposalError}=await client.from("campaign_proposals").select("id,title,platform,objective,proposed_monthly_budget,status,created_at").eq("organization_id",link.organization_id).eq("client_id",link.client_id).eq("status","approved").order("created_at",{ascending:false});
   if(version!==renderVersion)return;
-  if(proposalError){portalMessage("Algumas propostas não puderam ser carregadas. Entre em contato com a equipe.");continue}
+  if(proposalError){proposalLoadFailed=true;continue}
   for(const p of rows||[])cards.push({proposal:p,companyName:link.clients?.company_name||"Sua empresa"});
  }
  $("proposalCount").textContent=String(cards.length);
  $("proposals").innerHTML=cards.length?cards.map(item=>{const p=item.proposal;const platformLabels={meta_ads:"Meta Ads",google_ads:"Google Ads",youtube:"YouTube"};const objectiveLabels={awareness:"Reconhecimento",traffic:"Tráfego",leads:"Geração de leads",sales:"Vendas",engagement:"Engajamento"};const budget=Number(p.proposed_monthly_budget);const created=p.created_at?new Date(p.created_at).toLocaleDateString("pt-BR"):"Data não informada";return '<article class="card proposal"><span class="pill">Proposta aprovada</span><h3>'+esc(p.title)+'</h3><p><strong>Empresa:</strong> '+esc(item.companyName)+'</p><p><strong>Canal:</strong> '+esc(platformLabels[p.platform]||"Não informado")+' · <strong>Objetivo:</strong> '+esc(objectiveLabels[p.objective]||p.objective||"Não informado")+'</p><div class="proposal-track" aria-label="Etapas da proposta"><span class="proposal-step">Recebida</span><span class="proposal-step">Analisada</span><span class="proposal-step current">Aprovada</span></div><div class="money">'+(Number.isFinite(budget)&&budget>0?budget.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Valor não informado")+' <span class="status">/ mês proposto</span></div><p>Aprovada em '+esc(created)+'. Esta proposta não significa que uma campanha já esteja ativa.</p></article>'}).join(""):'<div class="empty">Ainda não há propostas aprovadas disponíveis para consulta.</div>';
- portalMessage("");
+ portalMessage(proposalLoadFailed?"Algumas propostas não puderam ser carregadas. Os dados exibidos podem estar incompletos; atualize a página ou entre em contato com a equipe.":"");
 }
 init();
 </script>
