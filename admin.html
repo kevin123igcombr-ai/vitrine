@@ -62,6 +62,16 @@
 .vt-assist-note{padding:0 14px 10px;background:#fff;color:#85867e;font-size:9px}
 @media(max-width:560px){.vt-assist-launch{right:14px;bottom:14px}.vt-assist{right:14px;bottom:76px;width:calc(100vw - 28px);height:min(560px,calc(100vh - 100px))}}
 
+
+/* Vitrine portal motion system */
+.vt-motion-curtain{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(circle at var(--vt-x,50%) var(--vt-y,50%),#d9fa72 0%,#b6d66b 18%,#171815 72%);clip-path:circle(0% at var(--vt-x,50%) var(--vt-y,50%));transition:clip-path .42s cubic-bezier(.72,0,.22,1)}.vt-motion-curtain.is-active{clip-path:circle(150% at var(--vt-x,50%) var(--vt-y,50%))}
+#content.vt-page-motion{animation:vtAdminPageIn .48s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 12%}
+@keyframes vtAdminPageIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.992);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.nav button.vt-nav-pulse{animation:vtNavPulse .38s ease both}@keyframes vtNavPulse{50%{transform:translateX(4px);background:#ffffff20}}
+.btn:active,.nav button:active{transform:scale(.975)}
+.vt-motion-curtain{will-change:clip-path}
+@media(prefers-reduced-motion:reduce){.vt-motion-curtain{display:none!important}#content.vt-page-motion,.nav button.vt-nav-pulse{animation:none!important}.btn,.nav button{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="./vitrine-premium.css?v=2">
 </head>
@@ -224,7 +234,22 @@ function printDiagnostic(){
  if(!el||!el.innerHTML){toast("Gere um diagnóstico antes de imprimir.");return}
  const w=window.open("","_blank");
  if(!w){toast("Permita a abertura de janela para imprimir o relatório.");return}
- w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório de diagnóstico Vitrine</title><style>body{font:14px Arial,sans-serif;color:#191a17;max-width:900px;margin:35px auto;padding:0 20px}section{border:1px solid #ddd;border-radius:10px;padding:18px;margin:14px 0}.metricrow{display:flex;gap:12px}.metric{flex:1;background:#f5f6f0;padding:12px}.metric strong{display:block;font-size:22px;margin-top:6px}.tag{font-size:11px;border:1px solid #ddd;padding:4px 7px;border-radius:20px}.notice{background:#f3f6e9;padding:12px;border-radius:8px}.eyebrow{font-size:10px;letter-spacing:1px;color:#666}h2,h3{margin-top:8px}p,li{line-height:1.55;font-size:12px}@media print{body{margin:0}.sectiongap{break-inside:avoid}}</style><body><h1>VITRINE · Relatório de diagnóstico</h1>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório de diagnóstico Vitrine</title><style>body{font:14px Arial,sans-serif;color:#191a17;max-width:900px;margin:35px auto;padding:0 20px}section{border:1px solid #ddd;border-radius:10px;padding:18px;margin:14px 0}.metricrow{display:flex;gap:12px}.metric{flex:1;background:#f5f6f0;padding:12px}.metric strong{display:block;font-size:22px;margin-top:6px}.tag{font-size:11px;border:1px solid #ddd;padding:4px 7px;border-radius:20px}.notice{background:#f3f6e9;padding:12px;border-radius:8px}.eyebrow{font-size:10px;letter-spacing:1px;color:#666}h2,h3{margin-top:8px}p,li{line-height:1.55;font-size:12px}@media print{body{margin:0}.sectiongap{break-inside:avoid}}</style><body><h1>VITRINE · Relatório de diagnóstico</h1>'+el.innerHTML+'<script>
+/* Vitrine navigation transitions: lightweight, accessible and no external assets */
+(()=>{
+ const content=document.getElementById('content');if(!content)return;
+ const curtain=document.createElement('div');curtain.className='vt-motion-curtain';curtain.setAttribute('aria-hidden','true');document.body.appendChild(curtain);
+ let lastMarkup='';let pending=false;
+ const animateContent=()=>{content.classList.remove('vt-page-motion');void content.offsetWidth;content.classList.add('vt-page-motion');};
+ const observer=new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const now=content.innerHTML;if(now!==lastMarkup){lastMarkup=now;animateContent();}})});
+ observer.observe(content,{childList:true,subtree:true});
+ document.querySelectorAll('.nav button[data-page]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button.vt-nav-pulse').forEach(x=>x.classList.remove('vt-nav-pulse'));btn.classList.add('vt-nav-pulse');setTimeout(()=>btn.classList.remove('vt-nav-pulse'),420)}));
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||reduce||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank'||link.hasAttribute('download'))return;const href=link.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||/^https?:/i.test(href)&&new URL(href,location.href).origin!==location.origin)return;if(!/client\.html|admin\.html|projects\.html|intelligence\.html|settings\.html/.test(href))return;event.preventDefault();const rect=link.getBoundingClientRect();curtain.style.setProperty('--vt-x',Math.round(rect.left+rect.width/2)+'px');curtain.style.setProperty('--vt-y',Math.round(rect.top+rect.height/2)+'px');curtain.classList.add('is-active');setTimeout(()=>{location.href=href},390)});
+ requestAnimationFrame(animateContent);
+})();
+</script>
+</body></html>');
  w.document.close();
  w.focus();
  w.print();
