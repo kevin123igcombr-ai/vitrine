@@ -234,8 +234,7 @@ function printDiagnostic(){
  if(!el||!el.innerHTML){toast("Gere um diagnóstico antes de imprimir.");return}
  const w=window.open("","_blank");
  if(!w){toast("Permita a abertura de janela para imprimir o relatório.");return}
- w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório de diagnóstico Vitrine</title><style>body{font:14px Arial,sans-serif;color:#191a17;max-width:900px;margin:35px auto;padding:0 20px}section{border:1px solid #ddd;border-radius:10px;padding:18px;margin:14px 0}.metricrow{display:flex;gap:12px}.metric{flex:1;background:#f5f6f0;padding:12px}.metric strong{display:block;font-size:22px;margin-top:6px}.tag{font-size:11px;border:1px solid #ddd;padding:4px 7px;border-radius:20px}.notice{background:#f3f6e9;padding:12px;border-radius:8px}.eyebrow{font-size:10px;letter-spacing:1px;color:#666}h2,h3{margin-top:8px}p,li{line-height:1.55;font-size:12px}@media print{body{margin:0}.sectiongap{break-inside:avoid}}</style><body><h1>VITRINE · Relatório de diagnóstico</h1>'+el.innerHTML+'
-</body></html>');
+ w.document.write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório de diagnóstico Vitrine</title><style>body{font:14px Arial,sans-serif;color:#191a17;max-width:900px;margin:35px auto;padding:0 20px}section{border:1px solid #ddd;border-radius:10px;padding:18px;margin:14px 0}.metricrow{display:flex;gap:12px}.metric{flex:1;background:#f5f6f0;padding:12px}.metric strong{display:block;font-size:22px;margin-top:6px}.tag{font-size:11px;border:1px solid #ddd;padding:4px 7px;border-radius:20px}.notice{background:#f3f6e9;padding:12px;border-radius:8px}.eyebrow{font-size:10px;letter-spacing:1px;color:#666}h2,h3{margin-top:8px}p,li{line-height:1.55;font-size:12px}@media print{body{margin:0}.sectiongap{break-inside:avoid}}</style><body><h1>VITRINE · Relatório de diagnóstico</h1>'+el.innerHTML+'</body></html>');
  w.document.close();
  w.focus();
  w.print();
