@@ -1,0 +1,18 @@
+# Netlify configuration for Vitrine.
+# Static pages are served from the repository root; server code stays in Functions.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Keep the existing frontend endpoint stable while moving the server function.
+[[redirects]]
+  from = "/api/assistant"
+  to = "/.netlify/functions/assistant"
+  status = 200
+  force = true
