@@ -19,9 +19,9 @@ A Vitrine está sendo estruturada como uma plataforma de planejamento, análise 
 - As páginas de administração, portal e inteligência usam `noindex,nofollow`; isso reduz indexação por buscadores, mas não é controle de acesso.
 - O projeto Supabase `vitrine` está ativo na região `us-east-1`.
 - Foram verificadas sete tabelas públicas: `organizations`, `organization_members`, `clients`, `campaign_proposals`, `approval_events`, `audit_events` e `client_portal_memberships`. Todas estão com RLS habilitado.
-- As tabelas consultadas estavam sem registros no momento da verificação. Não foram encontrados usuários de operação ou clientes cadastrados nesta verificação.
-- A verificação de segurança do Supabase não retornou alertas. A verificação de desempenho apontou três índices ausentes ligados às chaves estrangeiras de `client_portal_memberships` e duas políticas permissivas de leitura em tabelas com acesso interno e acesso do portal. Esses pontos devem ser revisados e testados antes do uso com dados reais.
-- Meta Ads, Google Ads e Google Analytics ainda não estão conectados a fontes de dados autorizadas. Não há métricas reais de campanha exibidas no painel.
+- A última consulta encontrou uma organização e um vínculo de equipe; clientes, propostas, eventos e vínculos do portal estavam vazios. Não foi confirmada uma conta de cliente final.
+- A verificação atual do Supabase retornou um aviso de segurança relacionado à proteção contra senhas comprometidas desativada. A auditoria adicional de privilégios também identificou permissões que exigem revisão do responsável pelo projeto. O banco não deve ser considerado pronto para dados reais até essa revisão.
+- Não há métricas reais de campanhas exibidas nos painéis. As integrações de leitura de Meta Ads, Google Ads e GA4 ainda precisam ser validadas de ponta a ponta com fontes e permissões apropriadas.
 
 ## Arquitetura
 1. **Frontend:** site institucional, painel administrativo e área do cliente.
@@ -59,6 +59,12 @@ A Vitrine está sendo estruturada como uma plataforma de planejamento, análise 
 7. Testar backups, restauração e recuperação de falhas.
 8. Fazer testes de ponta a ponta em ambiente de staging antes de inserir dados reais.
 
+## Estado atual do backend e da IA
+- O site público continua no GitHub Pages. O projeto Vercel está configurado para previews, mas não está marcado como produção ativa; os previews exigem proteção SSO.
+- A API `/api/assistant` está preparada no Vercel, mas `VITRINE_AI_ENABLED=false` permanece em todos os ambientes. Não há chave de IA criada nem chamada de modelo validada; portanto, a IA generativa não está ativa e não há consumo de modelo.
+- O chat demonstrativo pode transmitir a mensagem atual, parte do histórico recente e preferências ao endpoint técnico. O endpoint informa a indisponibilidade antes de chamar qualquer provedor de IA; o aplicativo não grava o histórico em banco.
+- O workflow `Vitrine quality checks` valida HTML, scripts inline, links locais, sintaxe JavaScript e testes da API com chamadas externas bloqueadas.
+
 ## Limites desta entrega
 As melhorias no painel demonstrativo não transformam automaticamente a aplicação estática em um sistema multiusuário. A publicação de páginas no GitHub Pages não implanta uma API de servidor, não conecta contas de anúncios e não autoriza movimentações financeiras.
 
@@ -84,3 +90,10 @@ A página `projects.html` exige sessão e vínculo de equipe autorizado antes de
 O arquivo `access-guard.js` valida a sessão com `auth.getUser()` e consulta `organization_members` para liberar somente papéis internos `owner`, `manager` e `analyst`. Usuários vinculados apenas ao portal do cliente não recebem acesso à interface administrativa. O login não oferece cadastro público. O Portal do Cliente mantém seu fluxo separado e confirma a identidade da sessão antes de consultar vínculos.
 
 **Limite importante:** GitHub Pages publica HTML/JavaScript estático; o bloqueio visual pode ser contornado por alguém com conhecimento técnico e não protege código ou dados armazenados no navegador. Não inserir dados reais no painel local. Os dados persistentes de backend devem permanecer exclusivamente em tabelas protegidas por RLS, e operações privilegiadas exigem servidor/Edge Functions. A proteção do banco não equivale à autenticação integral do site administrativo.
+
+
+## Preparação para hospedagem Netlify
+- A configuração de publicação está em `netlify.toml`.
+- A função de servidor adaptadora está em `netlify/functions/assistant.js`; a IA permanece desativada por padrão.
+- O procedimento para o responsável conectar a conta e validar um deploy de teste está em `docs/netlify-setup.md`.
+- Esta preparação não significa que o site já foi publicado na Netlify ou que está pronto para dados reais.

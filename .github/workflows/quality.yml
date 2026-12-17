@@ -1,0 +1,39 @@
+name: Vitrine quality checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate HTML, inline scripts, IDs and local links
+        run: python3 scripts/validate_site.py
+      - name: Check server and shared JavaScript syntax
+        run: |
+          find . -type f -name "*.js" -not -path "./.git/*" -print0 | while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Test assistant API safety without external calls
+        run: node scripts/test_assistant_api.js
