@@ -43,6 +43,14 @@
 .portal-section-title:before{content:"";width:4px;height:22px;background:#d9fa72;border-radius:5px}
 @media(max-width:600px){.portal-intro{padding:22px}.proposal-track{grid-template-columns:1fr;gap:7px}}
 
+
+/* Vitrine client portal transitions */
+.vt-motion-curtain{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(circle at var(--vt-x,50%) var(--vt-y,50%),#d9fa72 0%,#b6d66b 18%,#171815 72%);clip-path:circle(0% at var(--vt-x,50%) var(--vt-y,50%));transition:clip-path .42s cubic-bezier(.72,0,.22,1);will-change:clip-path}.vt-motion-curtain.is-active{clip-path:circle(150% at var(--vt-x,50%) var(--vt-y,50%))}
+.vt-client-enter{animation:vtClientEnter .58s cubic-bezier(.2,.75,.25,1) both}@keyframes vtClientEnter{from{opacity:0;transform:translate3d(0,20px,0) scale(.985);filter:blur(4px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.vt-client-card{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}.vt-client-card:hover{transform:translateY(-3px);box-shadow:0 22px 48px #17181512;border-color:#d6e3b4}
+.btn:active{transform:scale(.975)}
+@media(prefers-reduced-motion:reduce){.vt-motion-curtain{display:none!important}.vt-client-enter{animation:none!important}.vt-client-card,.btn{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="./vitrine-premium.css?v=2">
 </head>
@@ -137,4 +145,20 @@ async function renderSession(session){
 init();
 </script>
 <script src="./vitrine-personalize.js?v=1" defer></script>
+<script>
+/* Smooth login/portal state changes and page-to-page transitions */
+(()=>{
+ const login=document.getElementById('login'),portal=document.getElementById('portal');if(!login||!portal)return;
+ const curtain=document.createElement('div');curtain.className='vt-motion-curtain';curtain.setAttribute('aria-hidden','true');document.body.appendChild(curtain);
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reveal=el=>{if(!el||el.hidden||reduce)return;el.classList.remove('vt-client-enter');void el.offsetWidth;el.classList.add('vt-client-enter')};
+ const observer=new MutationObserver(records=>{for(const record of records){if(record.attributeName==='hidden'){const el=record.target;if(!el.hidden)reveal(el)}}});
+ observer.observe(login,{attributes:true,attributeFilter:['hidden']});observer.observe(portal,{attributes:true,attributeFilter:['hidden']});
+ document.querySelectorAll('#portal .card').forEach(card=>card.classList.add('vt-client-card'));
+ const cardObserver=new MutationObserver(()=>document.querySelectorAll('#portal .card').forEach(card=>card.classList.add('vt-client-card')));cardObserver.observe(portal,{childList:true,subtree:true});
+ document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||reduce||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank'||link.hasAttribute('download'))return;const href=link.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||/^https?:/i.test(href)&&new URL(href,location.href).origin!==location.origin)return;if(!/admin\.html|index\.html|^\.\/$/.test(href))return;event.preventDefault();const rect=link.getBoundingClientRect();curtain.style.setProperty('--vt-x',Math.round(rect.left+rect.width/2)+'px');curtain.style.setProperty('--vt-y',Math.round(rect.top+rect.height/2)+'px');curtain.classList.add('is-active');setTimeout(()=>{location.href=href},390)});
+ document.querySelectorAll('.btn').forEach(btn=>btn.addEventListener('click',()=>{btn.animate?.([{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}));
+ if(!login.hidden)reveal(login);
+})();
+</script>
 </body></html>
