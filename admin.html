@@ -74,7 +74,22 @@
 
 </style>
 <link rel="stylesheet" href="./vitrine-premium.css?v=2">
-</head>
+
+<style id="vt-admin-interaction-styles">
+.vt-sound-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 11px;font:600 10px "DM Sans",sans-serif;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}
+.vt-sound-toggle:hover{background:#f3f7e8;border-color:#cbd9a8;transform:translateY(-1px)}
+.vt-sound-toggle[aria-pressed="true"]{background:#eff6dc;border-color:#c9dba0;color:#405b22}
+.btn,.nav button,.nav a,.integration,.stat,.metric,.notice,.workspace{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px #17181512}
+.nav button:hover{transform:translateX(3px)}
+.integration:hover,.stat:hover,.metric:hover{transform:translateY(-3px);box-shadow:0 14px 34px #17181512}
+button:active,.btn:active{transform:scale(.98)}
+#content .pagehead,#content .stats,#content .gridmain,#content>.card,#content>.metricrow,#content>.integrations{animation:vtAdminEnter .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtAdminEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){.vt-sound-toggle{padding:8px 9px;font-size:9px}.topright{gap:8px}}
+@media(max-width:650px){.vt-sound-toggle{font-size:0;width:36px;height:36px;justify-content:center;padding:0}.vt-sound-toggle:before{content:"♫";font-size:17px}.vt-sound-toggle[aria-pressed="true"]:before{content:"♫";color:#527b31}}
+@media(prefers-reduced-motion:reduce){#content .pagehead,#content .stats,#content .gridmain,#content>.card,#content>.metricrow,#content>.integrations{animation:none!important}.btn,.nav button,.integration,.stat,.metric{transition:none!important}}
+</style></head>
 <body>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./access-guard.js?v=20261215-3"></script>
 <div class="shell">
@@ -93,7 +108,7 @@
 <button data-page="reports"><span class="ico">▤</span>Relatórios</button><div class="navgroup">SISTEMA</div>
 <button data-page="integrations"><span class="ico">⌘</span>Integrações</button><button data-page="database"><span class="ico">▣</span>Banco de dados</button><button data-page="data"><span class="ico">⇧</span>Dados & backup</button>
 </nav><div class="sidebottom"><b>Ambiente misto</b><br>A seção Operação conectada utiliza dados reais do Supabase. As demais áreas identificadas como demonstração ainda usam dados locais. Nenhuma conta de anúncios está conectada e nenhuma ação financeira é executada.<br><a href="./" style="display:inline-block;color:#fff;margin-top:12px;text-decoration:underline">← Voltar ao site Vitrine</a></div></aside>
-<main class="main"><header class="top"><div class="topleft"><button class="mobilemenu" id="mobilemenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="side">☰</button><div class="crumb">Vitrine / <b id="crumb">Visão geral</b></div></div><div class="topright"><label class="admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="Ir para uma seção..." aria-label="Buscar seção no painel"><kbd>Ctrl K</kbd></label><a href="./client.html" class="btn light top-client" style="text-decoration:none">Área do cliente ↗</a><a href="./settings.html" class="btn light" style="text-decoration:none">Configurações ⚙</a><a href="./" class="btn light top-public" style="text-decoration:none">Ver site ↗</a><span class="demo">● AMBIENTE DE TESTE</span><div class="avatar" title="Vitrine">VT</div></div></header><div class="content" id="content"></div></main>
+<main class="main"><header class="top"><div class="topleft"><button class="mobilemenu" id="mobilemenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="side">☰</button><div class="crumb">Vitrine / <b id="crumb">Visão geral</b></div></div><div class="topright"><label class="admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="Ir para uma seção..." aria-label="Buscar seção no painel"><kbd>Ctrl K</kbd></label><a href="./client.html" class="btn light top-client" style="text-decoration:none">Área do cliente ↗</a><a href="./settings.html" class="btn light" style="text-decoration:none">Configurações ⚙</a><a href="./" class="btn light top-public" style="text-decoration:none">Ver site ↗</a><button class="vt-sound-toggle" id="vtSoundToggle" type="button" aria-pressed="false" title="Ativar efeitos sonoros">♫ Som: desligado</button><span class="demo">● AMBIENTE DE TESTE</span><div class="avatar" title="Vitrine">VT</div></div></header><div class="content" id="content"></div></main>
 </div>
 <div class="modalback" id="modalback"><section class="modal"><div class="modalhead"><h2 id="modaltitle">Adicionar empresa</h2><button class="close" id="closemodal">×</button></div><form id="modalform"></form></section></div><div class="toast" id="toast" role="status"></div>
 <script>
@@ -282,4 +297,36 @@ updateNavCounts();render();
 <script>
 (()=>{const content=document.getElementById('content');if(!content)return;const curtain=document.createElement('div');curtain.className='vt-motion-curtain';curtain.setAttribute('aria-hidden','true');document.body.appendChild(curtain);let lastMarkup='',pending=false;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const animate=()=>{if(reduced)return;content.classList.remove('vt-page-motion');void content.offsetWidth;content.classList.add('vt-page-motion')};const observer=new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const now=content.innerHTML;if(now!==lastMarkup){lastMarkup=now;animate()}})});observer.observe(content,{childList:true,subtree:true});document.querySelectorAll('.nav button[data-page]').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.add('vt-nav-pulse');setTimeout(()=>btn.classList.remove('vt-nav-pulse'),420)}));document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||reduced||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==='_blank'||link.hasAttribute('download'))return;const href=link.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:'))return;let destination;try{destination=new URL(href,location.href)}catch(_){return}if(destination.origin!==location.origin||!/(client|admin|projects|intelligence|settings)\.html/.test(destination.pathname))return;event.preventDefault();const rect=link.getBoundingClientRect();curtain.style.setProperty('--vt-x',Math.round(rect.left+rect.width/2)+'px');curtain.style.setProperty('--vt-y',Math.round(rect.top+rect.height/2)+'px');curtain.classList.add('is-active');setTimeout(()=>{location.href=destination.href},390)});requestAnimationFrame(animate)})();
 </script>
-</body></html>
+
+<script id="vt-admin-interaction-script">
+(()=>{"use strict";
+const toggle=document.getElementById("vtSoundToggle");
+if(!toggle)return;
+let enabled=false,ctx=null;
+try{enabled=localStorage.getItem("vt_admin_sound")==="on"}catch(_){}
+function sync(){toggle.setAttribute("aria-pressed",String(enabled));toggle.textContent=enabled?"♫ Som: ligado":"♫ Som: desligado";toggle.title=enabled?"Desativar efeitos sonoros":"Ativar efeitos sonoros"}
+function audio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!ctx)ctx=new AC();if(ctx.state==="suspended")ctx.resume();return ctx}
+function tone(kind="click"){
+ if(!enabled)return;
+ const c=audio();if(!c)return;
+ const now=c.currentTime,osc=c.createOscillator(),gain=c.createGain(),filter=c.createBiquadFilter();
+ const cfg=kind==="nav"?[520,760,.095,"sine"]:kind==="action"?[390,590,.12,"triangle"]:[640,820,.065,"sine"];
+ osc.type=cfg[3];osc.frequency.setValueAtTime(cfg[0],now);osc.frequency.exponentialRampToValueAtTime(cfg[1],now+cfg[2]);
+ filter.type="lowpass";filter.frequency.value=2100;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+cfg[2]+.035);
+ osc.connect(filter);filter.connect(gain);gain.connect(c.destination);osc.start(now);osc.stop(now+cfg[2]+.04)
+}
+toggle.addEventListener("click",()=>{enabled=!enabled;try{localStorage.setItem("vt_admin_sound",enabled?"on":"off")}catch(_){}sync();if(enabled)tone("action")});
+document.addEventListener("click",event=>{
+ const target=event.target.closest("button,a,.btn,[role='button']");
+ if(!target||target===toggle||target.disabled||target.getAttribute("aria-disabled")==="true")return;
+ if(target.matches("#nav button,[data-page]"))tone("nav");
+ else if(target.matches(".btn,button,a"))tone("click");
+},true);
+document.addEventListener("keydown",event=>{
+ if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){
+  const search=document.getElementById("adminSearch");if(search){event.preventDefault();search.focus()}
+ }
+});
+sync();
+})();
+</script></body></html>
