@@ -90,3 +90,10 @@ A página `projects.html` exige sessão e vínculo de equipe autorizado antes de
 O arquivo `access-guard.js` valida a sessão com `auth.getUser()` e consulta `organization_members` para liberar somente papéis internos `owner`, `manager` e `analyst`. Usuários vinculados apenas ao portal do cliente não recebem acesso à interface administrativa. O login não oferece cadastro público. O Portal do Cliente mantém seu fluxo separado e confirma a identidade da sessão antes de consultar vínculos.
 
 **Limite importante:** GitHub Pages publica HTML/JavaScript estático; o bloqueio visual pode ser contornado por alguém com conhecimento técnico e não protege código ou dados armazenados no navegador. Não inserir dados reais no painel local. Os dados persistentes de backend devem permanecer exclusivamente em tabelas protegidas por RLS, e operações privilegiadas exigem servidor/Edge Functions. A proteção do banco não equivale à autenticação integral do site administrativo.
+
+
+## Preparação para hospedagem Netlify
+- A configuração de publicação está em `netlify.toml`.
+- A função de servidor adaptadora está em `netlify/functions/assistant.js`; a IA permanece desativada por padrão.
+- O procedimento para o responsável conectar a conta e validar um deploy de teste está em `docs/netlify-setup.md`.
+- Esta preparação não significa que o site já foi publicado na Netlify ou que está pronto para dados reais.
